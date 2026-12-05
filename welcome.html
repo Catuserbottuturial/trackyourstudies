@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="version" content="5.15">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Track Your Studies">
+<title>Track Your Studies | Welcome</title>
+<meta name="theme-color" content="#0f2040">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--navy:#0f2040;--navy2:#1a365d;--gold:#f5b301;--blue:#2563eb;--red:#dc2626;--green:#059669;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--accent:#f5b301}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;min-height:100dvh}
+  button,a,input,select{font-family:inherit}
+  [hidden]{display:none!important}
+  .screen{min-height:100vh;min-height:100dvh;padding:16px;display:flex;flex-direction:column}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;flex:1;display:flex;flex-direction:column;gap:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;padding:9px 16px;border-radius:10px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:.15s;white-space:nowrap;background:none}
+  .btn-outline{background:#fff;color:var(--text);border-color:var(--border)}
+  .btn-outline:hover{background:#f9fafb;border-color:#d1d5db}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy2)}
+  .btn-navy:disabled{background:#9ca3af;cursor:not-allowed}
+  .btn-danger{background:#fff;color:var(--red);border-color:#fecaca}
+  .btn-danger:hover{background:#fef2f2}
+  .btn-danger-solid{background:var(--red);color:#fff}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .link{background:none;border:0;color:var(--blue);font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;padding:0}
+  .link:hover{text-decoration:underline}
+  .navbar{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .nav-brand{font-weight:800;font-size:18px;color:var(--navy);display:flex;align-items:center;gap:8px;text-decoration:none;background:none;border:0;cursor:pointer}
+  .nav-brand i{width:10px;height:10px;background:var(--gold);border-radius:50%;display:inline-block}
+  .nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .hero{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(26px,5vw,40px);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;background:var(--accent);opacity:.14;border-radius:50%;pointer-events:none}
+  .hero>*{position:relative;z-index:1}
+  .badge{display:inline-block;background:var(--gold);color:#111;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .badge.inter{background:var(--blue);color:#fff}
+  .hero h1{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.5px;line-height:1.15}
+  .hero h1 span{color:var(--gold)}
+  .hero p{opacity:.88;margin-top:10px;font-size:15px;max-width:600px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:clamp(20px,4vw,28px)}
+  .card h2{font-size:16px;font-weight:800;color:var(--navy)}
+  .sub{font-size:13px;color:var(--muted);margin-top:4px}
+  .reassure{margin-top:14px;font-size:14px;color:#6b6490;text-align:center}
+  .reassure .link{font-size:14px}
+  /* popups */
+  .overlay{position:fixed;inset:0;background:rgba(15,32,64,.7);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px}
+  .modal{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:400px;box-shadow:0 24px 40px -12px rgba(0,0,0,.35);color:var(--text);text-align:left}
+  .modal h3{font-size:18px;font-weight:800;color:var(--navy)}
+  .modal p{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .modal .row2{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
+  .modal.danger-top{border-top:4px solid var(--red)}
+  .acc-list{display:grid;gap:8px;margin-top:8px;max-height:260px;overflow:auto}
+  .acc-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer}
+  .acc-row.locked{background:#f9fafb;cursor:default;color:var(--muted)}
+  .acc-row .prot{margin-left:auto;font-size:11px;font-weight:800;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 8px}
+  .confirm{margin-top:14px;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px 14px}
+  .confirm p{color:#7f1d1d;font-weight:600;font-size:14px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:1200}
+  .toast.show{opacity:1}
+  /* official footer */
+  .credits{text-align:center;font-size:12px;color:#6b7280;padding:18px 0 8px;margin-top:auto;line-height:1.5}
+  .credits .dev{color:#0f2040;font-weight:800;text-decoration:none}
+  .credits .dev:hover{text-decoration:underline}
+  .credits .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .credits .fb{color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+  .credits .fb:hover{filter:brightness(.92)}
+  .credits .ig{background:#E1306C}.credits .wa{background:#25D366}.credits .cp{background:#0f2040}
+  .credits .fbk{background:#f5b301;color:#111}
+  .credits .copy{margin-top:8px}
+  .about-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+  .about-cols h3{font-size:15px;font-weight:800;color:var(--navy)}
+  .about-cols .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+  .about-cols .meta,.meta{font-size:13px;color:var(--muted);margin-top:8px}
+  .body{font-size:14px;color:var(--text);margin-top:8px}
+  .lnk{background:none;border:0;color:var(--blue);font-weight:800;font-size:14px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+  .quote{font-size:17px;font-weight:700;color:var(--navy);border-left:4px solid var(--gold);padding:6px 0 6px 14px;margin-top:10px}
+  .ab-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .ab-links a{font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:#fff}
+  .ab-links a:hover{border-color:var(--blue)}
+  .addr{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .addr:hover{color:var(--blue)}
+  .btn-call,.btn-map{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:9px 14px;border-radius:10px;text-decoration:none;border:1px solid transparent}
+  .btn-call{background:var(--navy);color:#fff}
+  .btn-map{background:#fff;color:var(--navy);border-color:var(--border)}
+  .btn-call:hover{background:var(--navy2)}
+  .btn-map:hover{border-color:var(--blue)}
+  .thanks-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:12px;-webkit-overflow-scrolling:touch}
+  .thanks-row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .thanks-card{flex:0 0 min(270px,82%);scroll-snap-align:start;background:#fbfcff;border:1px solid var(--border);border-top:4px solid var(--gold);border-radius:14px;padding:18px;box-shadow:0 8px 18px -14px rgba(15,32,64,.4)}
+  .thanks-card b{display:block;font-size:15px;color:var(--navy)}
+  .thanks-card p{font-size:14px;color:var(--text);margin-top:8px}
+  .privacy-box{background:#ecfdf5;border:1px solid #6ee7b7;border-left:6px solid #059669;border-radius:14px;padding:18px 20px;color:#065f46}
+  .privacy-box h2{font-size:16px;font-weight:800;color:#065f46}
+  .privacy-box p{font-size:14px;margin-top:6px;color:#064e3b}
+  .privacy-box{background:#ecfdf5;border:1px solid #a7f3d0;border-top:4px solid #059669}
+  .privacy-box h2{color:#065f46}
+  .privacy-box .body{color:#065f46}
+  /* v5.10 · custom-design theme (welcome screen) */
+  .theme-cust{--navy:#2e1065;--navy2:#4c1d95;--gold:#f59e0b;--blue:#7c3aed;--muted:#6b6490;--border:#e4dcf8;--text:#1f1640;--bg:#f5f3ff;--purple:#6d28d9}
+  .screen.theme-cust{background:#f5f3ff}
+  .theme-cust .hero{background:linear-gradient(120deg,#2e1065,#4c1d95)}
+  .theme-cust .hero::after{background:#f59e0b;opacity:.16}
+  .theme-cust .hero h1 span{color:#fcd34d}
+  .theme-cust .badge{background:#f59e0b;color:#1f1640}
+  .theme-cust .card{background:#fff;border:1px solid #e4dcf8;border-radius:16px}
+  .theme-cust .btn-navy{background:#6d28d9;color:#fff;border-color:#6d28d9}
+  .theme-cust .btn-navy:hover{background:#5b21b6}
+  .theme-cust .navbar{border-color:#e4dcf8}
+  .theme-cust .btn-outline:hover{border-color:#a78bfa}
+  .btn-amber{background:#f59e0b;color:#1f1640;border-color:#f59e0b}
+  .btn-amber:hover{filter:brightness(.95)}
+  .hero-greet{font-weight:700;font-size:15px;margin-bottom:6px}
+  .wl-card{display:flex;flex-direction:column;gap:6px}
+  .wl-resume{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#f5f3ff;border:1px solid #e4dcf8;border-radius:12px;padding:12px 14px;font-size:13px;color:#4c1d95}
+  .wl-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .wl-choice{display:flex;flex-direction:column;gap:12px;padding:22px;background:#fff;border:1px solid #e4dcf8;border-top:4px solid #6d28d9;border-radius:14px;cursor:pointer;text-align:left;color:#1f1640;font:inherit;text-decoration:none}
+  .wl-choice.f{border-top-color:#f59e0b}
+  .wl-choice.i{border-top-color:#a78bfa}
+  .wl-choice:hover{box-shadow:0 14px 26px -16px rgba(46,16,101,.45)}
+  .wl-choice h3{font-size:19px;font-weight:800;color:#2e1065}
+  .wl-choice p{font-size:14px;color:#6b6490}
+  .wl-tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#ede9fe;color:#4c1d95}
+  .wl-cta{margin-top:auto;display:inline-flex;justify-content:center;font-weight:700;font-size:14px;padding:11px 14px;border-radius:10px;background:#6d28d9;color:#fff}
+  .wl-custom{margin-top:16px;padding:22px;background:#2e1065;color:#fff;border-radius:14px;position:relative;overflow:hidden}
+  .wl-custom::after{content:"";position:absolute;right:-30px;bottom:-40px;width:160px;height:160px;background:#f59e0b;opacity:.18;border-radius:50%}
+  .wl-custom>*{position:relative;z-index:1}
+  .wl-pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#f59e0b;color:#1f1640}
+  .wl-custom h3{font-size:19px;font-weight:800;margin:8px 0 6px}
+  .wl-custom p{font-size:14px;opacity:.92;margin-bottom:12px}
+  .wl-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #ede9fe;font-size:13px;color:#6b6490}
+  .theme-cust .overlay .modal{background:#fff}
+  @media (max-width:820px){.wl-choices{grid-template-columns:1fr}}
+  @media (max-width:600px){.about-cols{grid-template-columns:1fr}}
+  @media (max-width:600px){.navbar{padding:10px 14px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ WELCOME ============ -->
+<section id="s-welcome" class="screen theme-cust">
+  <main class="wrap">
+    <nav class="navbar" aria-label="Site navigation">
+      <a class="nav-brand" href="welcome.html"><i></i> TRACK YOUR STUDIES</a>
+      <div class="nav-actions"><a class="btn btn-outline" href="https://wa.me/917594847467?text=Hi%20Shamil!%20Feedback%20for%20Track%20Your%20Studies" target="_blank" rel="noopener">💌 Feedback</a></div>
+    </nav>
+    <section class="hero">
+      <div class="badge">WELCOME &bull; V5.15</div>
+      <div class="hero-greet" id="w-greet">Hello, future Chartered Accountant!</div>
+      <h1>Welcome to <span>Track Your Studies</span></h1>
+      <p>Build a day-by-day study plan, tick off every unit and watch your progress grow toward exam day.</p>
+    </section>
+    <section class="card wl-card">
+      <div class="wl-resume" id="w-resume" hidden>
+        <span>Logged in as <b id="w-resume-name">–</b></span>
+        <button class="btn btn-navy" type="button" id="w-resume-btn">Continue to my dashboard &rarr;</button>
+      </div>
+      <h2>Which level are you studying for?</h2>
+      <p class="sub">Pick one to log in to its planner.</p>
+      <div class="wl-choices">
+        <a class="wl-choice f" href="foundation-info.html"><span class="wl-tag">CA FOUNDATION</span><h3>I am a Foundation student</h3><p>The January 2027 new scheme. Four papers, one 33-day master plan.</p><span class="wl-cta">Open Foundation tracker &rarr;</span></a>
+        <a class="wl-choice i" href="inter-info.html"><span class="wl-tag">CA INTER</span><h3>I am an Inter student</h3><p>Six papers across Groups 1 and 2, with mock tests and error-log sprints.</p><span class="wl-cta">Open Inter tracker &rarr;</span></a>
+      </div>
+      <div class="wl-custom">
+        <span class="wl-pill">CA INTER &middot; CUSTOM</span>
+        <h3>I am an Inter student &mdash; I follow my own custom plan</h3>
+        <p>This tab is only for those who have separate access to their custom plan from the creator of this web app.</p>
+        <a class="btn btn-amber" href="custom-info.html">Open custom plan portal &rarr;</a>
+      </div>
+      <p class="reassure">Want your own custom plan? <a class="link" href="custom-plandatacollect.html">Create your own custom plan</a></p>
+      <div class="wl-row"><span>Clear the progress saved on this device</span><button type="button" class="btn btn-danger" id="w-clear">Clear saved data</button></div>
+      <div class="wl-row"><span>Want to edit more in database?</span><a href="databasemanager.html" class="btn btn-outline">🗄️ Database</a></div>
+    </section>
+    <footer class="credits"><div>Developed by <a href="https://instagram.com/shamil.shn" target="_blank" rel="noopener" class="dev">@shamil.shn ↗</a></div>
+      <div class="fbtns"><a href="#about" class="fb ab" onclick="showAbout();return false" style="background:#fff;color:#0f2040;border:1px solid #e5e7eb">ℹ️ About</a> <a class="fb fbk" href="https://wa.me/917594847467?text=Hi%20Shamil!%20I%20found%20your%20Track%20Your%20Studies" target="_blank" rel="noopener">💌 Feedback</a> <a href="https://instagram.com/shamil.shn" target="_blank" rel="noopener" class="fb ig">📸 Instagram</a> <a href="https://wa.me/917594847467?text=Hi%20Shamil!%20I%20found%20your%20Track%20Your%20Studies" target="_blank" rel="noopener" class="fb wa">💬 WhatsApp</a> <a href="https://capro.in" target="_blank" rel="noopener" class="fb cp">🌐 capro.in</a></div>
+      <div class="copy"></div></footer>
+  </main>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="s-about" class="screen" hidden>
+  <main class="wrap">
+    <nav class="navbar"><button class="nav-brand" type="button" onclick="showWelcome()"><i></i> TRACK YOUR STUDIES</button>
+      <div class="nav-actions">
+        <button class="btn btn-outline" type="button" onclick="showWelcome()">&larr; Back</button>
+        <button class="btn btn-outline" type="button" onclick="showWelcome()">Home</button>
+        <a class="btn btn-outline" href="https://wa.me/917594847467?text=Hi%20Shamil!%20Feedback%20for%20Track%20Your%20Studies" target="_blank" rel="noopener">💌 Feedback</a>
+      </div>
+    </nav>
+    <section class="hero">
+      <div class="badge">ABOUT &bull; VERSION 5.15</div>
+      <h1>About <span>Track Your Studies</span></h1>
+      <p>A day-by-day study planner for CA Foundation and CA Inter. Plan every day, tick off every unit, and watch your progress grow toward exam day.</p>
+    </section>
+    <section class="card"><h2>Made by</h2><p class="body"><b>Muhammed Shamil Shan PK</b></p><p class="meta">Student at IAM Studies, Manjeri &middot; Head branch: IAM Studies, Kannur</p></section>
+    <section class="card"><h2>Inspiration</h2><p class="body">Every CA student knows the feeling: too many topics, too few days, and no clear picture of what is left. Track Your Studies was built to turn that pile into a plan you can follow one day at a time.</p><p class="quote">If I don't know it yet, I will learn it.</p></section>
+    <section class="card"><h2>Thank you</h2><p class="body">To my teachers and the IAM Studies family in Manjeri and Kannur, for the guidance and the push. To my friends, who tested every screen. To my family, for their patience through the long study hours. And to every student who uses this app: your progress is what keeps it going.</p></section>
+    <section class="card"><h2>Our centres</h2>
+      <div class="about-cols">
+        <div class="centre"><span class="tag" style="background:#fef3c7;color:#92400e">WHERE I STUDY</span><h3>IAM Studies, Manjeri</h3><p class="meta"><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=IAM+Studies+Manjeri+Malappuram+Kerala+676121" target="_blank" rel="noopener">Manjeri, Malappuram, Kerala 676121</a></p><p class="meta">CA coaching and professional courses.</p><p class="meta"><a class="addr" href="tel:+918044464709">+91 80444 64709</a></p><div class="ab-links"><a class="btn-call" href="tel:+918044464709">📞 Call</a><a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=IAM+Studies+Manjeri+Malappuram+Kerala+676121" target="_blank" rel="noopener">🗺️ Map</a></div></div>
+        <div class="centre"><span class="tag" style="background:#dbeafe;color:#1e40af">HEAD BRANCH</span><h3>IAM Studies, Kannur</h3><p class="meta"><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=IAM+Business+School+Emad+Tower+Prabhat+Junction+Kannur" target="_blank" rel="noopener">IAM Business School, 5th Floor, Emad Tower, Prabhat Junction, Kannur, Kerala</a></p><p class="meta">CA, CS, ICWA and ACCA coaching, plus CMA.</p><p class="meta"><a class="addr" href="tel:+919747506666">+91 97475 06666</a></p><div class="ab-links"><a class="btn-call" href="tel:+919747506666">📞 Call</a><a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=IAM+Business+School+Emad+Tower+Prabhat+Junction+Kannur" target="_blank" rel="noopener">🗺️ Map</a></div></div>
+      </div>
+    </section>
+    <section class="card"><h2>Special thanks</h2><p class="meta">Swipe to read them all.</p>
+      <div class="thanks-row" tabindex="0">
+        <article class="thanks-card"><b>My parents and siblings</b><p>For your love and support, always.</p></article>
+        <article class="thanks-card"><b>Younus sir</b><p>For guiding me toward my skilled profession, and for standing by me in hard times.</p></article>
+        <article class="thanks-card"><b>Chinju ma'am</b><p>For shaping who I am in my beloved field of technology.</p></article>
+        <article class="thanks-card"><b>Salih sir (IAM MD)</b><p>For the inspiration, and for welcoming me into this field.</p></article>
+        <article class="thanks-card"><b>Salman sir</b><p>For making me believe I can do this.</p></article>
+        <article class="thanks-card"><b>Riyas sir</b><p>For guiding us onto the right path, and for empowering us.</p></article>
+        <article class="thanks-card"><b>Rimsha ma'am</b><p>For treating us as more than just students.</p></article>
+        <article class="thanks-card"><b>Juhaina ma'am</b><p>For making us feel good about ourselves, and for believing in us.</p></article>
+        <article class="thanks-card"><b>Rashiq sir</b><p>For your all-round support in everything.</p></article>
+        <article class="thanks-card"><b>My friends</b><p>For your support, every step of the way.</p></article>
+        <article class="thanks-card"><b>A very special person</b><p>For the love and care you gave me with all of your heart.</p></article>
+      </div>
+    </section>
+    <section class="card"><h2>What's new</h2><p class="body">See what changed in this version.</p><p style="margin-top:10px"><button class="lnk" type="button" onclick="alert('What\'s new in 5.15:\n- Not you? asks first and lists recent accounts\n- New accounts get a popup with Go to dashboard\n- Custom plans get a popup, username stays in portal list\n- No limit on accounts with same name\n- Account centre shows account type\n- Custom planner opens on Overview')">What's new in 5.15 &rarr;</button></p></section>
+    <section class="privacy-box" aria-labelledby="priv-h">
+      <h2 id="priv-h">🔒 Privacy</h2>
+      <p>Your progress is saved on this device only. Nothing is sent to a server. Your passcode is stored as a scrambled value, not as plain text.</p>
+    </section>
+    <section class="card"><h2>Clear saved data</h2><p class="body">This removes every tick, error-log entry and mock score saved for your account on this device. Your name and passcode stay, so you can log in again.</p><button class="btn btn-danger" type="button" id="a-clear" style="margin-top:14px">Clear my saved data</button></section>
+    <footer class="credits"><div>Developed by <a href="https://instagram.com/shamil.shn" target="_blank" rel="noopener" class="dev">@shamil.shn ↗</a></div>
+      <div class="fbtns"><a class="fb fbk" href="https://wa.me/917594847467?text=Hi%20Shamil!%20I%20found%20your%20Track%20Your%20Studies" target="_blank" rel="noopener">💌 Feedback</a> <a href="#about" class="fb ab" onclick="showWelcome();return false" style="background:#fff;color:#0f2040;border:1px solid #e5e7eb">ℹ️ About</a> <a href="https://instagram.com/shamil.shn" target="_blank" rel="noopener" class="fb ig">📸 Instagram</a> <a href="https://wa.me/917594847467?text=Hi%20Shamil!%20I%20found%20your%20Track%20Your%20Studies" target="_blank" rel="noopener" class="fb wa">💬 WhatsApp</a> <a href="https://capro.in" target="_blank" rel="noopener" class="fb cp">🌐 capro.in</a></div>
+      <div class="copy"></div></footer>
+  </main>
+</section>
+
+<!-- ============ CLEAR POPUP ============ -->
+<div class="overlay" id="p-clear" hidden role="dialog" aria-modal="true" aria-labelledby="p-clear-title">
+  <div class="modal danger-top" style="max-width:460px">
+    <h3 id="p-clear-title">Clear saved data</h3>
+    <p>Clear progress for every account, or pick accounts to delete. Protected accounts cannot be deleted.</p>
+    <div class="row2" style="justify-content:flex-start;margin-top:12px">
+      <button class="btn btn-outline" type="button" id="p-clear-progress">Clear progress only (keep accounts)</button>
+    </div>
+    <p style="margin-top:16px;font-weight:800;color:var(--navy)">Accounts on this device</p>
+    <div id="p-acc-list" class="acc-list"></div>
+    <div id="p-clear-confirm" class="confirm" hidden>
+      <p id="p-clear-confirm-text"></p>
+      <div class="row2"><button class="btn btn-outline" type="button" id="p-clear-cancel-del">Keep them</button><button class="btn btn-danger-solid" type="button" id="p-clear-yes">Yes, delete</button></div>
+    </div>
+    <div class="row2" id="p-clear-actions">
+      <button class="btn btn-outline" type="button" id="p-clear-no">Close</button>
+      <button class="btn btn-danger" type="button" id="p-clear-delete">Delete selected accounts</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const VERSION='5.15';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showAbout(){ $("s-welcome").hidden=true; $("s-about").hidden=false; window.scrollTo(0,0); }
+function showWelcome(){ $("s-about").hidden=true; $("s-welcome").hidden=false; window.scrollTo(0,0); }
+function activeSession(){ try{ return JSON.parse(sessionStorage.getItem('mt27_active')||sessionStorage.getItem('mt27_session')||'null'); }catch(e){ return null; } }
+(function(){
+  var h=new Date().getHours();
+  $("w-greet").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", future Chartered Accountant!";
+  var sess=activeSession();
+  $("w-resume").hidden=!sess;
+  if(sess){ $("w-resume-name").textContent=sess.name||""; $("w-resume-btn").onclick=function(){ location.href = sess.level==="inter" ? "inter-info.html" : "foundation-info.html"; }; }
+})();
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.timer); toast.timer=setTimeout(()=>t.classList.remove("show"),2200); }
+const DATA_PREFIX={foundation:'mt27_v3_',inter:'mt27_inter_v1_'};
+const acctStore=lv=>'mt27_accounts_v2:'+lv;
+const PROTECTED_IDS=['p-shamilshan','p-juhaina','p-user'];
+function readAccounts(lv){ try{ return JSON.parse(localStorage.getItem(acctStore(lv)))||[]; }catch(e){ return []; } }
+function writeAccounts(lv,list){ localStorage.setItem(acctStore(lv),JSON.stringify(list)); }
+function isProtected(lv,id){ return PROTECTED_IDS.includes(id); }
+function lastLogin(){ try{ return JSON.parse(localStorage.getItem('mt27_last')||'null'); }catch(e){ return null; } }
+let pendingDelete=[];
+function allAccounts(){ return ['foundation','inter'].flatMap(lv=>readAccounts(lv).filter(a=>a.key!=='shamilshan').map(a=>Object.assign({},a,{level:lv}))); }
+function renderAccountList(){
+  const list=allAccounts();
+  $("p-acc-list").innerHTML=list.length ? list.map(a=>'<label class="acc-row'+(a.protected?' locked':'')+'"><input type="checkbox" data-lv="'+a.level+'" data-id="'+esc(a.id)+'"'+(isProtected(a.level,a.id)?' disabled':'')+'> <span><b>'+esc(a.name)+'</b> <span class="meta">· '+(a.level==='inter'?'CA Inter':'CA Foundation')+'</span></span>'+(isProtected(a.level,a.id)?'<span class="prot">Protected</span>':'')+'</label>').join('') : '<p class="meta">No accounts on this device yet.</p>';
+}
+function openClear(){ renderAccountList(); $("p-clear-confirm").hidden=true; $("p-clear-actions").hidden=false; $("p-clear").hidden=false; $("p-clear-no").focus(); }
+function closeClear(){ $("p-clear").hidden=true; }
+function clearProgress(){
+  Object.keys(localStorage).forEach(k=>{ if(k.startsWith('mt27_v3_')||k.startsWith('mt27_inter_v1_')) localStorage.removeItem(k); });
+  closeClear(); toast('Progress cleared. Your accounts are kept.');
+}
+function askDelete(){
+  const picks=[...$("p-acc-list").querySelectorAll('input:checked')].map(i=>({lv:i.dataset.lv,id:i.dataset.id}));
+  if(!picks.length){ toast('Select at least one account first.'); return; }
+  pendingDelete=picks;
+  $("p-clear-confirm-text").textContent='Delete '+picks.length+(picks.length===1?' account':' accounts')+' and all of their progress? This cannot be undone.';
+  $("p-clear-confirm").hidden=false; $("p-clear-actions").hidden=true;
+}
+function confirmDelete(){
+  let activeGone=false;
+  pendingDelete.forEach(({lv,id})=>{
+    if(isProtected(lv,id)) return;
+    writeAccounts(lv,readAccounts(lv).filter(a=>a.id!==id));
+    localStorage.removeItem(DATA_PREFIX[lv]+id);
+    const last=lastLogin(); if(last&&last.accountId===id) localStorage.removeItem('mt27_last');
+    const sess=activeSession(); if(sess&&sess.key===DATA_PREFIX[lv]+id) activeGone=true;
+  });
+  pendingDelete=[]; closeClear();
+  if(activeGone){ ['mt27_active','mt27_session','mt27_inter_session'].forEach(k=>sessionStorage.removeItem(k)); toast('Account deleted.'); showWelcome(); return; }
+  toast('Selected accounts deleted.');
+}
+$("w-clear").addEventListener('click',openClear);
+$("a-clear").addEventListener('click',openClear);
+$("p-clear-progress").addEventListener('click',clearProgress);
+$("p-clear-delete").addEventListener('click',askDelete);
+$("p-clear-cancel-del").addEventListener('click',()=>{ $("p-clear-confirm").hidden=true; $("p-clear-actions").hidden=false; });
+$("p-clear-yes").addEventListener('click',confirmDelete);
+$("p-clear-no").addEventListener('click',closeClear);
+$("p-clear").addEventListener('click',e=>{ if(e.target===$("p-clear")) closeClear(); });
+/* footer copyright, same text as the original */
+document.querySelectorAll('.credits .copy').forEach(function(el){
+  el.innerHTML = '&copy; ' + new Date().getFullYear() + ' Track Your Studies · Version ' + VERSION + ' &bull; Progress saves on this device';
+});
+if(location.hash==="#about"){ showAbout(); }
+</script>
+</body>
+</html>

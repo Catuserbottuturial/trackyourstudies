@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Track Your Studies | CA Foundation</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --bg: #f6f7fb;
+                --card: #ffffff;
+                --navy: #0f2040;
+                --navy2: #1a365d;
+                --gold: #f5b301;
+                --blue: #2563eb;
+                --green: #059669;
+                --red: #dc2626;
+                --orange: #ea580c;
+                --purple: #7c3aed;
+                --border: #e5e7eb;
+                --text: #111827;
+                --muted: #6b7280;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Inter', system-ui, sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.5;
+                padding: 16px;
+            }
+
+            .wrap {
+                max-width: 1180px;
+                margin: 0 auto;
+            }
+
+            .hidden {
+                display: none !important;
+            }
+
+            .muted {
+                color: var(--muted);
+            }
+
+            .center {
+                text-align: center;
+            }
+
+            .mono {
+                font-family: 'JetBrains Mono', monospace;
+                font-weight: 700;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            /* NAVBAR */
+            .navbar {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                padding: 12px 18px;
+                margin-bottom: 16px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .brand {
+                font-weight: 800;
+                font-size: 18px;
+                color: var(--navy);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+            }
+
+            .brand em {
+                font-style: normal;
+                color: var(--blue);
+            }
+
+            .brand-sub {
+                font-size: 11px;
+                font-weight: 800;
+                background: #fef3c7;
+                color: #92400e;
+                padding: 3px 8px;
+                border-radius: 999px;
+                letter-spacing: .4px;
+            }
+
+            .brand-dot {
+                width: 10px;
+                height: 10px;
+                background: var(--gold);
+                border-radius: 50%;
+            }
+
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+
+            .nav-link {
+                background: none;
+                border: none;
+                font-family: inherit;
+                font-size: 13px;
+                font-weight: 700;
+                color: var(--muted);
+                padding: 8px 12px;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            .nav-link:hover,
+            .nav-link.active {
+                background: #eff6ff;
+                color: var(--blue);
+            }
+
+            .nav-user {
+                font-size: 12px;
+                font-weight: 700;
+                color: var(--navy);
+                margin: 0 6px;
+            }
+
+            /* BUTTONS */
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                font-family: inherit;
+                font-size: 13px;
+                font-weight: 700;
+                padding: 9px 16px;
+                border-radius: 10px;
+                border: 1px solid transparent;
+                cursor: pointer;
+                transition: .15s;
+                white-space: nowrap;
+            }
+
+            .btn-sm {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+
+            .btn-gold {
+                background: var(--gold);
+                color: #111;
+            }
+
+            .btn-gold:hover {
+                filter: brightness(.95);
+            }
+
+            .btn-navy {
+                background: var(--navy);
+                color: #fff;
+            }
+
+            .btn-navy:hover {
+                background: var(--navy2);
+            }
+
+            .btn-blue {
+                background: var(--blue);
+                color: #fff;
+            }
+
+            .btn-blue:hover {
+                filter: brightness(.93);
+            }
+
+            .btn-outline {
+                background: #fff;
+                color: var(--text);
+                border-color: var(--border);
+            }
+
+            .btn-outline:hover {
+                background: #f9fafb;
+                border-color: #d1d5db;
+            }
+
+            .btn-ghost {
+                background: rgba(255, 255, 255, .1);
+                color: #fff;
+                border-color: rgba(255, 255, 255, .2);
+            }
+
+            .btn-ghost:hover {
+                background: rgba(255, 255, 255, .18);
+            }
+
+            .btn-full {
+                width: 100%;
+            }
+
+            /* HERO */
+            .hero {
+                background: var(--navy);
+                color: #fff;
+                padding: 34px 30px;
+                border-radius: 18px;
+                margin-bottom: 16px;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .hero::after {
+                content: "";
+                position: absolute;
+                right: -30px;
+                top: -30px;
+                width: 220px;
+                height: 220px;
+                background: var(--gold);
+                opacity: .16;
+                border-radius: 50%;
+                pointer-events: none;
+            }
+
+            .hero>* {
+                position: relative;
+                z-index: 1;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+                font-weight: 800;
+                letter-spacing: -.5px;
+            }
+
+            .hero h1 span {
+                color: var(--gold);
+            }
+
+            .hero p {
+                opacity: .88;
+                margin-top: 8px;
+                font-size: 15px;
+                max-width: 650px;
+            }
+
+            .badge {
+                display: inline-block;
+                background: var(--gold);
+                color: #111;
+                font-size: 12px;
+                font-weight: 800;
+                padding: 5px 12px;
+                border-radius: 999px;
+                margin-bottom: 12px;
+            }
+
+            .countdown {
+                background: rgba(255, 255, 255, .08);
+                border: 1px solid rgba(255, 255, 255, .15);
+                border-radius: 14px;
+                padding: 14px 24px;
+                text-align: center;
+                min-width: 230px;
+            }
+
+            .cd-num {
+                font-size: 40px;
+                font-weight: 800;
+                color: var(--gold);
+                line-height: 1;
+            }
+
+            .cd-hms {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 18px;
+                font-weight: 700;
+                margin-top: 6px;
+            }
+
+            .cd-label {
+                font-size: 11px;
+                opacity: .85;
+                margin-top: 6px;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+            }
+
+            /* QUOTE */
+            .quote-box {
+                background: #fefce8;
+                border: 1px solid #fef08a;
+                border-left: 5px solid var(--gold);
+                border-radius: 12px;
+                padding: 16px 20px;
+                margin-bottom: 16px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+
+            .quote-box p {
+                font-size: 13px;
+                color: #854d0e;
+                font-style: italic;
+            }
+
+            /* GRIDS & CARDS */
+            .grid2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+                margin-bottom: 16px;
+            }
+
+            .grid3 {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+                margin-bottom: 16px;
+            }
+
+            .grid4 {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+
+            .grid5 {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 10px;
+                margin-top: 12px;
+            }
+
+            .card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                padding: 18px;
+            }
+
+            .card small {
+                color: var(--muted);
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 11px;
+                letter-spacing: .4px;
+            }
+
+            .card h3 {
+                font-size: 20px;
+                margin: 6px 0 4px;
+                font-weight: 800;
+            }
+
+            .card p {
+                font-size: 13px;
+                color: #374151;
+            }
+
+            .stat-num {
+                font-size: 30px;
+                font-weight: 800;
+                margin: 6px 0 2px;
+                line-height: 1.1;
+            }
+
+            .stat-sub {
+                font-size: 12px;
+                color: var(--muted);
+            }
+
+            .top-blue {
+                border-top: 4px solid var(--blue);
+            }
+
+            .top-red {
+                border-top: 4px solid var(--red);
+            }
+
+            .top-orange {
+                border-top: 4px solid var(--orange);
+            }
+
+            .top-green {
+                border-top: 4px solid var(--green);
+            }
+
+            .top-teal {
+                border-top: 4px solid #0d9488;
+            }
+
+            .top-purple {
+                border-top: 4px solid var(--purple);
+            }
+
+            .section {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                padding: 22px;
+                margin-bottom: 16px;
+            }
+
+            .section h2 {
+                font-size: 22px;
+                font-weight: 800;
+            }
+
+            .section h2 span {
+                color: var(--blue);
+            }
+
+            .section h3 {
+                font-size: 16px;
+                font-weight: 800;
+                margin-bottom: 10px;
+            }
+
+            .sub-h {
+                font-size: 15px;
+                font-weight: 800;
+                color: var(--navy2);
+                margin: 18px 0 8px;
+            }
+
+            .sub {
+                font-size: 13px;
+                color: var(--muted);
+                margin-top: 4px;
+            }
+
+            .sec-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .head-actions {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            /* PROGRESS */
+            .bar-row {
+                margin-bottom: 14px;
+            }
+
+            .bar-head {
+                display: flex;
+                justify-content: space-between;
+                font-size: 12px;
+                font-weight: 700;
+                margin-bottom: 5px;
+            }
+
+            .bar-head .muted {
+                font-weight: 600;
+            }
+
+            .bar-track {
+                height: 8px;
+                background: #e5e7eb;
+                border-radius: 999px;
+                overflow: hidden;
+            }
+
+            .bar-fill {
+                height: 100%;
+                border-radius: 999px;
+                transition: width .3s;
+            }
+
+            /* TASKS */
+            .task {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 10px 12px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                margin-bottom: 8px;
+                cursor: pointer;
+                background: #fff;
+            }
+
+            .task input {
+                margin-top: 3px;
+                width: 16px;
+                height: 16px;
+                accent-color: var(--blue);
+                flex-shrink: 0;
+                cursor: pointer;
+            }
+
+            .task-meta {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+                align-items: center;
+                margin-bottom: 4px;
+            }
+
+            .task-text {
+                font-size: 13px;
+                color: #374151;
+            }
+
+            .task.done .task-text {
+                text-decoration: line-through;
+                color: var(--muted);
+            }
+
+            .task.now {
+                border: 2px solid var(--gold);
+                background: #fffbeb;
+            }
+
+            .task.rest {
+                cursor: default;
+                background: #f8fafc;
+                font-size: 13px;
+                color: #374151;
+            }
+
+            .slot {
+                background: #f8fafc;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 12px;
+                text-align: left;
+                cursor: pointer;
+                transition: .15s;
+                font-family: inherit;
+            }
+
+            .slot:hover {
+                background: #eff6ff;
+                border-color: #bfdbfe;
+            }
+
+            .slot b {
+                font-size: 12px;
+                display: block;
+                margin-bottom: 6px;
+            }
+
+            .slot p {
+                font-size: 12px;
+                color: #374151;
+                margin-top: 6px;
+            }
+
+            .empty {
+                font-size: 13px;
+                color: var(--muted);
+                padding: 12px 0;
+            }
+
+            .today-row td {
+                background: #fffbeb !important;
+            }
+
+            .cleared td {
+                opacity: .55;
+            }
+
+            /* TABS */
+            .tabs {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+                margin-top: 16px;
+            }
+
+            .tab {
+                background: #f3f4f6;
+                border: 1px solid transparent;
+                color: var(--muted);
+                font-family: inherit;
+                font-size: 12px;
+                font-weight: 700;
+                padding: 8px 14px;
+                border-radius: 999px;
+                cursor: pointer;
+            }
+
+            .tab:hover {
+                color: var(--navy);
+            }
+
+            .tab.active {
+                background: var(--navy);
+                color: #fff;
+            }
+
+            /* TABLES */
+            .table-wrap {
+                overflow-x: auto;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                margin-top: 10px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+            }
+
+            thead th {
+                background: var(--navy2);
+                color: #fff;
+                text-align: left;
+                padding: 11px 10px;
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: .4px;
+                white-space: nowrap;
+            }
+
+            tbody td {
+                padding: 10px;
+                border-bottom: 1px solid var(--border);
+                vertical-align: top;
+            }
+
+            tbody tr:nth-child(even) {
+                background: #f9fafb;
+            }
+
+            tbody tr:hover {
+                background: #eff6ff;
+            }
+
+            /* PILLS */
+            .pill {
+                display: inline-block;
+                font-size: 11px;
+                font-weight: 700;
+                padding: 3px 8px;
+                border-radius: 999px;
+                white-space: nowrap;
+            }
+
+            .pill-blue {
+                background: #dbeafe;
+                color: #1e40af;
+            }
+
+            .pill-orange {
+                background: #ffedd5;
+                color: #9a3412;
+            }
+
+            .pill-green {
+                background: #d1fae5;
+                color: #065f46;
+            }
+
+            .pill-red {
+                background: #fee2e2;
+                color: #991b1b;
+            }
+
+            .pill-purple {
+                background: #ede9fe;
+                color: #5b21b6;
+            }
+
+            .pill-gold {
+                background: #fef3c7;
+                color: #92400e;
+            }
+
+            .pill-navy {
+                background: #e0e7ff;
+                color: #1e1b4b;
+            }
+
+            /* FORMS */
+            .err-form {
+                display: grid;
+                grid-template-columns: 170px 1fr 1fr auto;
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+
+            .inp {
+                width: 100%;
+                padding: 9px 10px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 13px;
+                background: #fff;
+            }
+
+            .inp:focus {
+                outline: none;
+                border-color: var(--blue);
+            }
+
+            .field {
+                margin-bottom: 14px;
+                text-align: left;
+            }
+
+            .field label {
+                display: block;
+                font-size: 11px;
+                font-weight: 700;
+                color: var(--muted);
+                margin-bottom: 5px;
+            }
+
+            .field input {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                font-size: 13px;
+                font-family: inherit;
+            }
+
+            /* MODAL + TOAST */
+            .modal-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 32, 64, .7);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 999;
+                padding: 16px;
+            }
+
+            .modal-card {
+                background: var(--card);
+                border-radius: 16px;
+                padding: 28px;
+                width: 100%;
+                max-width: 420px;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .2);
+            }
+
+            .modal-card h3 {
+                font-size: 20px;
+                font-weight: 800;
+                color: var(--navy);
+                margin-bottom: 6px;
+            }
+
+            .modal-card p {
+                font-size: 12px;
+                color: var(--muted);
+                margin-bottom: 18px;
+            }
+
+            .toast {
+                position: fixed;
+                bottom: 22px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--navy);
+                color: #fff;
+                padding: 10px 18px;
+                border-radius: 10px;
+                font-size: 13px;
+                font-weight: 700;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+                z-index: 1000;
+            }
+
+            /* BOTTOM NAV + CREDITS */
+            .bottom-nav {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin: 18px 0 6px;
+            }
+
+            .credits {
+                text-align: center;
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                padding: 18px;
+                font-size: 12px;
+                color: var(--muted);
+                line-height: 1.9;
+                margin-top: 10px;
+            }
+
+            @media (max-width:900px) {
+                .grid2 {
+                    grid-template-columns: 1fr;
+                }
+
+                .grid3 {
+                    grid-template-columns: 1fr;
+                }
+
+                .grid5 {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .err-form {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @media (max-width:768px) {
+                .grid4 {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .hero h1 {
+                    font-size: 24px;
+                }
+
+                .navbar {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .nav-right {
+                    justify-content: center;
+                }
+            }
+
+            @media print {
+                body {
+                    background: #fff;
+                    padding: 0;
+                }
+
+                .navbar,
+                .bottom-nav,
+                .tabs,
+                .btn,
+                .no-print {
+                    display: none !important;
+                }
+
+                .section,
+                .card,
+                .hero {
+                    break-inside: avoid;
+                }
+
+                .table-wrap {
+                    overflow: visible;
+                }
+
+                table {
+                    min-width: 0 !important;
+                    font-size: 10px;
+                }
+            }
+        
+  /* official footer */
+  .credits{text-align:center;font-size:12px;color:#6b7280;padding:18px 0 8px;margin-top:auto;line-height:1.5}
+  .credits .dev{color:#0f2040;font-weight:800;text-decoration:none}
+  .credits .dev:hover{text-decoration:underline}
+  .credits .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .credits .fb{color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none}
+  .credits .fb:hover{filter:brightness(.92)}
+  .credits .ig{background:#E1306C}.credits .wa{background:#25D366}.credits .cp{background:#0f2040}
+  .credits .copy{margin-top:8px}
+
+  /* feedback */
+  .credits .fbk{background:#f5b301;color:#111;border:0;cursor:pointer;font-family:inherit}
+  .fbk{border:0;cursor:pointer;font-family:inherit;background:#f5b301;color:#111}
+  .fb-overlay{position:fixed;inset:0;background:rgba(15,32,64,.7);display:flex;align-items:center;justify-content:center;z-index:1100;padding:16px}
+  .fb-overlay[hidden]{display:none}
+  .fb-box{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:380px;box-shadow:0 24px 40px -12px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;color:#111827;text-align:left}
+  .fb-box h3{font-size:18px;font-weight:800;color:#0f2040}
+  .fb-box p{font-size:13px;color:#6b7280;margin:6px 0 16px}
+  .fb-opt{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;margin-top:8px;text-decoration:none;color:#0f2040;font-weight:800;font-size:14px;background:#fff}
+  .fb-opt span{font-size:12px;font-weight:600;color:#6b7280}
+  .fb-opt:hover{border-color:#2563eb;background:#f8fbff}
+  .fb-opt.wa:hover{border-color:#25D366}
+  .fb-close{margin-top:14px;width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;font-weight:700;font-size:13px;cursor:pointer;color:#111827}
+  .fb-close:hover{background:#f9fafb}
+  .fbk:focus-visible,.fb-opt:focus-visible,.fb-close:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+</style>
+    </head>
+    <body>
+        <div class="wrap"> <!-- ================= TOP NAVBAR ================= -->
+            <nav class="navbar">
+                <div class="brand" onclick="goHome()"><span class="brand-dot"></span> TRACK<em>YOUR STUDIES</em> <span class="brand-sub">CA FOUNDATION</span></div>
+                <div id="nav-user-ctrl"></div>
+            </nav> <!-- ================= 1. LANDING (PUBLIC HOME) ================= -->
+            <section id="view-landing">
+                <div class="quote-box">
+                    <p id="quote-text">"Balance Sheet matches on the first try? Wake up, it's a dream!" — CA Exam Reality</p> <button class="btn btn-outline btn-sm" onclick="rotateQuote()">Next Quote &rarr;</button>
+                </div>
+                <header class="hero">
+                    <div>
+                        <div class="badge">CA FOUNDATION</div>
+                        <h1>WELCOME TO <span>TRACK YOUR STUDIES</span></h1>
+                        <p>A reverse-engineered 33-day study engine for CA Foundation (Jan 2027). Eliminate guesswork, track every session, and ensure 100% syllabus coverage.</p>
+                    </div> <button class="btn btn-gold">Open My Personal Tracker &rarr;</button>
+                </header>
+                <div class="grid3">
+                    <div class="card top-blue"> <small>Pillar 1</small>
+                        <h3>Reverse Planning</h3>
+                        <p>Syllabus sprint first, then revision in exact reverse exam order: Economics, QT, Law, Accounts.</p>
+                    </div>
+                    <div class="card top-orange"> <small>Pillar 2</small>
+                        <h3>The Daily Engine</h3>
+                        <p>Revision first, then the compulsory primary unit, secondary units, a 1-hour Law night, and 3.5+ hours of Accounts.</p>
+                    </div>
+                    <div class="card top-green"> <small>Pillar · Complete Toolkit</small>
+                        <h3>Pomodoro + Mock Analyzer</h3>
+                        <p>Built-in study timer (50/10, 90/15, 3-hr Mock), Error Log sweep slots, and a Mock Test Score Tracker with 40%/50%/Exemption checks.</p>
+                    </div>
+                </div>
+                <div class="grid3">
+                    <div class="card top-purple"> <small>Daily time</small>
+                        <h3>12.0 – 12.5 hrs</h3>
+                        <p>Plus a 1-hour Law night anchor and uninterrupted Accounts every night.</p>
+                    </div>
+                    <div class="card top-red"> <small>Pillar 3</small>
+                        <h3>Error Logs</h3>
+                        <p>Never carry missed targets forward. Log them and clear them on their pre-assigned Phase 2 date.</p>
+                    </div>
+                    <div class="card top-teal"> <small>How it works</small>
+                        <h3>Enter · Tick · Track</h3>
+                        <p>Enter your Name. Tick each session as you finish it. Progress saves automatically on this device.</p>
+                    </div>
+                </div>
+            </section> <!-- ================= 2. DASHBOARD (HOME + PROGRESS) ================= -->
+            <section id="view-dashboard" class="hidden">
+                <header class="hero">
+                    <div>
+                        <div class="badge">YOUR PROGRESS</div>
+                        <h1>HELLO, <span id="dash-name">Student</span></h1>
+                        <p id="dash-date"></p>
+                        <p>Target: 260+ marks across 4 papers.</p>
+                    </div>
+                    <div class="countdown">
+                        <div class="cd-num" id="cd-days">--</div>
+                        <div class="cd-hms" id="cd-hms">--:--:--</div>
+                        <div class="cd-label">Time left to Paper 1 · Jan 3, 2027</div>
+                    </div>
+                </header>
+                <div class="grid4" id="dash-stats"></div>
+                <div class="grid2">
+                    <div class="section">
+                        <h3>Today's Target Session</h3>
+                        <div class="badge" id="today-title" style="background:#e0e7ff;color:#1e1b4b;">—</div>
+                        <p class="sub" id="today-theme"></p>
+                        <p class="sub" id="today-sub" style="margin-bottom:10px;"></p>
+                        <div id="dash-focus"></div> <button class="btn btn-blue" style="margin-top:6px;" onclick="go('planner','p1')">Open Study Planner &rarr;</button>
+                    </div>
+                    <div class="section" id="progress">
+                        <h3>Subject-wise Progress</h3>
+                        <div id="dash-subjects"></div>
+                        <h3 style="margin-top:14px;">Phase Progress</h3>
+                        <div id="dash-phases"></div>
+                    </div>
+                </div>
+                <div class="section">
+                    <h3>Quick Launchpad</h3>
+                    <div class="grid5" style="margin-top:6px;"> <button class="slot" onclick="go('planner','p1')"><b>01 · Phase 1</b><span class="pill pill-blue">SPRINT</span>
+                            <p>Dec 1 – Dec 19</p>
+                        </button> <button class="slot" onclick="go('planner','p2')"><b>02 · Phase 2</b><span class="pill pill-green">REVISION</span>
+                            <p>Dec 20 – Jan 2</p>
+                        </button> <button class="slot" onclick="go('planner','exam')"><b>03 · Exam Week</b><span class="pill pill-purple">EXAMS</span>
+                            <p>Jan 3 – Jan 9</p>
+                        </button> <button class="slot" onclick="go('planner','units')"><b>04 · Unit Masterlist</b><span class="pill pill-orange">UNITS</span>
+                            <p>Every unit, one list</p>
+                        </button> <button class="slot" onclick="go('errors')"><b>05 · Error Log</b><span class="pill pill-red">URGENT</span>
+                            <p>Clear missed topics</p>
+                        </button> </div>
+                </div>
+                <div class="bottom-nav"> <button class="btn btn-outline" onclick="goBack()">&larr; Back</button> <button class="btn btn-outline" onclick="goHome()">&#8962; Home</button> <button class="btn btn-outline" onclick="goProgress()">&#128202; Progress</button> <button class="btn btn-outline" onclick="go('planner')">&#128197; Planner</button> </div>
+            </section> <!-- ================= 3. STUDY PLANNER ================= -->
+            <section id="view-planner" class="hidden">
+                <div class="section">
+                    <div class="sec-head">
+                        <div>
+                            <h2>Study <span>Planner</span></h2>
+                            <p class="sub">Tick each session when done. Every change saves to your profile automatically.</p>
+                        </div>
+                        <div class="head-actions no-print"> <button class="btn btn-outline" onclick="window.print()">&#128424; Print</button> <button class="btn btn-gold" onclick="saveNow()">Save Progress</button> </div>
+                    </div>
+                    <div class="tabs no-print"> <button class="tab" data-tab="overview" onclick="setTab('overview')">Overview</button> <button class="tab" data-tab="p1" onclick="setTab('p1')">Phase 1 · Sprint</button> <button class="tab" data-tab="p2" onclick="setTab('p2')">Phase 2 · Revision</button> <button class="tab" data-tab="exam" onclick="setTab('exam')">Exam Week</button> <button class="tab" data-tab="units" onclick="setTab('units')">Unit Masterlist</button> <button class="tab" data-tab="verify" onclick="setTab('verify')">Verification</button> </div>
+                    <div id="planner-content" style="margin-top:14px;"></div>
+                </div>
+                <div class="bottom-nav"> <button class="btn btn-outline" onclick="goBack()">&larr; Back</button> <button class="btn btn-outline" onclick="goHome()">&#8962; Home</button> <button class="btn btn-outline" onclick="goProgress()">&#128202; Progress</button> <button class="btn btn-outline" onclick="go('errors')">&#9888; Error Log</button> </div>
+            </section> <!-- ================= 4. ERROR LOG ================= -->
+            <section id="view-errors" class="hidden">
+                <div class="section">
+                    <div class="sec-head">
+                        <div>
+                            <h2>Error <span>Log</span></h2>
+                            <p class="sub">Log any missed unit or topic. Clear it on its Phase 2 slot.</p>
+                        </div>
+                    </div>
+                    <div class="err-form" style="margin-top:14px;"> <select id="err-subj" class="inp">
+                            <option value="QT">Quant Aptitude</option>
+                            <option value="ECO">Business Economics</option>
+                            <option value="LAW">Business Laws</option>
+                            <option value="ACC">Accounting</option>
+                        </select> <input id="err-topic" class="inp" placeholder="Topic / unit missed"> <input id="err-reason" class="inp" placeholder="Reason (time / concept / fatigue)"> <button class="btn btn-navy" onclick="addError()">Add to Log</button> </div>
+                    <div class="table-wrap">
+                        <table style="min-width:760px;">
+                            <thead>
+                                <tr>
+                                    <th>Added</th>
+                                    <th>Subject</th>
+                                    <th>Topic</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="err-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bottom-nav"> <button class="btn btn-outline" onclick="goBack()">&larr; Back</button> <button class="btn btn-outline" onclick="goHome()">&#8962; Home</button> <button class="btn btn-outline" onclick="goProgress()">&#128202; Progress</button> <button class="btn btn-outline" onclick="go('planner')">&#128197; Planner</button> </div>
+            </section> <!-- ================= CREDITS ================= -->
+            <footer class="credits">
+				<div>Developed by <a href="https://instagram.com/shamil.shn" target="_blank" rel="noopener" class="dev">@shamil.shn ↗</a></div>
+				<div class="fbtns"><a href="welcome.html#about" class="fb ab" style="background:#fff;color:#0f2040;border:1px solid #e5e7eb">ℹ️ About</a> <button type="button" class="fb fbk" id="fb-open" aria-haspopup="dialog">💌 Feedback</button> <a href="https://instagram.com/shamil.shn" target="_blank" rel="noopener" class="fb ig">📸 Instagram</a> <a href="https://wa.me/917594847467?text=Hi%20Shamil!%20I%20found%20your%20Track%20Your%20Studies" target="_blank" rel="noopener" class="fb wa">💬 WhatsApp</a> <a href="https://capro.in" target="_blank" rel="noopener" class="fb cp">🌐 capro.in</a></div>
+				<div class="copy">&copy; <span id="yr"></span> Track Your Studies · CA Foundation &bull; Progress saves on this device</div>
+			</footer>
+        </div> <!-- ================= AUTH MODAL ================= -->
+        <div id="auth-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <h3>Access Tracker</h3>
+                <p>Enter your Name. Progress is saved under your name automatically.</p>
+                <form onsubmit="handleAuth(event)">
+                    <div class="field"> <label>YOUR NAME</label> <input type="text" id="auth-name" placeholder="e.g. Rahul Sharma" required autocomplete="name"> </div> <button class="btn btn-navy btn-full" type="submit" style="margin-top:8px;">Enter My Workspace</button> <button class="btn btn-outline btn-full" type="button" style="margin-top:6px;" onclick="closeAuthModal()">Cancel</button> <!-- Privacy Note Box -->
+                    <div style="margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:#166534;"> <b>Privacy Note:</b> The data collected through this is only saved in <b>your own phone</b>. It is just for saving your progress. No real info is needed. Your name is only for friendly interaction and to save your progress data separately. </div>
+                </form>
+            </div>
+        </div>
+        <div id="toast" class="toast hidden"></div>
+        <script>
+            /* ================= CONFIG ================= */
+            const CONFIG = {
+            planStart: new Date(2026, 11, 1), /* Dec 1, 2026 = Day 1 */ examStart: new Date(2027, 0, 3, 14, 0, 0), /* Paper 1 start */ examEnd: new Date(2027, 0, 10) }; const DAY_MS = 86400000; /* ================= SUBJECTS & KINDS ================= */ const SUBJECTS = { QT: { name:'Quant Aptitude', paper:'Paper 3 · Jan 7', color:'#ea580c', pill:'pill-orange' }, ECO: { name:'Business Economics', paper:'Paper 4 · Jan 9', color:'#059669', pill:'pill-green' }, LAW: { name:'Business Laws', paper:'Paper 2 · Jan 5', color:'#dc2626', pill:'pill-red' }, ACC: { name:'Accounting', paper:'Paper 1 · Jan 3', color:'#2563eb', pill:'pill-blue' } }; const SUBJECT_ORDER = ['QT','ECO','LAW','ACC']; const KIND = { Core:'pill-orange', Primary:'pill-orange', Secondary:'pill-green', Revision:'pill-purple', Inevitable:'pill-blue', Error:'pill-red', Mock:'pill-gold', Drill:'pill-green', Rest:'pill-gold' }; /* ================= QUOTES ================= */ const QUOTES = [ { text:"Balance Sheet matches on the first try? Wake up, it's a dream!", author:"CA Exam Reality" }, { text:"CA = Can Anything. Challenge Accepted.", author:"Famous CA Saying" }, { text:"Rule #1: The Balance Sheet must tally. Rule #2: If it doesn't tally, see Rule #1.", author:"Library Wall Humor" }, { text:"Sleep is temporary, the CA prefix before your name is permanent.", author:"Ranker Motivation" }, { text:"A Chartered Accountant is someone who solves problems you didn't know you had, in ways you can't understand.", author:"Anonymous" }, { text:"Section numbers in the exam hall: the only thing that remembers itself.", author:"Law Student Joke" }, { text:"Quant Aptitude: where confidence goes to be tested in 2 hours.", author:"Foundation Batch Joke" } ]; let qIdx = 0; function rotateQuote(){ qIdx = (qIdx + 1) % QUOTES.length; const q = QUOTES[qIdx]; const elem = $('quote-text'); if (elem) elem.textContent = `"${q.text}" — ${q.author}`; } /* ================= PLAN DATA ================= */ const T = (u,s,k,t,x) => ({u,s,k,t,x}); const DAYS = [ /* Phase 1: Syllabus Sprint */ { d:1, phase:1, theme:'QT primary · Eco & Law secondary · Accounts inevitable', tasks:[ T('QT-P1','QT','Primary','06:30–14:30','Math of Finance (Ch 4) · Statistics Description (Ch 13) · LR Series & Coding (Ch 9)'), T('EC-S1','ECO','Secondary','15:30–17:30','Nature & Scope of Business Economics (Ch 1)'), T('LW-S1','LAW','Secondary','19:30–20:30','Regulatory Framework (Ch 1)'), T('AC-I1','ACC','Inevitable','20:30–00:00','Bank Reconciliation Statement (Ch 3)') ]}, { d:2, phase:1, theme:'QT primary · Eco secondary · LLP Act · Rectification', tasks:[ T('QT-P2','QT','Primary','06:30–14:30','Central Tendency & Dispersion (Ch 14) · Ratio & Indices (Ch 1) · LR Direction (Ch 10)'), T('EC-S2','ECO','Secondary','15:30–17:30','Business Cycles (Ch 5)'), T('LW-S2','LAW','Secondary','19:30–20:30','LLP Act Part 1 (Ch 5)'), T('AC-I2','ACC','Inevitable','20:30–00:00','Rectification of Errors (Ch 2)') ]}, { d:3, phase:1, theme:'QT primary · Eco secondary · LLP Act · Inventories', tasks:[ T('QT-P3','QT','Primary','06:30–14:30','P&C (Ch 5) · AP/GP (Ch 6) · Correlation & Regression (Ch 17) · Index Numbers (Ch 18) · LR Seating (Ch 11)'), T('EC-S3','ECO','Secondary','15:30–17:30','Theory of Demand & Elasticity (Ch 2)'), T('LW-S3','LAW','Secondary','19:30–20:30','LLP Act Part 2 (Ch 5)'), T('AC-I3','ACC','Inevitable','20:30–00:00','Inventories (Ch 4)') ]}, { d:4, phase:1, theme:'QT close · Eco secondary · Partnership · Depreciation', tasks:[ T('QT-P4','QT','Primary','06:30–14:30','Probability (Ch 15) · Distributions (Ch 16) · Equations & Inequalities (Ch 2–3) · Sets & Calculus (Ch 7–8) · LR Blood Relations (Ch 12) [CLOSE QT]'), T('EC-S4','ECO','Secondary','15:30–17:30','Consumer Behaviour & Supply (Ch 2)'), T('LW-S4','LAW','Secondary','19:30–20:30','Partnership Act Unit 1 (Ch 4)'), T('AC-I4','ACC','Inevitable','20:30–00:00','Depreciation & Amortisation (Ch 5)') ]}, { d:5, phase:1, theme:'Revision start · Economics primary · Partnership 2A · Bills', tasks:[ T('QT-R1','QT','Revision','06:30–08:00','Math of Finance Part 1 — SI, CI, Effective Rate'), T('EC-P1','ECO','Primary','09:00–16:00','Theory of Production & Cost (Ch 3)'), T('LW-S5','LAW','Secondary','19:30–20:30','Partnership Unit 2A — Rights & Duties (Sec 9–17)'), T('AC-I5','ACC','Inevitable','20:30–00:00','Bills of Exchange & Promissory Notes (Ch 6)') ]}, { d:6, phase:1, theme:'Revision · Economics primary · Partnership 2B · Final accounts', tasks:[ T('QT-R2','QT','Revision','06:30–08:00','Math of Finance Part 2 — Annuity, PV/FV, CAGR'), T('EC-P2','ECO','Primary','09:00–16:00','Price Determination in Different Markets (Ch 4)'), T('LW-S6','LAW','Secondary','19:30–20:30','Partnership Unit 2B — Third Parties (Sec 19–38)'), T('AC-I6','ACC','Inevitable','20:30–00:00','Final Accounts Part 1 — Non-Manufacturing (Ch 7)') ]}, { d:7, phase:1, theme:'Revision · National income · Partnership 3 · Manufacturing', tasks:[ T('QT-R3','QT','Revision','06:30–08:00','Central Tendency — AM, GM, HM, Median, Mode'), T('EC-P3','ECO','Primary','09:00–16:00','National Income & Keynesian Multiplier (Ch 6)'), T('LW-S7','LAW','Secondary','19:30–20:30','Partnership Unit 3 — Registration & Dissolution'), T('AC-I7','ACC','Inevitable','20:30–00:00','Final Accounts Part 2 & Manufacturing A/c (Ch 7)') ]}, { d:8, phase:1, theme:'Revision · Public finance · SOGA Unit 1 · NPO', tasks:[ T('QT-R4','QT','Revision','06:30–08:00','Dispersion — Range, MD, SD, QD, CV'), T('EC-P4','ECO','Primary','09:00–16:00','Public Finance (Ch 7) · Demand for Money (Ch 8)'), T('LW-S8','LAW','Secondary','19:30–20:30','Sale of Goods Act Unit 1 — Formation & Goods (Ch 3)'), T('AC-I8','ACC','Inevitable','20:30–00:00','NPO Part 1 — Subscriptions, R&P to I&E (Ch 8)') ]}, { d:9, phase:1, theme:'Revision · Economics close · SOGA Unit 2 · NPO Part 2', tasks:[ T('QT-R5','QT','Revision','06:30–08:00','Ratio, Indices, Logs + LR Series & Coding'), T('EC-P5','ECO','Primary','09:00–16:00','Money Supply, International Trade & Indian Economy (Ch 8–10) [CLOSE ECO]'), T('LW-S9','LAW','Secondary','19:30–20:30','Sale of Goods Unit 2 — Conditions & Warranties'), T('AC-I9','ACC','Inevitable','20:30–00:00','NPO Part 2 — Full Balance Sheet Problems (Ch 8)') ]}, { d:10, phase:1, theme:'Revision + Law primary · SOGA units 3–4 · Single entry', tasks:[ T('QT-R6','QT','Revision','06:30–07:45','Equations & Inequalities + LR Direction'), T('EC-R1','ECO','Revision','07:45–09:00','Nature & Scope + Demand Elasticity numericals'), T('LW-P1','LAW','Primary','10:00–15:30','Sale of Goods Units 3 & 4 — Transfer of Title, Unpaid Seller'), T('AC-S1','ACC','Secondary','16:00–17:30','Theoretical Framework (Ch 1 Units 1–3)'), T('LW-P1B','LAW','Primary','19:30–20:30','SOGA case-law writing drill'), T('AC-I10','ACC','Inevitable','20:30–00:00','Single Entry Part 1 — Statement of Affairs (Ch 9)') ]}, { d:11, phase:1, theme:'Revision + Contract Act · Accounts theory · Single entry 2', tasks:[ T('QT-R7','QT','Revision','06:30–07:45','Permutations & Combinations — circular, restrictions'), T('EC-R2','ECO','Revision','07:45–09:00','Consumer Behaviour, Supply & Business Cycles'), T('LW-P2','LAW','Primary','10:00–15:30','Contract Act Units 1–2 — Offer, Acceptance, Consideration (Sec 25)'), T('AC-S2','ACC','Secondary','16:00–17:30','Contingent Liabilities & Accounting Policies (Ch 1 Units 4–7)'), T('LW-P2B','LAW','Primary','19:30–20:30','Offer & Consideration case writing'), T('AC-I11','ACC','Inevitable','20:30–00:00','Single Entry Part 2 — Conversion to Double Entry (Ch 9)') ]}, { d:12, phase:1, theme:'Revision + Contract Act · Journal & ledger · Partnership basics', tasks:[ T('QT-R8','QT','Revision','06:30–07:45','AP/GP + LR Seating Arrangements'), T('EC-R3','ECO','Revision','07:45–09:00','Theory of Production & Cost MCQs'), T('LW-P3','LAW','Primary','10:00–15:30','Contract Act Unit 3 — Capacity, Free Consent, Void Agreements'), T('AC-S3','ACC','Secondary','16:00–17:30','Journal, Ledger & Trial Balance rules (Ch 2 Units 1–3)'), T('LW-P3B','LAW','Primary','19:30–20:30','Minor & Free Consent case writing'), T('AC-I12','ACC','Inevitable','20:30–00:00','Partnership Units 1–2 — Basics & Goodwill (Ch 10)') ]}, { d:13, phase:1, theme:'Revision + Contract Act · Subsidiary books · Admission', tasks:[ T('QT-R9','QT','Revision','06:30–07:45','Statistical Description + Index Numbers'), T('EC-R4','ECO','Revision','07:45–09:00','Price Determination market comparison matrix'), T('LW-P4','LAW','Primary','10:00–15:30','Contract Act Units 4–5 — Performance, Discharge, Breach'), T('AC-S4','ACC','Secondary','16:00–17:30','Subsidiary Books & Cash Book (Ch 2 Units 4–5)'), T('LW-P4B','LAW','Primary','19:30–20:30','Breach & damages case writing (Sec 73–75)'), T('AC-I13','ACC','Inevitable','20:30–00:00','Partnership Unit 3 — Admission of a Partner (Ch 10)') ]}, { d:14, phase:1, theme:'Revision + Contract Act · True/False drill · Retirement', tasks:[ T('QT-R10','QT','Revision','06:30–07:45','Correlation & Regression'), T('EC-R5','ECO','Revision','07:45–09:00','National Income numericals'), T('LW-P5','LAW','Primary','10:00–15:30','Contract Act Units 6–7 — Contingent, Quasi, Indemnity & Guarantee'), T('AC-S5','ACC','Secondary','16:00–17:30','True/False with Reasons Drill 1 (Ch 1–5)'), T('LW-P5B','LAW','Primary','19:30–20:30','Surety discharge & quasi-contract case writing'), T('AC-I14','ACC','Inevitable','20:30–00:00','Partnership Units 4–5 — Retirement & Death (Ch 10)') ]}, { d:15, phase:1, theme:'Revision + Contract Act · True/False drill 2 · Dissolution', tasks:[ T('QT-R11','QT','Revision','06:30–07:45','Probability — theorems & Bayes'), T('EC-R6','ECO','Revision','07:45–09:00','Public Finance & Fiscal Policy'), T('LW-P6','LAW','Primary','10:00–15:30','Contract Act Units 8–9 — Bailment, Pledge, Agency'), T('AC-S6','ACC','Secondary','16:00–17:30','True/False with Reasons Drill 2 (Ch 6–11)'), T('LW-P6B','LAW','Primary','19:30–20:30','Bailment & agency case writing'), T('AC-I15','ACC','Inevitable','20:30–00:00','Partnership Unit 6 — Dissolution (Garner v Murray) (Ch 10)') ]}, { d:16, phase:1, theme:'Revision + Companies Act · Theory drill · Company accounts', tasks:[ T('QT-R12','QT','Revision','06:30–07:45','Theoretical Distributions — Binomial, Poisson, Normal'), T('EC-R7','ECO','Revision','07:45–09:00','Money Market & RBI instruments'), T('LW-P7','LAW','Primary','10:00–15:30','Companies Act Part 1 — Corporate Veil, Classes of Companies (Ch 6)'), T('AC-S7','ACC','Secondary','16:00–17:30','Short Notes & Theory Drill (4–5 marks)'), T('LW-P7B','LAW','Primary','19:30–20:30','Companies case-law writing'), T('AC-I16','ACC','Inevitable','20:30–00:00','Company Accounts Units 1–2 — Issue & Pro-rata (Ch 11)') ]}, { d:17, phase:1, theme:'Revision + Companies Act · MOA/AOA · Forfeiture', tasks:[ T('QT-R13','QT','Revision','06:30–07:45','Sets, Functions + LR Blood Relations'), T('EC-R8','ECO','Revision','07:45–09:00','International Trade Units 1–3'), T('LW-P8','LAW','Primary','10:00–15:30','Companies Act Part 2 — MOA, AOA, Ultra Vires, Turquand (Ch 6)'), T('AC-S8','ACC','Secondary','16:00–17:30','Bad Debts & Provision for Doubtful Debts drill'), T('LW-P8B','LAW','Primary','19:30–20:30','Turquand rule & ultra vires cases'), T('AC-I17','ACC','Inevitable','20:30–00:00','Company Accounts Unit 2 — Forfeiture & Re-issue (Ch 11)') ]}, { d:18, phase:1, theme:'Revision + NI Act · Schedule III · Debentures', tasks:[ T('QT-R14','QT','Revision','06:30–07:45','Calculus — marginal, maxima/minima, integration'), T('EC-R9','ECO','Revision','07:45–09:00','Fixed vs floating exchange rates, FDI/FPI'), T('LW-P9','LAW','Primary','10:00–15:30','NI Act Part 1 — PN, BOE, Cheque, Holder in Due Course (Ch 7)'), T('AC-S9','ACC','Secondary','16:00–17:30','Schedule III Balance Sheet format & notes drill'), T('LW-P9B','LAW','Primary','19:30–20:30','NI Act presumptions & HDC cases'), T('AC-I18','ACC','Inevitable','20:30–00:00','Company Accounts Unit 3 — Issue of Debentures (Ch 11)') ]}, { d:19, phase:1, theme:'Revision + NI Act close · NPO drill · Bonus & redemption', tasks:[ T('QT-R15','QT','Revision','06:30–07:45','Full QT formula marathon + 50 tricky MCQs'), T('EC-R10','ECO','Revision','07:45–09:00','Indian Economy + economist names sheet'), T('LW-P10','LAW','Primary','10:00–15:30','NI Act Part 2 — Dishonour (Sec 138–142), Negotiation [CLOSE LAW]'), T('AC-S10','ACC','Secondary','16:00–17:30','NPO subscription & hidden goodwill quick drill'), T('LW-P10B','LAW','Primary','19:30–20:30','Sec 138 cheque bounce case writing'), T('AC-I19','ACC','Inevitable','20:30–00:00','Bonus / Right Issue & Redemption of Pref Shares & Debentures [CLOSE ACC]') ]}, /* Phase 2: Power Revision (Reverse Exam Order) */ { d:20, phase:2, theme:'Economics revision starts · Error log sweep', tasks:[ T('EC-PR1','ECO','Core','06:30–17:30','Micro Part 1 — Ch 1 Nature & Scope · Ch 2 Demand & Consumer Behaviour · Ch 3 Production & Cost (back MCQs & graphs)'), T('EC-ERR20','ECO','Error','18:30–21:30','Clear EC-S1 to EC-S4 leftovers + 50-MCQ timed sprint (Ch 1–3)'), T('AC-D1','ACC','Drill','22:30–00:00','Clear AC-S1 to AC-S4 errors + 2 BRS & 2 Rectification sums') ]}, { d:21, phase:2, theme:'Economics · Micro 2 & Macro 1', tasks:[ T('EC-PR2','ECO','Core','06:30–17:30','Micro Part 2 & Macro Part 1 — Ch 4 Price Determination · Ch 5 Business Cycles · Ch 6 National Income & Multiplier'), T('EC-ERR21','ECO','Error','18:30–21:30','Clear EC-P1 to EC-P3 + National Income & elasticity numericals'), T('AC-D2','ACC','Drill','22:30–00:00','Clear AC-S5 to AC-S7 + 2 Inventory & 2 Depreciation sums') ]}, { d:22, phase:2, theme:'Economics · Macro 2 · Full economics mock', tasks:[ T('EC-PR3','ECO','Core','06:30–17:30','Macro Part 2 — Ch 7 Public Finance · Ch 8 Money Market · Ch 9 International Trade · Ch 10 Indian Economy'), T('EC-MOCK22','ECO','Mock','18:30–21:30','Full 100-mark Economics mock (2 hrs timed) + 30-min mistake audit'), T('AC-D3','ACC','Drill','22:30–00:00','Clear AC-S8 to AC-S10 + 1 Bills & 1 NPO sum') ]}, { d:23, phase:2, theme:'Quant Aptitude starts · Finance & central tendency', tasks:[ T('QT-PR1','QT','Core','06:30–17:30','High-weightage core — Ch 4 Mathematics of Finance (shortcuts) + Ch 14 Central Tendency & Dispersion'), T('QT-ERR23','QT','Drill','18:30–21:30','80 timed TVM & central tendency MCQs (target under 1.2 min each)'), T('AC-D4','ACC','Drill','22:30–00:00','1 full Final Accounts problem (manufacturing + non-manufacturing)') ]}, { d:24, phase:2, theme:'Quant · Logical reasoning & core stats', tasks:[ T('QT-PR2','QT','Core','06:30–17:30','Logical Reasoning Ch 9–12 + Stats Ch 13, 17, 18'), T('QT-ERR24','QT','Drill','18:30–21:30','75 timed LR + stats MCQs under stopwatch'), T('AC-D5','ACC','Drill','22:30–00:00','1 full single-entry conversion problem') ]}, { d:25, phase:2, theme:'Quant · Algebra & probability', tasks:[ T('QT-PR3','QT','Core','06:30–17:30','Algebra & Probability — Ch 1, 2, 5, 6, 15, 16'), T('QT-ERR25','QT','Drill','18:30–21:30','Option-substitution trick drill (equations, AP/GP, ratios)'), T('AC-D6','ACC','Drill','22:30–00:00','Partnership admission + retirement full problems') ]}, { d:26, phase:2, theme:'Quant · Remaining math · Full QT mock', tasks:[ T('QT-PR4','QT','Core','06:30–17:30','Inequalities, Sets, Calculus + full 18-chapter formula sheet'), T('QT-MOCK26','QT','Mock','18:30–21:30','Full 100-mark QT mock (2 hrs OMR timed) + negative-marking audit'), T('AC-D7','ACC','Drill','22:30–00:00','Partnership dissolution + company forfeiture sum') ]}, { d:27, phase:2, theme:'Business Laws (priority) · Contract Act 1–5', tasks:[ T('LW-PR1','LAW','Core','06:30–17:30','Indian Contract Act Units 1–5 — Offer, Acceptance, Consideration, Capacity, Free Consent, Performance, Breach'), T('LW-ERR27','LAW','Error','18:30–21:30','Clear LW-S1 to LW-S4 + 8 case answers in IRAC format'), T('AC-D8','ACC','Drill','22:30–00:00','Issue of debentures + redemption of preference shares sum') ]}, { d:28, phase:2, theme:'Business Laws · Contract Act 6–9 + LLP', tasks:[ T('LW-PR2','LAW','Core','06:30–17:30','Contract Act Units 6–9 (contingent, indemnity, bailment, agency) + LLP Act'), T('LW-ERR28','LAW','Error','18:30–21:30','Clear LW-S5 to LW-S9 + section-number & keyword drill'), T('AC-D9','ACC','Drill','22:30–00:00','Bonus / right issue sum + 15 True/False with reasons') ]}, { d:29, phase:2, theme:'Business Laws · SOGA + Partnership', tasks:[ T('LW-PR3','LAW','Core','06:30–17:30','Sale of Goods Act (Ch 3) + Indian Partnership Act (Ch 4) — difference tables'), T('LW-RTP29','LAW','Drill','18:30–21:30','Latest RTP + 10 descriptive questions (18 min per 10 marks)'), T('AC-D10','ACC','Drill','22:30–00:00','Latest ICAI accounting RTP quick scan') ]}, { d:30, phase:2, theme:'Business Laws · Companies, NI Act · Full law mock', tasks:[ T('LW-PR4','LAW','Core','06:30–17:30','Companies Act (Ch 6) + NI Act (Ch 7) + Regulatory Framework (Ch 1)'), T('LW-MOCK30','LAW','Mock','18:30–21:30','Full 100-mark Business Laws mock (3 hrs descriptive) + self-evaluation'), T('AC-D11','ACC','Drill','22:30–00:00','Organise calculator, formats & error log for the 3-day accounts block') ]}, { d:31, phase:2, theme:'Accounting starts · Company & partnership', tasks:[ T('AC-PR1','ACC','Core','06:30–17:30','Company Accounts (Ch 11) + Partnership & LLP Accounts (Ch 10)'), T('AC-ERR31','ACC','Drill','18:30–21:30','Speed drill — 4 full 15-mark problems (2 company, 2 partnership) in 2.5 hrs'), T('AC-Q1A31','ACC','Drill','22:30–00:00','Compulsory Q1(a) True/False master bank + Schedule III review') ]}, { d:32, phase:2, theme:'Accounting · NPO, final accounts, single entry, depreciation', tasks:[ T('AC-PR2','ACC','Core','06:30–17:30','NPO (Ch 8) + Final Accounts (Ch 7) + Single Entry (Ch 9) + Depreciation (Ch 5) + Inventories (Ch 4)'), T('AC-MOCK32','ACC','Mock','18:30–21:30','Full 100-mark Accounting mock (3 hrs exam conditions) + step-marking audit'), T('AC-AUD32','ACC','Drill','22:30–00:00','Re-solve every adjustment missed in the mock') ]}, { d:33, phase:2, theme:'Final consolidation · Sleep early before Paper 1', tasks:[ T('AC-PR3','ACC','Core','06:30–17:30','BRS (Ch 3) + Rectification (Ch 2) + Bills (Ch 6) + Theory (Ch 1) + latest RTP / MTP highlights'), T('AC-LC33','ACC','Drill','18:30–20:30','Light consolidation — T/F bank, theory short notes, adjustment checklist'), T('SLEEP33','ACC','Rest','21:30–06:00','Sleep by 9:30 PM — 8+ hours before Paper 1 (Jan 3)') ]} ]; const EXAMS = [ { date:'Jan 3', title:'Paper 1: Accounting', time:'2:00–5:00 PM', am:'Skim T/F master sheet, Schedule III format, NPO format. Stop at 11:00 AM.', pm:'12:00 PM light lunch · 1:45–5:00 PM WRITE PAPER 1 (attempt Q1 compulsory first).', eve:'7:00–10:30 PM Law kickoff: Companies Act + LLP Act. Sleep 11:00 PM.' }, { date:'Jan 4', title:'Gap Day: Law', time:'13 hrs net', am:'6:00–9:30 AM Contract Act Units 1–6 · 10:00 AM–1:00 PM Units 7–9.', pm:'2:00–4:00 PM Sale of Goods Act · 4:15–6:00 PM Partnership Act.', eve:'6:30–8:30 PM NI Act (HDC, Sec 138) + Regulatory Framework · 9:00–10:30 PM case laws. Sleep 10:45 PM.' }, { date:'Jan 5', title:'Paper 2: Business Laws', time:'2:00–5:00 PM', am:'Section numbers, Latin maxims (Quid Pro Quo, Consensus Ad Idem, Caveat Emptor, Nemo Dat, Ultra Vires). Stop at 11:00 AM.', pm:'1:45–5:00 PM WRITE PAPER 2 — structure each case: Provision → Facts → Analysis → Conclusion.', eve:'7:00–10:30 PM QT kickoff: LR Ch 9–12 + Math of Finance formulas. Sleep 11:00 PM.' }, { date:'Jan 6', title:'Gap Day: QT', time:'13 hrs net', am:'6:00–9:30 AM Statistics core (Ch 13, 14, 17, 18) · 10:00 AM–1:00 PM Probability & Distributions (Ch 15–16).', pm:'2:00–4:30 PM Business Math (Ch 1–3, 5–6) · 4:45–6:00 PM Sets & Calculus (Ch 7–8).', eve:'6:30–8:30 PM 60 starred MCQs · 9:00–10:30 PM property sheets & calculator check. Sleep 10:45 PM.' }, { date:'Jan 7', title:'Paper 3: Quant Aptitude', time:'2:00–4:00 PM', am:'2-hour scan of the master formula sheet. Stop at 11:00 AM.', pm:'2:00–4:00 PM WRITE PAPER 3 — Round 1 direct questions · Round 2 option-plugging · Round 3 OMR check. No blind guessing.', eve:'6:30–10:30 PM Economics kickoff: Ch 1, Ch 2 and Ch 5. Sleep 11:00 PM.' }, { date:'Jan 8', title:'Gap Day: Economics', time:'13 hrs net', am:'6:00–9:00 AM Production & Cost + Price Determination · 9:30 AM–1:00 PM National Income numericals.', pm:'2:00–4:00 PM Public Finance · 4:15–6:00 PM Money Market.', eve:'6:30–8:45 PM International Trade + Indian Economy · 9:00–10:30 PM names sheet & error MCQs. Sleep 10:45 PM.' }, { date:'Jan 9', title:'Paper 4: Business Economics', time:'2:00–4:00 PM', am:'Market equilibrium table, national income chart, elasticity formulas. Stop at 11:00 AM.', pm:'2:00–4:00 PM WRITE PAPER 4 — read NOT / EXCEPT stems; conceptual MCQs first, numericals next, OMR last.', eve:'4:00 PM onwards: Foundation exams complete. Celebrate your discipline.' } ]; const ALL = DAYS.flatMap(day => day.tasks.filter(t => t.k !== 'Rest').map(t => ({ ...t, d: day.d, phase: day.phase }))); /* ================= STATE ================= */ let currentUser = null; let data = { tasks: {}, errors: [] }; let currentView = 'landing'; let planTab = 'overview'; let navHistory = []; const PROTECTED = ['dashboard', 'planner', 'errors']; /* ================= HELPERS ================= */ function $(id){ return document.getElementById(id); } function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); } function pct(a, b){ return b ? Math.round(a / b * 100) : 0; } function pad(n){ return String(n).padStart(2, '0'); } function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); } function dayIndex(d){ return Math.round((startOfDay(d) - startOfDay(CONFIG.planStart)) / DAY_MS) + 1; } function dateOfIndex(i){ const s = CONFIG.planStart; return new Date(s.getFullYear(), s.getMonth(), s.getDate() + i - 1); } function fmtDate(i){ return dateOfIndex(i).toLocaleDateString('en-US', { month:'short', day:'numeric' }); } function inRange(range, now){ const [a, b] = range.split(/[–-]/).map(x => { const [h, m] = x.split(':').map(Number); return h * 60 + m; }); let n = now.getHours() * 60 + now.getMinutes(); let e = b; if (e <= a) e += 1440; if (n < a) n += 1440; return n >= a && n < e; } function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.add('hidden'), 1800); } /* ================= STATS ================= */ function stats(){ const done = ALL.filter(t => data.tasks[t.u]).length; const subj = {}, ph = {}; SUBJECT_ORDER.forEach(s => { const l = ALL.filter(t => t.s === s); subj[s] = { total: l.length, done: l.filter(t => data.tasks[t.u]).length }; }); [1, 2].forEach(p => { const l = ALL.filter(t => t.phase === p); ph[p] = { total: l.length, done: l.filter(t => data.tasks[t.u]).length }; }); return { total: ALL.length, done, pct: pct(done, ALL.length), subj, ph, pendingErrors: data.errors.filter(e => !e.cleared).length }; } /* ================= NAVIGATION ================= */ function renderNav(){ const c = $('nav-user-ctrl'); if (!currentUser) { c.innerHTML = `<button class="btn btn-navy">Login / Register</button>`; return; } const link = (v, label) => `<button class="nav-link ${currentView === v ? 'active' : ''}" onclick="go('${v}')">${label}</button>`; c.innerHTML = ` <div class="nav-right"> ${link('dashboard', 'Home')} ${link('planner', 'Planner')} ${link('errors', 'Error Log')} <span class="nav-user">${esc(currentUser.name)}</span> <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button> </div>`; } function show(view, tab){ currentView = view; if (tab) planTab = tab; ['landing', 'dashboard', 'planner', 'errors'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== view)); if (currentUser) sessionStorage.setItem('mt27_view', view); renderNav(); if (view === 'dashboard') renderDashboard(); if (view === 'planner') renderPlanner(); if (view === 'errors') renderErrors(); window.scrollTo(0, 0); } function go(view, tab){ if (PROTECTED.includes(view) && !currentUser) { openAuthModal(); return; } if (view !== currentView) navHistory.push(currentView); show(view, tab); } function goBack(){ const prev = navHistory.pop(); show(prev || (currentUser ? 'dashboard' : 'landing')); } function goHome(){ go(currentUser ? 'dashboard' : 'landing'); } function goProgress(){ go(currentUser ? 'dashboard' : 'landing'); if (currentUser) setTimeout(() => $('progress').scrollIntoView({ behavior: 'smooth' }), 60); } function openEntry(){ currentUser ? go('dashboard') : openAuthModal(); } /* ================= AUTH (NAME ONLY) ================= */ function openAuthModal(){ $('auth-modal').classList.remove('hidden'); setTimeout(() => $('auth-name').focus(), 50); } function closeAuthModal(){ $('auth-modal').classList.add('hidden'); } function loadUser(name, key){ currentUser = { name, key }; const raw = localStorage.getItem(key); let parsed = {}; try { parsed = raw ? JSON.parse(raw) : {}; } catch (err) { parsed = {}; } data = { tasks: parsed.tasks || {}, errors: parsed.errors || [] }; } function saveToStorage(){ if (currentUser) localStorage.setItem(currentUser.key, JSON.stringify(data)); } function handleAuth(e){ e.preventDefault(); const name = $('auth-name').value.trim().replace(/\s+/g, ' '); if (!name) return; const key = `mt27_v3_${name.toLowerCase().replace(/\s+/g, '_')}`; loadUser(name, key); sessionStorage.setItem('mt27_session', JSON.stringify({ name, key })); localStorage.setItem('mt27_last', JSON.stringify({ name, level: 'foundation', lastLogin: new Date().toISOString() })); closeAuthModal(); navHistory = []; go('dashboard'); } function logout(){ currentUser = null; data = { tasks: {}, errors: [] }; navHistory = []; sessionStorage.removeItem('mt27_session'); sessionStorage.removeItem('mt27_view'); show('landing'); } /* ================= COUNTDOWN ================= */ function tickCountdown(){ const now = new Date(); const diff = CONFIG.examStart - now; if (now > CONFIG.examEnd) { $('cd-days').textContent = '✓'; $('cd-hms').textContent = 'Exams complete'; return; } if (diff <= 0) { $('cd-days').textContent = 'GO!'; $('cd-hms').textContent = 'Paper 1 in progress'; return; } const d = Math.floor(diff / DAY_MS); const h = Math.floor(diff % DAY_MS / 3600000); const m = Math.floor(diff % 3600000 / 60000); const s = Math.floor(diff % 60000 / 1000); $('cd-days').textContent = d + ' days'; $('cd-hms').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`; } /* ================= RENDER HELPERS ================= */ function taskRow(t, live){ const on = !!data.tasks[t.u]; if (t.k === 'Rest') { return `<div class="task rest"><span class="pill pill-gold">Rest</span> <span class="mono">${t.t}</span> ${esc(t.x)}</div>`; } return ` <label class="task ${on ? 'done' : ''} ${live ? 'now' : ''}"> <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleTask('${t.u}', this.checked)"> <div> <div class="task-meta"> ${live ? '<span class="pill pill-gold">NOW</span>' : ''} <span class="pill ${KIND[t.k] || 'pill-navy'}">${t.k}</span> <span class="mono">${t.t}</span> <span class="pill pill-navy">${SUBJECTS[t.s].name}</span> </div> <div class="task-text"><b>${esc(t.u)}</b> · ${esc(t.x)}</div> </div> </label>`; } /* ================= DASHBOARD ================= */ function renderDashboard(){ const now = new Date(); const s = stats(); $('dash-name').textContent = currentUser.name; $('dash-date').textContent = now.toLocaleDateString('en-US', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); $('dash-stats').innerHTML = ` <div class="card top-blue"><small>Overall progress</small><div class="stat-num">${s.pct}%</div><div class="stat-sub">${s.done} of ${s.total} sessions done</div></div> <div class="card top-green"><small>Phase 1 · Sprint</small><div class="stat-num">${pct(s.ph[1].done, s.ph[1].total)}%</div><div class="stat-sub">Syllabus coverage</div></div> <div class="card top-orange"><small>Phase 2 · Revision</small><div class="stat-num">${pct(s.ph[2].done, s.ph[2].total)}%</div><div class="stat-sub">Mocks & error sweeps</div></div> <div class="card top-red"><small>Pending errors</small><div class="stat-num">${s.pendingErrors}</div><div class="stat-sub">Topics waiting to be cleared</div></div>`; renderToday(now); $('dash-subjects').innerHTML = SUBJECT_ORDER.map(k => { const st = s.subj[k], p = pct(st.done, st.total), S = SUBJECTS[k]; return ` <div class="bar-row"> <div class="bar-head"><span>${S.name} <span class="muted">· ${S.paper}</span></span><span>${p}%</span></div> <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${S.color};"></div></div> </div>`; }).join(''); $('dash-phases').innerHTML = [[1, 'Phase 1 · Syllabus Sprint (Dec 1–19)'], [2, 'Phase 2 · Power Revision (Dec 20–Jan 2)']].map(([p, label]) => { const v = pct(s.ph[p].done, s.ph[p].total); return ` <div class="bar-row"> <div class="bar-head"><span>${label}</span><span>${v}% <span class="muted">(${s.ph[p].done}/${s.ph[p].total})</span></span></div> <div class="bar-track"><div class="bar-fill" style="width:${v}%;background:var(--navy2);"></div></div> </div>`; }).join(''); tickCountdown(); } function renderToday(now){ const idx = dayIndex(now); const box = $('dash-focus'); if (idx >= 1 && idx <= 33) { const day = DAYS[idx - 1]; const trk = day.tasks.filter(t => t.k !== 'Rest'); const done = trk.filter(t => data.tasks[t.u]).length; $('today-title').textContent = `Day ${idx} · ${fmtDate(idx)} · Phase ${day.phase}`; $('today-theme').textContent = day.theme; $('today-sub').textContent = `${done} of ${trk.length} sessions done`; box.innerHTML = day.tasks.map(t => taskRow(t, t.k !== 'Rest' && inRange(t.t, now))).join(''); } else if (idx >= 34 && idx <= 40) { const e = EXAMS[idx - 34]; $('today-title').textContent = `${e.date} · ${e.title}`; $('today-theme').textContent = e.time; $('today-sub').textContent = 'Exam week — stay disciplined'; box.innerHTML = ` <div class="task rest"><b>Morning:</b> ${esc(e.am)}</div> <div class="task rest"><b>Afternoon / Exam:</b> ${esc(e.pm)}</div> <div class="task rest"><b>Evening:</b> ${esc(e.eve)}</div>`; } else if (idx < 1) { $('today-title').textContent = 'Plan not started yet'; $('today-theme').textContent = `Starts ${fmtDate(1)} · ${1 - idx} day(s) to go`; $('today-sub').textContent = ''; box.innerHTML = `<p class="empty">Your sessions appear here once the plan begins.</p>`; } else { $('today-title').textContent = 'Plan complete'; $('today-theme').textContent = 'All sessions finished'; $('today-sub').textContent = ''; box.innerHTML = `<p class="empty">Review your Error Log and the Verification tab in the planner.</p>`; } } /* ================= PLANNER ================= */ function setTab(tab){ planTab = tab; renderPlanner(); } function renderPlanner(){ document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === planTab)); const box = $('planner-content'); if (planTab === 'overview') box.innerHTML = OVERVIEW_HTML; else if (planTab === 'p1') box.innerHTML = dayTable(1); else if (planTab === 'p2') box.innerHTML = dayTable(2); else if (planTab === 'exam') box.innerHTML = examTable(); else if (planTab === 'units') box.innerHTML = unitTable(); else if (planTab === 'verify') box.innerHTML = VERIFY_HTML; } function dayTable(phase){ const idx = dayIndex(new Date()); const title = phase === 1 ? 'Phase 1 · Syllabus Sprint (Dec 1 – Dec 19)' : 'Phase 2 · Power Revision · Reverse Exam Order (Dec 20 – Jan 2)'; const rows = DAYS.filter(d => d.phase === phase).map(d => { const trk = d.tasks.filter(t => t.k !== 'Rest'); const done = trk.filter(t => data.tasks[t.u]).length; const isToday = idx === d.d; return ` <tr class="${isToday ? 'today-row' : ''}"> <td class="mono">D${d.d}</td> <td class="mono">${fmtDate(d.d)}${isToday ? '<br><span class="pill pill-gold">TODAY</span>' : ''}</td> <td style="min-width:150px;">${esc(d.theme)}</td> <td style="min-width:520px;">${d.tasks.map(t => taskRow(t, false)).join('')}</td> <td>${done === trk.length ? '<span class="pill pill-green">Complete</span>' : `<span class="pill pill-gold">${done}/${trk.length}</span>`}</td> </tr>`; }).join(''); return ` <h3 class="sub-h">${title}</h3> <div class="table-wrap"> <table style="min-width:960px;"> <thead><tr><th>Day</th><th>Date</th><th>Focus</th><th>Sessions (tick when done)</th><th>Status</th></tr></thead> <tbody>${rows}</tbody> </table> </div>`; } function examTable(){ const rows = EXAMS.map(e => ` <tr> <td class="mono">${e.date}</td> <td><b>${esc(e.title)}</b><br><span class="muted">${esc(e.time)}</span></td> <td>${esc(e.am)}</td> <td>${esc(e.pm)}</td> <td>${esc(e.eve)}</td> </tr>`).join(''); return ` <h3 class="sub-h">Phase 3 · Exam Phase & Gap-Day Strategy (Jan 3 – Jan 9)</h3> <div class="table-wrap"> <table style="min-width:980px;"> <thead><tr><th>Date</th><th>Exam / Gap</th><th>Morning</th><th>Afternoon / Exam</th><th>Evening & Night</th></tr></thead> <tbody>${rows}</tbody> </table> </div>`; } function unitTable(){ const order = SUBJECT_ORDER; const rows = ALL.slice() .sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s) || a.d - b.d) .map(t => { const on = !!data.tasks[t.u]; return ` <tr class="${on ? 'cleared' : ''}"> <td><span class="pill ${SUBJECTS[t.s].pill}">${SUBJECTS[t.s].name}</span></td> <td class="mono">${esc(t.u)}</td> <td class="mono">D${t.d} · ${fmtDate(t.d)}</td> <td><span class="pill ${KIND[t.k] || 'pill-navy'}">${t.k}</span></td> <td>${esc(t.x)}</td> <td class="center"><input type="checkbox" ${on ? 'checked' : ''} onchange="toggleTask('${t.u}', this.checked)"></td> </tr>`; }).join(''); return ` <h3 class="sub-h">Unit Partitioning Masterlist (${ALL.length} trackable units)</h3> <div class="table-wrap"> <table style="min-width:860px;"> <thead><tr><th>Subject</th><th>Unit</th><th>Day</th><th>Type</th><th>Topic / Task</th><th>Done</th></tr></thead> <tbody>${rows}</tbody> </table> </div>`; } /* ================= STATIC PLANNER SECTIONS ================= */ const OVERVIEW_HTML = ` <div class="grid4"> <div class="card top-blue"><small>Paper 1 · Jan 3</small><h3>Accounting</h3><p>100 marks · Target 65+</p></div> <div class="card top-red"><small>Paper 2 · Jan 5</small><h3>Business Laws</h3><p>100 marks · Priority subject</p></div> <div class="card top-orange"><small>Paper 3 · Jan 7</small><h3>Quant Aptitude</h3><p>100 marks · Target 55+</p></div> <div class="card top-green"><small>Paper 4 · Jan 9</small><h3>Business Economics</h3><p>100 marks · Target 65+</p></div> </div> <h3 class="sub-h">Daily execution engine (12.0–12.5 hrs)</h3> <div class="grid5"> <div class="slot"><b>06:30 – 08:00</b><span class="pill pill-purple">Revision</span><p>Yesterday's units, first-pass recall</p></div> <div class="slot"><b>09:00 – 16:00</b><span class="pill pill-orange">Primary</span><p>Compulsory unit. Must close today.</p></div> <div class="slot"><b>16:00 – 17:30</b><span class="pill pill-green">Secondary</span><p>Unfinished? Stop and log it.</p></div> <div class="slot"><b>19:30 – 20:30</b><span class="pill pill-red">Law night</span><p>1 hour Law or case writing</p></div> <div class="slot"><b>20:30 – 00:00+</b><span class="pill pill-blue">Accounts</span><p>3.5+ hours inevitable Accounts</p></div> </div> <h3 class="sub-h">Golden rules</h3> <div class="table-wrap"> <table style="min-width:700px;"> <thead><tr><th>Rule</th><th>Protocol</th><th>Target</th></tr></thead> <tbody> <tr><td><b>Exam order</b></td><td>Jan 3 Accounts · Jan 5 Law · Jan 7 QT · Jan 9 Economics</td><td>400 marks</td></tr> <tr><td><b>Starting point</b></td><td>QT, Law and Economics at 0%. Accounts has basic familiarity.</td><td>100% syllabus by Dec 19</td></tr> <tr><td><b>Error log rule</b></td><td>If a Secondary unit is unfinished when its slot ends, STOP. Never carry it to the next day. Log it.</td><td>Zero Phase 1 backlog</td></tr> <tr><td><b>Night pairing</b></td><td>Law (1 hr) right before uninterrupted Accounts (3.5+ hrs)</td><td>4.5+ hrs every night</td></tr> <tr><td><b>Phase 2 Accounts slot</b></td><td>10:30 PM–12:00 AM kept for error-log and problem maintenance</td><td>11 drills + 3 full days</td></tr> <tr><td><b>Exam-day cut-off</b></td><td>Stop studying at 11:00 AM on every exam day. Rest, then start the next paper's kickoff at 7:00 PM.</td><td>8+ hrs sleep before each paper</td></tr> </tbody> </table> </div>`; const VERIFY_HTML = ` <h3 class="sub-h">A. Unit counts vs days available</h3> <div class="table-wrap"> <table style="min-width:820px;"> <thead><tr><th>Subject</th><th>Primary units</th><th>Secondary units</th><th>Inevitable units</th><th>Phase 1 revision</th><th>Phase 2 revision</th><th>Coverage check</th><th>Audit</th></tr></thead> <tbody> <tr><td><b>Quant Aptitude</b></td><td>4 (Dec 1–4)</td><td>0</td><td>0</td><td>15 (Dec 5–19)</td><td>4 full days (Dec 23–26)</td><td class="mono">4 × 25.00% = 100.00%</td><td><span class="pill pill-green">VERIFIED ✓</span></td></tr> <tr><td><b>Business Economics</b></td><td>5 (Dec 5–9)</td><td>4 (Dec 1–4)</td><td>0</td><td>10 (Dec 10–19)</td><td>3 full days (Dec 20–22)</td><td class="mono">5 × 14.29% + 4 × 7.14% = 100.00%</td><td><span class="pill pill-green">VERIFIED ✓</span></td></tr> <tr><td><b>Business Laws</b></td><td>10 (Dec 10–19)</td><td>9 (Dec 1–9)</td><td>1 h/night</td><td>Done in Phase 2</td><td>4 full days (Dec 27–30)</td><td class="mono">10 × 6.90% + 9 × 3.45% = 100.00%</td><td><span class="pill pill-green">VERIFIED ✓</span></td></tr> <tr><td><b>Accounting</b></td><td>0</td><td>10 (Dec 10–19)</td><td>19 (Dec 1–19)</td><td>Done in Phase 2</td><td>11 night drills + 3 full days (Dec 31–Jan 2)</td><td class="mono">10 × 2.08% + 19 × 4.17% = 100.00%</td><td><span class="pill pill-green">VERIFIED ✓</span></td></tr> </tbody> </table> </div> <h3 class="sub-h">B. Daily workload balance</h3> <div class="table-wrap"> <table style="min-width:820px;"> <thead><tr><th>Phase</th><th>Dates</th><th>Daily net hours</th><th>Primary / main avg</th><th>Secondary / revision avg</th><th>Night law + accounts avg</th><th>Overall</th></tr></thead> <tbody> <tr><td><b>Sub-phase 1.1</b></td><td>Dec 1–4 (4 days)</td><td class="mono">12.0 hrs</td><td class="mono">3.50</td><td class="mono">2.88</td><td class="mono">2.94</td><td class="mono"><b>3.08 / 5.0</b></td></tr> <tr><td><b>Sub-phase 1.2</b></td><td>Dec 5–9 (5 days)</td><td class="mono">12.0 hrs</td><td class="mono">3.70</td><td class="mono">3.00</td><td class="mono">3.45</td><td class="mono"><b>3.42 / 5.0</b></td></tr> <tr><td><b>Sub-phase 1.3</b></td><td>Dec 10–19 (10 days)</td><td class="mono">12.5 hrs</td><td class="mono">3.80</td><td class="mono">2.72</td><td class="mono">3.80</td><td class="mono"><b>3.24 / 5.0</b></td></tr> <tr><td><b>Phase 2</b></td><td>Dec 20–Jan 2 (14 days)</td><td class="mono">12.0 hrs</td><td class="mono">3.50</td><td class="mono">3.50</td><td class="mono">3.25</td><td class="mono"><b>3.42 / 5.0</b></td></tr> <tr><td><b>Phase 3</b></td><td>Jan 3–9 (7 days)</td><td class="mono">Exam + 13 hr gap</td><td class="mono">Rapid recall</td><td class="mono">ICAI papers</td><td class="mono">Next-paper kickoff</td><td class="mono"><b>Exam paced</b></td></tr> </tbody> </table> </div>`; /* ================= ERROR LOG ================= */ function renderErrors(){ const rows = data.errors.slice().reverse().map(e => ` <tr class="${e.cleared ? 'cleared' : ''}"> <td class="mono">${esc(e.added)}</td> <td><span class="pill ${SUBJECTS[e.subj].pill}">${SUBJECTS[e.subj].name}</span></td> <td>${esc(e.topic)}</td> <td>${esc(e.reason) || '—'}</td> <td><span class="pill ${e.cleared ? 'pill-green' : 'pill-red'}">${e.cleared ? 'Cleared' : 'Pending'}</span></td> <td> <button class="btn btn-outline btn-sm" onclick="toggleError(${e.id})">${e.cleared ? 'Reopen' : 'Mark cleared'}</button> <button class="btn btn-outline btn-sm" onclick="deleteError(${e.id})">Delete</button> </td> </tr>`).join('') || `<tr><td colspan="6" class="muted center" style="padding:20px;">No errors logged yet. Add the topics you missed.</td></tr>`; $('err-body').innerHTML = rows; } function addError(){ const topic = $('err-topic').value.trim(); if (!topic) { toast('Please enter a topic'); return; } data.errors.push({ id: Date.now(), added: new Date().toLocaleDateString('en-US', { month:'short', day:'numeric' }), subj: $('err-subj').value, topic, reason: $('err-reason').value.trim(), cleared: false }); $('err-topic').value = ''; $('err-reason').value = ''; saveToStorage(); refresh(); toast('Added to Error Log'); } function toggleError(id){ const e = data.errors.find(x => x.id === id); if (e) e.cleared = !e.cleared; saveToStorage(); refresh(); } function deleteError(id){ data.errors = data.errors.filter(x => x.id !== id); saveToStorage(); refresh(); } /* ================= ACTIONS ================= */ function refresh(){ if (currentView === 'dashboard') renderDashboard(); if (currentView === 'planner') renderPlanner(); if (currentView === 'errors') renderErrors(); } function toggleTask(id, on){ data.tasks[id] = on; saveToStorage(); refresh(); } function saveNow(){ saveToStorage(); toast('Progress saved ✓'); } /* ================= INIT ================= */ (function init(){ const session = sessionStorage.getItem('mt27_session'); if (session) { try { const { name, key } = JSON.parse(session); if (name && key) loadUser(name, key); } catch(e){} } const last = sessionStorage.getItem('mt27_view'); const startView = currentUser ? (PROTECTED.includes(last) ? last : 'dashboard') : 'landing'; show(startView);     
+            tickCountdown();
+            setInterval(tickCountdown, 1000);
+            if ($('yr')) $('yr').textContent = new Date().getFullYear();
+            })();
+        </script>
+    <script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script>
+<div class="fb-overlay" id="fb-modal" hidden>
+  <div class="fb-box" role="dialog" aria-modal="true" aria-labelledby="fb-title">
+    <h3 id="fb-title">Send feedback</h3>
+    <p>Found a bug, have an idea or want to say hello? Pick how you'd like to reach Shamil.</p>
+    <a class="fb-opt" href="mailto:shamilshanpk@gmail.com?subject=Track%20Your%20Studies%20feedback" target="_blank" rel="noopener">✉️ Email <span>shamilshanpk@gmail.com</span></a>
+    <a class="fb-opt wa" href="https://wa.me/917594847467?text=Hi%20Shamil!%20I%20have%20feedback%20about%20Track%20Your%20Studies" target="_blank" rel="noopener">💬 WhatsApp <span>+91 75948 47467</span></a>
+    <button type="button" class="fb-close" id="fb-close">Close</button>
+  </div>
+</div>
+<script>(function(){
+  var m=document.getElementById("fb-modal"),o=document.getElementById("fb-open"),c=document.getElementById("fb-close");
+  if(!m||!o)return;
+  function open(){m.hidden=false;c.focus();}
+  function close(){m.hidden=true;o.focus();}
+  o.addEventListener("click",open);c.addEventListener("click",close);
+  m.addEventListener("click",function(e){if(e.target===m)close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)close();});
+})();</script>
+</body>
+</html>

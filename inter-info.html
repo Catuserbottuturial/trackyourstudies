@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>CA Inter dashboard | Track Your Studies</title>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+		<style>
+			:root {
+				--bg: #f3f6fa;
+				--card: #ffffff;
+				--navy: #0b192c;
+				--navy2: #162a45;
+				--gold: #f59e0b;
+				--teal: #0d9488;
+				--blue: #2563eb;
+				--green: #059669;
+				--red: #dc2626;
+				--orange: #ea580c;
+				--purple: #7c3aed;
+				--pink: #db2777;
+				--indigo: #4f46e5;
+				--border: #e2e8f0;
+				--text: #0f172a;
+				--muted: #64748b;
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: 'Inter', system-ui, sans-serif;
+				background: var(--bg);
+				color: var(--text);
+				line-height: 1.5;
+				padding: 16px;
+			}
+
+			.wrap {
+				max-width: 1220px;
+				margin: 0 auto;
+			}
+
+			.hidden {
+				display: none !important;
+			}
+
+			.muted {
+				color: var(--muted);
+			}
+
+			.center {
+				text-align: center;
+			}
+
+			.mono {
+				font-family: 'JetBrains Mono', monospace;
+				font-weight: 700;
+				font-size: 12px;
+				white-space: nowrap;
+			}
+
+			/* NAVBAR */
+			.navbar {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 12px 18px;
+				margin-bottom: 16px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				flex-wrap: wrap;
+				gap: 10px;
+				box-shadow: 0 2px 8px rgba(11, 25, 44, .04);
+			}
+
+			.brand {
+				font-weight: 800;
+				font-size: 18px;
+				color: var(--navy);
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				cursor: pointer;
+			}
+
+			.brand em {
+				font-style: normal;
+				color: var(--teal);
+			}
+
+			.brand-sub {
+				font-size: 11px;
+				font-weight: 800;
+				background: #ccfbf1;
+				color: #115e59;
+				padding: 3px 8px;
+				border-radius: 999px;
+				letter-spacing: .4px;
+			}
+
+			.brand-dot {
+				width: 10px;
+				height: 10px;
+				background: var(--gold);
+				border-radius: 50%;
+			}
+
+			.nav-right {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				flex-wrap: wrap;
+			}
+
+			.nav-link {
+				background: none;
+				border: none;
+				font-family: inherit;
+				font-size: 13px;
+				font-weight: 700;
+				color: var(--muted);
+				padding: 8px 12px;
+				border-radius: 8px;
+				cursor: pointer;
+				transition: .15s;
+			}
+
+			.nav-link:hover,
+			.nav-link.active {
+				background: #f0fdfa;
+				color: var(--teal);
+			}
+
+			.nav-user {
+				font-size: 12px;
+				font-weight: 700;
+				color: var(--navy);
+				margin: 0 4px;
+			}
+
+			.track-select-nav {
+				padding: 6px 10px;
+				border-radius: 8px;
+				border: 1px solid #99f6e4;
+				background: #f0fdfa;
+				color: #0f766e;
+				font-family: inherit;
+				font-size: 12px;
+				font-weight: 800;
+				cursor: pointer;
+			}
+
+			/* BUTTONS */
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 6px;
+				font-family: inherit;
+				font-size: 13px;
+				font-weight: 700;
+				padding: 9px 16px;
+				border-radius: 10px;
+				border: 1px solid transparent;
+				cursor: pointer;
+				transition: .15s;
+				white-space: nowrap;
+			}
+
+			.btn-sm {
+				padding: 5px 10px;
+				font-size: 11px;
+			}
+
+			.btn-gold {
+				background: var(--gold);
+				color: #111;
+			}
+
+			.btn-gold:hover {
+				filter: brightness(.95);
+			}
+
+			.btn-navy {
+				background: var(--navy);
+				color: #fff;
+			}
+
+			.btn-navy:hover {
+				background: var(--navy2);
+			}
+
+			.btn-teal {
+				background: var(--teal);
+				color: #fff;
+			}
+
+			.btn-teal:hover {
+				filter: brightness(.93);
+			}
+
+			.btn-blue {
+				background: var(--blue);
+				color: #fff;
+			}
+
+			.btn-blue:hover {
+				filter: brightness(.93);
+			}
+
+			.btn-outline {
+				background: #fff;
+				color: var(--text);
+				border-color: var(--border);
+			}
+
+			.btn-outline:hover {
+				background: #f8fafc;
+				border-color: #cbd5e1;
+			}
+
+			.btn-full {
+				width: 100%;
+			}
+
+			/* HERO */
+			.hero {
+				background: linear-gradient(135deg, var(--navy) 0%, #132e4f 60%, #0f3d3e 100%);
+				color: #fff;
+				padding: 32px 28px;
+				border-radius: 18px;
+				margin-bottom: 16px;
+				position: relative;
+				overflow: hidden;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 20px;
+				flex-wrap: wrap;
+			}
+
+			.hero::after {
+				content: "";
+				position: absolute;
+				right: -40px;
+				top: -40px;
+				width: 240px;
+				height: 240px;
+				background: var(--teal);
+				opacity: .18;
+				border-radius: 50%;
+				pointer-events: none;
+			}
+
+			.hero>* {
+				position: relative;
+				z-index: 1;
+			}
+
+			.hero h1 {
+				font-size: 29px;
+				font-weight: 800;
+				letter-spacing: -.5px;
+			}
+
+			.hero h1 span {
+				color: var(--gold);
+			}
+
+			.hero p {
+				opacity: .9;
+				margin-top: 6px;
+				font-size: 14px;
+				max-width: 650px;
+			}
+
+			.badge {
+				display: inline-block;
+				background: var(--gold);
+				color: #111;
+				font-size: 11px;
+				font-weight: 800;
+				padding: 5px 12px;
+				border-radius: 999px;
+				margin-bottom: 10px;
+				letter-spacing: .4px;
+			}
+
+			.countdown {
+				background: rgba(255, 255, 255, .08);
+				border: 1px solid rgba(255, 255, 255, .16);
+				border-radius: 14px;
+				padding: 14px 22px;
+				text-align: center;
+				min-width: 245px;
+				backdrop-filter: blur(6px);
+			}
+
+			.cd-num {
+				font-size: 38px;
+				font-weight: 800;
+				color: var(--gold);
+				line-height: 1;
+			}
+
+			.cd-hms {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 18px;
+				font-weight: 700;
+				margin-top: 6px;
+			}
+
+			.cd-label {
+				font-size: 11px;
+				opacity: .85;
+				margin-top: 6px;
+				text-transform: uppercase;
+				letter-spacing: .5px;
+			}
+
+			/* TRACK SWITCHER PILLS */
+			.track-bar {
+				background: rgba(255, 255, 255, .1);
+				border: 1px solid rgba(255, 255, 255, .18);
+				padding: 5px;
+				border-radius: 12px;
+				display: inline-flex;
+				gap: 4px;
+				margin-top: 14px;
+				flex-wrap: wrap;
+			}
+
+			.track-btn {
+				background: transparent;
+				border: none;
+				color: rgba(255, 255, 255, .8);
+				font-family: inherit;
+				font-size: 12px;
+				font-weight: 800;
+				padding: 7px 14px;
+				border-radius: 8px;
+				cursor: pointer;
+				transition: .15s;
+			}
+
+			.track-btn:hover {
+				color: #fff;
+				background: rgba(255, 255, 255, .08);
+			}
+
+			.track-btn.active {
+				background: var(--gold);
+				color: #111;
+			}
+
+			/* QUOTE */
+			.quote-box {
+				background: #f0fdfa;
+				border: 1px solid #99f6e4;
+				border-left: 5px solid var(--teal);
+				border-radius: 12px;
+				padding: 14px 18px;
+				margin-bottom: 16px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 16px;
+				flex-wrap: wrap;
+			}
+
+			.quote-box p {
+				font-size: 13px;
+				color: #115e59;
+				font-style: italic;
+				font-weight: 500;
+			}
+
+			/* GRIDS & CARDS */
+			.grid2 {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 16px;
+				margin-bottom: 16px;
+			}
+
+			.grid3 {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 14px;
+				margin-bottom: 16px;
+			}
+
+			.grid4 {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 12px;
+				margin-bottom: 16px;
+			}
+
+			.grid5 {
+				display: grid;
+				grid-template-columns: repeat(5, 1fr);
+				gap: 10px;
+				margin-top: 12px;
+			}
+
+			.card {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 18px;
+			}
+
+			.card small {
+				color: var(--muted);
+				font-weight: 700;
+				text-transform: uppercase;
+				font-size: 11px;
+				letter-spacing: .4px;
+			}
+
+			.card h3 {
+				font-size: 19px;
+				margin: 6px 0 4px;
+				font-weight: 800;
+			}
+
+			.card p {
+				font-size: 13px;
+				color: #334155;
+			}
+
+			.stat-num {
+				font-size: 28px;
+				font-weight: 800;
+				margin: 6px 0 2px;
+				line-height: 1.1;
+			}
+
+			.stat-sub {
+				font-size: 12px;
+				color: var(--muted);
+			}
+
+			.top-blue {
+				border-top: 4px solid var(--blue);
+			}
+
+			.top-red {
+				border-top: 4px solid var(--red);
+			}
+
+			.top-orange {
+				border-top: 4px solid var(--orange);
+			}
+
+			.top-green {
+				border-top: 4px solid var(--green);
+			}
+
+			.top-purple {
+				border-top: 4px solid var(--purple);
+			}
+
+			.top-teal {
+				border-top: 4px solid var(--teal);
+			}
+
+			.top-gold {
+				border-top: 4px solid var(--gold);
+			}
+
+			.top-pink {
+				border-top: 4px solid var(--pink);
+			}
+
+			.section {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: 22px;
+				margin-bottom: 16px;
+			}
+
+			.section h2 {
+				font-size: 22px;
+				font-weight: 800;
+			}
+
+			.section h2 span {
+				color: var(--teal);
+			}
+
+			.section h3 {
+				font-size: 16px;
+				font-weight: 800;
+				margin-bottom: 10px;
+			}
+
+			.sub-h {
+				font-size: 15px;
+				font-weight: 800;
+				color: var(--navy2);
+				margin: 18px 0 8px;
+			}
+
+			.sub {
+				font-size: 13px;
+				color: var(--muted);
+				margin-top: 4px;
+			}
+
+			.sec-head {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				flex-wrap: wrap;
+				gap: 12px;
+			}
+
+			.head-actions {
+				display: flex;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+
+			/* PROGRESS BARS */
+			.bar-row {
+				margin-bottom: 12px;
+			}
+
+			.bar-head {
+				display: flex;
+				justify-content: space-between;
+				font-size: 12px;
+				font-weight: 700;
+				margin-bottom: 4px;
+			}
+
+			.bar-head .muted {
+				font-weight: 600;
+			}
+
+			.bar-track {
+				height: 8px;
+				background: #e2e8f0;
+				border-radius: 999px;
+				overflow: hidden;
+			}
+
+			.bar-fill {
+				height: 100%;
+				border-radius: 999px;
+				transition: width .3s;
+			}
+
+			/* TASKS */
+			.task {
+				display: flex;
+				align-items: flex-start;
+				gap: 10px;
+				padding: 10px 12px;
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				margin-bottom: 8px;
+				cursor: pointer;
+				background: #fff;
+				transition: .12s;
+			}
+
+			.task:hover {
+				border-color: #cbd5e1;
+				background: #f8fafc;
+			}
+
+			.task input {
+				margin-top: 3px;
+				width: 16px;
+				height: 16px;
+				accent-color: var(--teal);
+				flex-shrink: 0;
+				cursor: pointer;
+			}
+
+			.task-meta {
+				display: flex;
+				gap: 5px;
+				flex-wrap: wrap;
+				align-items: center;
+				margin-bottom: 4px;
+			}
+
+			.task-text {
+				font-size: 13px;
+				color: #1e293b;
+			}
+
+			.task.done {
+				background: #f8fafc;
+				opacity: .75;
+			}
+
+			.task.done .task-text {
+				text-decoration: line-through;
+				color: var(--muted);
+			}
+
+			.task.now {
+				border: 2px solid var(--gold);
+				background: #fffbeb;
+			}
+
+			.task.rest {
+				cursor: default;
+				background: #f8fafc;
+				font-size: 13px;
+				color: #334155;
+			}
+
+			.slot {
+				background: #f8fafc;
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				padding: 12px;
+				text-align: left;
+				cursor: pointer;
+				transition: .15s;
+				font-family: inherit;
+			}
+
+			.slot:hover {
+				background: #f0fdfa;
+				border-color: #99f6e4;
+			}
+
+			.slot b {
+				font-size: 12px;
+				display: block;
+				margin-bottom: 6px;
+				color: var(--navy);
+			}
+
+			.slot p {
+				font-size: 12px;
+				color: #475569;
+				margin-top: 6px;
+			}
+
+			.empty {
+				font-size: 13px;
+				color: var(--muted);
+				padding: 12px 0;
+			}
+
+			.today-row td {
+				background: #fffbeb !important;
+			}
+
+			.cleared td {
+				opacity: .55;
+			}
+
+			/* TABS & FILTERS */
+			.tabs {
+				display: flex;
+				gap: 6px;
+				flex-wrap: wrap;
+				margin-top: 16px;
+			}
+
+			.tab {
+				background: #f1f5f9;
+				border: 1px solid transparent;
+				color: var(--muted);
+				font-family: inherit;
+				font-size: 12px;
+				font-weight: 700;
+				padding: 8px 14px;
+				border-radius: 999px;
+				cursor: pointer;
+			}
+
+			.tab:hover {
+				color: var(--navy);
+			}
+
+			.tab.active {
+				background: var(--navy);
+				color: #fff;
+			}
+
+			.filter-bar {
+				display: flex;
+				gap: 8px;
+				flex-wrap: wrap;
+				margin: 12px 0;
+				align-items: center;
+			}
+
+			/* TABLES */
+			.table-wrap {
+				overflow-x: auto;
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				margin-top: 10px;
+			}
+
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 13px;
+			}
+
+			thead th {
+				background: var(--navy2);
+				color: #fff;
+				text-align: left;
+				padding: 11px 10px;
+				font-size: 11px;
+				text-transform: uppercase;
+				letter-spacing: .4px;
+				white-space: nowrap;
+			}
+
+			tbody td {
+				padding: 10px;
+				border-bottom: 1px solid var(--border);
+				vertical-align: top;
+			}
+
+			tbody tr:nth-child(even) {
+				background: #f8fafc;
+			}
+
+			tbody tr:hover {
+				background: #f0fdfa;
+			}
+
+			/* PILLS & ABC TAGS */
+			.pill {
+				display: inline-block;
+				font-size: 10.5px;
+				font-weight: 800;
+				padding: 2.5px 8px;
+				border-radius: 999px;
+				white-space: nowrap;
+			}
+
+			.pill-blue {
+				background: #dbeafe;
+				color: #1e40af;
+			}
+
+			.pill-orange {
+				background: #ffedd5;
+				color: #9a3412;
+			}
+
+			.pill-green {
+				background: #d1fae5;
+				color: #065f46;
+			}
+
+			.pill-red {
+				background: #fee2e2;
+				color: #991b1b;
+			}
+
+			.pill-purple {
+				background: #ede9fe;
+				color: #5b21b6;
+			}
+
+			.pill-gold {
+				background: #fef3c7;
+				color: #92400e;
+			}
+
+			.pill-navy {
+				background: #e0e7ff;
+				color: #1e1b4b;
+			}
+
+			.pill-teal {
+				background: #ccfbf1;
+				color: #115e59;
+			}
+
+			.pill-pink {
+				background: #fce7f3;
+				color: #9d174d;
+			}
+
+			.abc-aplus {
+				background: #dc2626;
+				color: #fff;
+			}
+
+			.abc-a {
+				background: #ea580c;
+				color: #fff;
+			}
+
+			.abc-b {
+				background: #475569;
+				color: #fff;
+			}
+
+			/* POMODORO WIDGET */
+			.pomo-box {
+				background: linear-gradient(135deg, #0f172a, #1e293b);
+				color: #fff;
+				border-radius: 14px;
+				padding: 16px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 12px;
+			}
+
+			.pomo-display {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 38px;
+				font-weight: 800;
+				color: var(--gold);
+				letter-spacing: 1px;
+				text-align: center;
+				margin: 4px 0;
+			}
+
+			.pomo-modes {
+				display: flex;
+				gap: 6px;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+
+			.pomo-mode {
+				background: rgba(255, 255, 255, .1);
+				border: none;
+				color: #cbd5e1;
+				font-size: 11px;
+				font-weight: 700;
+				padding: 5px 10px;
+				border-radius: 6px;
+				cursor: pointer;
+			}
+
+			.pomo-mode.active {
+				background: var(--teal);
+				color: #fff;
+			}
+
+			.pomo-ctrls {
+				display: flex;
+				gap: 8px;
+				justify-content: center;
+			}
+
+			/* FORMS */
+			.err-form {
+				display: grid;
+				grid-template-columns: 160px 1fr 1fr auto;
+				gap: 8px;
+				margin-bottom: 14px;
+			}
+
+			.mock-form {
+				display: grid;
+				grid-template-columns: 180px 1fr 110px 110px auto;
+				gap: 8px;
+				margin-bottom: 14px;
+			}
+
+			.inp {
+				width: 100%;
+				padding: 9px 10px;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				font-family: inherit;
+				font-size: 13px;
+				background: #fff;
+			}
+
+			.inp:focus {
+				outline: none;
+				border-color: var(--teal);
+			}
+
+			.field {
+				margin-bottom: 12px;
+				text-align: left;
+			}
+
+			.field label {
+				display: block;
+				font-size: 11px;
+				font-weight: 700;
+				color: var(--muted);
+				margin-bottom: 5px;
+				text-transform: uppercase;
+			}
+
+			.field input,
+			.field select {
+				width: 100%;
+				padding: 10px 12px;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				font-size: 13px;
+				font-family: inherit;
+				background: #fff;
+			}
+
+			.privacy-note {
+				margin-top: 14px;
+				padding: 10px 12px;
+				background: #f0fdfa;
+				border: 1px solid #99f6e4;
+				border-radius: 10px;
+				font-size: 11.5px;
+				color: #115e59;
+				line-height: 1.5;
+				text-align: left;
+			}
+
+			/* MODAL + TOAST */
+			.modal-overlay {
+				position: fixed;
+				inset: 0;
+				background: rgba(11, 25, 44, .75);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				z-index: 999;
+				padding: 16px;
+			}
+
+			.modal-card {
+				background: var(--card);
+				border-radius: 16px;
+				padding: 26px;
+				width: 100%;
+				max-width: 410px;
+				box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .25);
+			}
+
+			.modal-card h3 {
+				font-size: 20px;
+				font-weight: 800;
+				color: var(--navy);
+				margin-bottom: 4px;
+			}
+
+			.modal-card p {
+				font-size: 12px;
+				color: var(--muted);
+				margin-bottom: 16px;
+			}
+
+			.toast {
+				position: fixed;
+				bottom: 22px;
+				left: 50%;
+				transform: translateX(-50%);
+				background: var(--navy);
+				color: #fff;
+				padding: 10px 18px;
+				border-radius: 10px;
+				font-size: 13px;
+				font-weight: 700;
+				box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+				z-index: 1000;
+			}
+
+			/* BOTTOM NAV + CREDITS */
+			.bottom-nav {
+				display: flex;
+				gap: 8px;
+				flex-wrap: wrap;
+				justify-content: center;
+				margin: 18px 0 6px;
+			}
+
+			.credits {
+				text-align: center;
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 18px;
+				font-size: 12px;
+				color: var(--muted);
+				line-height: 1.9;
+				margin-top: 12px;
+			}
+
+			.credits b {
+				color: var(--navy);
+			}
+
+			@media (max-width:920px) {
+
+				.grid2,
+				.grid3 {
+					grid-template-columns: 1fr;
+				}
+
+				.grid5 {
+					grid-template-columns: 1fr 1fr;
+				}
+
+				.err-form,
+				.mock-form {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			@media (max-width:768px) {
+				.grid4 {
+					grid-template-columns: 1fr 1fr;
+				}
+
+				.hero h1 {
+					font-size: 23px;
+				}
+
+				.navbar {
+					flex-direction: column;
+					align-items: stretch;
+				}
+
+				.nav-right {
+					justify-content: center;
+				}
+			}
+
+			@media print {
+				body {
+					background: #fff;
+					padding: 0;
+				}
+
+				.navbar,
+				.bottom-nav,
+				.tabs,
+				.btn,
+				.no-print {
+					display: none !important;
+				}
+
+				.section,
+				.card,
+				.hero {
+					break-inside: avoid;
+				}
+
+				.table-wrap {
+					overflow: visible;
+				}
+
+				table {
+					min-width: 0 !important;
+					font-size: 10px;
+				}
+			}
+		
+  /* official footer */
+  .credits{text-align:center;font-size:12px;color:#6b7280;padding:18px 0 8px;margin-top:auto;line-height:1.5}
+  .credits .dev{color:#0f2040;font-weight:800;text-decoration:none}
+  .credits .dev:hover{text-decoration:underline}
+  .credits .fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .credits .fb{color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none}
+  .credits .fb:hover{filter:brightness(.92)}
+  .credits .ig{background:#E1306C}.credits .wa{background:#25D366}.credits .cp{background:#0f2040}
+  .credits .copy{margin-top:8px}
+
+  /* feedback */
+  .credits .fbk{background:#f5b301;color:#111;border:0;cursor:pointer;font-family:inherit}
+  .fbk{border:0;cursor:pointer;font-family:inherit;background:#f5b301;color:#111}
+  .fb-overlay{position:fixed;inset:0;background:rgba(15,32,64,.7);display:flex;align-items:center;justify-content:center;z-index:1100;padding:16px}
+  .fb-overlay[hidden]{display:none}
+  .fb-box{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:380px;box-shadow:0 24px 40px -12px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;color:#111827;text-align:left}
+  .fb-box h3{font-size:18px;font-weight:800;color:#0f2040}
+  .fb-box p{font-size:13px;color:#6b7280;margin:6px 0 16px}
+  .fb-opt{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;margin-top:8px;text-decoration:none;color:#0f2040;font-weight:800;font-size:14px;background:#fff}
+  .fb-opt span{font-size:12px;font-weight:600;color:#6b7280}
+  .fb-opt:hover{border-color:#2563eb;background:#f8fbff}
+  .fb-opt.wa:hover{border-color:#25D366}
+  .fb-close{margin-top:14px;width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;font-weight:700;font-size:13px;cursor:pointer;color:#111827}
+  .fb-close:hover{background:#f9fafb}
+  .fbk:focus-visible,.fb-opt:focus-visible,.fb-close:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  .nav-acc{text-decoration:none;color:inherit;border-radius:8px;padding:4px 6px}
+  .nav-acc:hover{background:#eff6ff;color:#2563eb}
+  .nav-acc:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+</style>
+	<style>.cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cal-h{font-size:16px;font-weight:800;color:#0f2040;margin:0}
+.cal-sub{font-size:12px;color:#6b7280;margin-top:2px}
+.cal-nav{display:flex;gap:8px;align-items:center;font-size:14px}
+.cal-btn{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:700;color:#0f2040}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dow{font-size:11px;font-weight:700;color:#6b7280;text-align:center;padding:4px 0}
+.cal-cell{min-height:44px;border:1px solid #e5e7eb;border-radius:9px;padding:6px;font-size:12px;font-weight:700;background:#fff;position:relative;color:#111827}
+.cal-cell.blank{border-color:transparent;background:transparent}
+.cal-cell.done{background:#059669;color:#fff;border-color:#059669}
+.cal-cell.part{background:#fef3c7;border-color:#f5b301}
+.cal-cell.miss{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.cal-cell.future{color:#94a3b8;font-weight:600}
+.cal-cell.phase{background:#ede9fe;border-color:#a78bfa;color:#4c1d95}
+.cal-cell.today{box-shadow:0 0 0 2px #2563eb}
+.cal-cell .ex{position:absolute;top:2px;right:4px;color:#f5b301;font-size:11px}
+.cal-cell.done .ex{color:#fde68a}
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6b7280;margin-top:10px}
+.cal-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #e5e7eb}</style></head>
+	<body>
+		<div class="wrap"> <!-- ================= TOP NAVBAR ================= -->
+			<nav class="navbar">
+				<div class="brand" onclick="goHome()"> <span class="brand-dot"></span> TRACK<em>YOUR STUDIES</em> <span class="brand-sub">CA INTER</span> </div>
+				<div id="nav-user-ctrl"></div>
+			</nav> <!-- ================= 1. LANDING (PUBLIC HOME) ================= -->
+			<section id="view-landing">
+				<div class="quote-box">
+					<p id="quote-text">"AS-14 Amalgamation tallying on the first attempt is the ultimate CA Inter flex." — Ranker Reality</p> <button class="btn btn-outline btn-sm" onclick="rotateQuote()">Next Quote &rarr;</button>
+				</div>
+				<header class="hero">
+					<div>
+						<div class="badge">CA INTERMEDIATE</div>
+						<h1>WELCOME TO <span>TRACK YOUR STUDIES · CA INTER</span></h1>
+						<p>A reverse-engineered 31-day study & revision engine (starting Dec 2) for CA Intermediate Jan 2027. Dynamically adapts to <b>Group 1</b>, <b>Group 2</b>, or <b>Both Groups</b> with 8 sub-subject trackers, ABC analysis, Pomodoro timer, and Mock Score analyzer.</p>
+					</div> <button class="btn btn-gold">Open My Inter Tracker &rarr;</button>
+				</header>
+				<div class="grid3">
+					<div class="card top-teal"> <small>Pillar 1 · Dynamic Tracks</small>
+						<h3>Group 1 · Group 2 · Both</h3>
+						<p>Switch tracks anytime inside your dashboard. Every session, target mark, countdown, and 8-subject progress bar recalibrates automatically.</p>
+					</div>
+					<div class="card top-orange"> <small>Pillar 2 · 5-Variable Engine</small>
+						<h3>ABC + ICAI Repetition</h3>
+						<p>All 90+ syllabus units are partitioned by exam weightage, study length, difficulty, ABC priority, and ICAI past-paper repetition (🔁).</p>
+					</div>
+					<div class="card top-purple"> <small>Pillar 3 · Complete Toolkit</small>
+						<h3>Pomodoro + Mock Analyzer</h3>
+						<p>Built-in study timer (50/10, 90/15, 3-hr Mock), Error Log sweep slots, and a Mock Test Score Tracker with 40%/50%/Exemption checks.</p>
+					</div>
+				</div>
+				<div class="grid3">
+					<div class="card top-gold"> <small>100% Private &amp; Instant</small>
+						<h3>Name + Passcode Login</h3>
+						<p>Log in with just your Name and a Passcode. All progress saves locally on your device for instant offline-ready speed.</p>
+					</div>
+					<div class="card top-teal"> <small>How it works</small>
+						<h3>Enter · Tick · Track</h3>
+						<p>Enter your Name. Tick each session as you finish it. Progress saves automatically on this device.</p>
+					</div>
+					<div class="card top-blue"> <small>About the exam</small>
+						<h3>Three sessions a year</h3>
+						<p>ICAI, the Institute of Chartered Accountants of India, holds the CA Intermediate exam in January, May/June and September. Six papers of 100 marks each, with 40% needed per paper and 50% per group.</p>
+					</div>
+				</div>
+			</section> <!-- ================= 2. DASHBOARD (HOME + PROGRESS) ================= -->
+			<section id="view-dashboard" class="hidden">
+				<header class="hero">
+					<div>
+						<div class="badge" id="dash-track-badge">GROUP 1 + GROUP 2 TRACK</div>
+						<h1>HELLO, <span id="dash-name">CA Aspirant</span></h1>
+						<p id="dash-date"></p>
+						<p id="dash-target-text">Target: 400+ marks across 6 papers (8 sub-subjects).</p>
+						<div class="track-bar" title="Switch your study track anytime"> <button class="track-btn" id="tbtn-G1" onclick="setTrack('G1')">Group 1 (3 Papers)</button> <button class="track-btn" id="tbtn-G2" onclick="setTrack('G2')">Group 2 (3 Papers)</button> <button class="track-btn" id="tbtn-BOTH" onclick="setTrack('BOTH')">Both Groups (6 Papers)</button> </div>
+					</div>
+					<div class="countdown">
+						<div class="cd-num" id="cd-days">--</div>
+						<div class="cd-hms" id="cd-hms">--:--:--</div>
+						<div class="cd-label" id="cd-label">Time left to Paper 1 · Jan 2, 2027</div>
+					</div>
+				</header>
+				<div class="grid4" id="dash-stats"></div>
+				<div class="grid2"> <!-- LEFT COLUMN: TODAY'S TARGET + POMODORO -->
+					<div style="display:flex;flex-direction:column;gap:16px;">
+						<div class="section" style="margin-bottom:0;">
+							<div class="sec-head">
+								<h3>Today's Target Sessions</h3> <span class="badge" id="today-title" style="background:#ccfbf1;color:#115e59;margin:0;">—</span>
+							</div>
+							<p class="sub" id="today-theme"></p>
+							<p class="sub" id="today-sub" style="margin-bottom:10px;"></p>
+							<div id="dash-focus"></div>
+							<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"> <button class="btn btn-teal" onclick="go('planner','p1')">Open Full Planner &rarr;</button> <button class="btn btn-outline" onclick="go('mocks')">Log Mock Marks</button> </div>
+						</div> <!-- BUILT-IN POMODORO STUDY TIMER -->
+						<div class="pomo-box">
+							<div style="display:flex;justify-content:space-between;align-items:center;"> <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#99f6e4;">⏱️ Built-in Focus Timer</span> <span class="mono" id="pomo-stats" style="color:#cbd5e1;">0 mins logged</span> </div>
+							<div class="pomo-modes"> <button class="pomo-mode active" id="pm-50" onclick="setPomoMode(50,'Deep Study 50m')">50m Deep Study</button> <button class="pomo-mode" id="pm-25" onclick="setPomoMode(25,'Pomodoro 25m')">25m Pomodoro</button> <button class="pomo-mode" id="pm-90" onclick="setPomoMode(90,'ICAI Block 90m')">90m ICAI Block</button> <button class="pomo-mode" id="pm-180" onclick="setPomoMode(180,'3h Mock Exam')">180m Mock</button> <button class="pomo-mode" id="pm-10" onclick="setPomoMode(10,'Short Break 10m')">10m Break</button> </div>
+							<div class="pomo-display" id="pomo-time">50:00</div>
+							<div class="center" style="font-size:12px;color:#cbd5e1;" id="pomo-label">Ready: Deep Study 50m</div>
+							<div class="pomo-ctrls"> <button class="btn btn-gold btn-sm" id="pomo-start-btn" onclick="togglePomo()">▶ Start</button> <button class="btn btn-outline btn-sm" onclick="resetPomo()">↺ Reset</button> </div>
+						</div>
+					</div> <!-- RIGHT COLUMN: 8 SUB-SUBJECT PROGRESS BARS + PHASE PROGRESS -->
+					<div class="section" id="progress" style="margin-bottom:0;">
+						<div class="sec-head" style="margin-bottom:10px;">
+							<h3>Sub-Subject Progress (<span id="subj-count-label">8</span> Subjects)</h3> <span class="pill pill-teal" id="track-pill-label">Both Groups</span>
+						</div>
+						<div id="dash-subjects"></div>
+						<h3 style="margin-top:18px;">Phase & Execution Progress</h3>
+						<div id="dash-phases"></div>
+					</div>
+				</div>
+				<div class="section" id="cal-box-wrap"><div id="cal-box"></div></div>
+<div class="section">
+					<h3>Quick Launchpad</h3>
+					<div class="grid5" style="margin-top:6px;"> <button class="slot" onclick="go('planner','p1')"><b>01 · Phase 1 Sprint</b><span class="pill pill-blue">DEC 2 – DEC 21</span>
+							<p>High-weightage syllabus sprint</p>
+						</button> <button class="slot" onclick="go('planner','p2')"><b>02 · Phase 2 Revision</b><span class="pill pill-green">DEC 22 – JAN 1</span>
+							<p>Reverse exam order + mocks</p>
+						</button> <button class="slot" onclick="go('planner','exam')"><b>03 · Exam Week</b><span class="pill pill-purple">JAN 2 – JAN 12</span>
+							<p>Gap-day & 1.5-day strategy</p>
+						</button> <button class="slot" onclick="go('planner','units')"><b>04 · ABC Masterlist</b><span class="pill pill-orange">A+ / A / B TAGS</span>
+							<p>Every sub-topic & weightage</p>
+						</button> <button class="slot" onclick="go('mocks')"><b>05 · Mock Tracker</b><span class="pill pill-teal">60+ EXEMPTION</span>
+							<p>Track MTP/RTP & test scores</p>
+						</button> </div>
+				</div>
+				<div class="bottom-nav"> <button class="btn btn-outline" onclick="goBack()">&larr; Back</button> <button class="btn btn-outline" onclick="goHome()">&#8962; Home</button> <button class="btn btn-outline" onclick="goProgress()">&#128202; Progress</button> <button class="btn btn-outline" onclick="go('planner')">&#128197; Planner</button> <button class="btn btn-outline" onclick="go('mocks')">&#127942; Mocks</button> <button class="btn btn-outline" onclick="go('errors')">&#9888; Error Log</button> </div>
+			</section> <!-- ================= 3. STUDY PLANNER ================= -->
+			<section id="view-planner" class="hidden">
+				<div class="section">
+					<div class="sec-head">
+						<div>
+							<h2>Strategic <span>Study Planner</span></h2>
+							<p class="sub">Showing customized schedule for <b id="planner-track-name">Both Groups</b>. Tick sessions as you complete them.</p>
+						</div>
+						<div class="head-actions no-print"> <button class="btn btn-outline" onclick="window.print()">&#128424; Print</button> <button class="btn btn-gold" onclick="saveNow()">Save Progress</button> </div>
+					</div>
+					<div class="tabs no-print"> <button class="tab" data-tab="overview" onclick="setTab('overview')">Overview & Rules</button> <button class="tab" data-tab="p1" onclick="setTab('p1')">Phase 1 · Sprint (Dec 2–21)</button> <button class="tab" data-tab="p2" onclick="setTab('p2')">Phase 2 · Revision (Dec 22–Jan 1)</button> <button class="tab" data-tab="exam" onclick="setTab('exam')">Exam Week (Jan 2–12)</button> <button class="tab" data-tab="units" onclick="setTab('units')">ABC Unit Masterlist</button> </div>
+					<div id="planner-content" style="margin-top:14px;"></div>
+				</div>
+				<div class="bottom-nav"> <button class="btn btn-outline" onclick="goBack()">&larr; Back</button> <button class="btn btn-outline" onclick="goHome()">&#8962; Home</button> <button class="btn btn-outline" onclick="go('mocks')">&#127942; Mock Tracker</button> <button class="btn btn-outline" onclick="go('errors')">&#9888; Error Log</button> </div>
+			</section> <!-- ================= 4. MOCK TEST MARKS TRACKER ================= -->
+			<section id="view-mocks" class="hidden">
+				<div class="section">
+					<div class="sec-head">
+						<div>
+							<h2>Mock Test & <span>Exemption Tracker</span></h2>
+							<p class="sub">ICAI Rule: Minimum <b>40% per paper</b> and <b>50% aggregate</b> to pass a Group. <b>60+ marks = Permanent Exemption!</b></p>
+						</div>
+					</div>
+					<div class="grid4" id="mock-summary-cards" style="margin-top:14px;"></div>
+					<div class="mock-form" style="margin-top:14px;"> <select id="mock-paper" class="inp">
+							<option value="P1">P1 · Adv. Accounting (100M)</option>
+							<option value="P2">P2 · Corporate & Other Laws (100M)</option>
+							<option value="P3">P3 · Taxation: DT + GST (100M)</option>
+							<option value="P4">P4 · Cost & Mgmt Accounting (100M)</option>
+							<option value="P5">P5 · Auditing & Ethics (100M)</option>
+							<option value="P6">P6 · FM & Strategic Mgmt (100M)</option>
+						</select> <input id="mock-title" class="inp" placeholder="Test Name (e.g. ICAI MTP Series 1 / Self Mock)"> <input id="mock-scored" type="number" min="0" max="100" class="inp" placeholder="Marks Scored"> <input id="mock-max" type="number" min="10" max="100" value="100" class="inp" placeholder="Out of (100)"> <button class="btn btn-teal" onclick="addMock()">+ Add Score</button> </div>
+					<div class="table-wrap">
+						<table style="min-width:760px;">
+							<thead>
+								<tr>
+									<th>Date</th>
+									<th>Paper</th>
+									<th>Test / MTP Name</th>
+									<th>Score</th>
+									<th>Percentage</th>
+									<th>ICAI Verdict</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody id="mock-body"></tbody>
+						</table>
+					</div>
+				</div>
+				<div class="bottom-nav"> <button class="btn btn-outline" onclick="goBack()">&larr; Back</button> <button class="btn btn-outline" onclick="goHome()">&#8962; Home</button> <button class="btn btn-outline" onclick="go('planner')">&#128197; Planner</button> <button class="btn btn-outline" onclick="go('errors')">&#9888; Error Log</button> </div>
+			</section> <!-- ================= 5. ERROR LOG ================= -->
+			<section id="view-errors" class="hidden">
+				<div class="section">
+					<div class="sec-head">
+						<div>
+							<h2>Phase 1 & Mock <span>Error Log</span></h2>
+							<p class="sub">Never carry an unfinished secondary topic into the next day. Log it here and clear it during Phase 2 Error Sweep slots.</p>
+						</div>
+					</div>
+					<div class="err-form" style="margin-top:14px;"> <select id="err-subj" class="inp">
+							<option value="AA">Adv. Accounting</option>
+							<option value="LAW">Corporate & Other Laws</option>
+							<option value="DT">Income-tax Law (DT)</option>
+							<option value="GST">Goods & Services Tax (GST)</option>
+							<option value="CMA">Cost & Mgmt Accounting</option>
+							<option value="AUD">Auditing & Ethics</option>
+							<option value="FM">Financial Management</option>
+							<option value="SM">Strategic Management</option>
+						</select> <input id="err-topic" class="inp" placeholder="Sub-topic / AS / SA / Section missed"> <input id="err-reason" class="inp" placeholder="Mistake or reason (e.g. AS 14 adjustment /Sec 54 trap)"> <button class="btn btn-navy" onclick="addError()">Add to Error Log</button> </div>
+					<div class="table-wrap">
+						<table style="min-width:760px;">
+							<thead>
+								<tr>
+									<th>Added</th>
+									<th>Sub-Subject</th>
+									<th>Topic / Standard</th>
+									<th>Reason / Trap</th>
+									<th>Status</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody id="err-body"></tbody>
+						</table>
+					</div>
+				</div>
+				<div class="bottom-nav"> <button class="btn btn-outline" onclick="goBack()">&larr; Back</button> <button class="btn btn-outline" onclick="goHome()">&#8962; Home</button> <button class="btn btn-outline" onclick="goProgress()">&#128202; Progress</button> <button class="btn btn-outline" onclick="go('planner')">&#128197; Planner</button> </div>
+			</section> <!-- ================= FOOTER CREDITS ================= -->
+			<footer class="credits">
+				<div>Developed by <a href="https://instagram.com/shamil.shn" target="_blank" rel="noopener" class="dev">@shamil.shn ↗</a></div>
+				<div class="fbtns"><a href="welcome.html#about" class="fb ab" style="background:#fff;color:#0f2040;border:1px solid #e5e7eb">ℹ️ About</a> <button type="button" class="fb fbk" id="fb-open" aria-haspopup="dialog">💌 Feedback</button> <a href="https://instagram.com/shamil.shn" target="_blank" rel="noopener" class="fb ig">📸 Instagram</a> <a href="https://wa.me/917594847467?text=Hi%20Shamil!%20I%20found%20your%20Track%20Your%20Studies" target="_blank" rel="noopener" class="fb wa">💬 WhatsApp</a> <a href="https://capro.in" target="_blank" rel="noopener" class="fb cp">🌐 capro.in</a></div>
+				<div class="copy">&copy; <span id="yr"></span> Track Your Studies · CA Inter &bull; Version 5.15 · Progress saves on this device</div>
+			</footer>
+		</div> <!-- ================= AUTH MODAL (NAME + PASSCODE) ================= -->
+		<div id="auth-modal" class="modal-overlay hidden">
+			<div class="modal-card">
+				<h3>Access CA Inter Tracker</h3>
+				<p>Enter your Name, a Simple Passcode, and select your Exam Track.</p>
+				<form onsubmit="handleAuth(event)">
+					<div class="field"> <label>YOUR NAME</label> <input type="text" id="auth-name" placeholder="e.g. Shamil Shan" required> </div>
+					<div class="field"> <label>PASSCODE (ANY PIN / WORD)</label> <input type="password" id="auth-pass" placeholder="e.g. 2027 or rank1" required> </div>
+					<div class="field"> <label>DEFAULT EXAM TRACK (CAN CHANGE ANYTIME)</label> <select id="auth-track">
+							<option value="BOTH">Both Groups (Papers 1 to 6 · 600 Marks)</option>
+							<option value="G1">Group 1 Only (Papers 1 to 3 · 300 Marks)</option>
+							<option value="G2">Group 2 Only (Papers 4 to 6 · 300 Marks)</option>
+						</select> </div> <button class="btn btn-navy btn-full" type="submit" style="margin-top:6px;">Enter My Workspace &rarr;</button> <button class="btn btn-outline btn-full" type="button" style="margin-top:6px;" onclick="closeAuthModal()">Cancel</button>
+					<div class="privacy-note"> <b>Privacy Note:</b> The data collected through this is only saved in your own phone. It is just for saving your progress. No real info is needed. Your name is only for friendly interaction and to save your progress data separately. </div>
+				</form>
+			</div>
+		</div>
+		<div id="toast" class="toast hidden"></div>
+		<script>
+			/* ================= 1. CONFIG & DATES ================= */
+			const CONFIG = {
+					planStart: new Date(2026, 11, 2), /* Dec 2, 2026 = Day 1 */ examStartG1: new Date(2027, 0, 2, 14, 0, 0), /* Paper 1: Jan 2, 2027 2:00 PM */ examStartG2: new Date(2027, 0, 8, 14, 0, 0), /* Paper 4: Jan 8, 2027 2:00 PM */ examEnd: new Date(2027, 0, 12, 17, 0, 0) /* Paper 6 ends Jan 12, 2027 5:00 PM */ }; const DAY_MS = 86400000; /* ================= 2. 8 SUB-SUBJECTS & PAPERS ================= */ const SUBJECTS = { AA: { name:'Adv. Accounting', grp:'G1', paper:'P1 · Jan 2', color:'#2563eb', pill:'pill-blue' }, LAW: { name:'Corporate & Other Laws', grp:'G1', paper:'P2 · Jan 4', color:'#dc2626', pill:'pill-red' }, DT: { name:'Income-tax Law (DT)', grp:'G1', paper:'P3A · Jan 6', color:'#059669', pill:'pill-green' }, GST: { name:'GST (Indirect Tax)', grp:'G1', paper:'P3B · Jan 6', color:'#ea580c', pill:'pill-orange' }, CMA: { name:'Cost & Mgmt Accounting', grp:'G2', paper:'P4 · Jan 8', color:'#7c3aed', pill:'pill-purple' }, AUD: { name:'Auditing & Ethics', grp:'G2', paper:'P5 · Jan 10', color:'#db2777', pill:'pill-pink' }, FM: { name:'Financial Management', grp:'G2', paper:'P6A · Jan 12',color:'#0d9488', pill:'pill-teal' }, SM: { name:'Strategic Management', grp:'G2', paper:'P6B · Jan 12',color:'#d97706', pill:'pill-gold' } }; const PAPERS = { P1: { name:'Paper 1 · Advanced Accounting', grp:'G1', date:'Jan 2, 2027' }, P2: { name:'Paper 2 · Corporate & Other Laws', grp:'G1', date:'Jan 4, 2027' }, P3: { name:'Paper 3 · Taxation (DT + GST)', grp:'G1', date:'Jan 6, 2027' }, P4: { name:'Paper 4 · Cost & Mgmt Accounting', grp:'G2', date:'Jan 8, 2027' }, P5: { name:'Paper 5 · Auditing & Ethics', grp:'G2', date:'Jan 10, 2027' }, P6: { name:'Paper 6 · FM & Strategic Mgmt', grp:'G2', date:'Jan 12, 2027' } }; const TRACK_INFO = { G1: { label:'Group 1 Only', subjects:['AA','LAW','DT','GST'], target:'Target: 200+ / 300 marks across Papers 1, 2 & 3 (Exemption 60+ aim).', cdLabel:'Time left to Paper 1 (Adv. Accounts) · Jan 2, 2027' }, G2: { label:'Group 2 Only', subjects:['CMA','AUD','FM','SM'], target:'Target: 200+ / 300 marks across Papers 4, 5 & 6 (Exemption 60+ aim).', cdLabel:'Time left to Paper 4 (Costing) · Jan 8, 2027' }, BOTH: { label:'Both Groups', subjects:['AA','LAW','DT','GST','CMA','AUD','FM','SM'], target:'Target: 400+ / 600 marks across all 6 Papers (8 sub-subjects).', cdLabel:'Time left to Paper 1 (Adv. Accounts) · Jan 2, 2027' } }; const KIND = { Primary:'pill-orange', Secondary:'pill-green', Inevitable:'pill-blue', Revision:'pill-purple', Core:'pill-teal', Mock:'pill-gold', Error:'pill-red', Drill:'pill-pink', Rest:'pill-gold' }; /* ================= 3. QUOTES ================= */ const QUOTES = [ { text:"AS-14 Amalgamation tallying on the first attempt is the ultimate CA Inter flex.", author:"Ranker Reality" }, { text:"Section 115BAC is the default regime; discipline is the default mindset.", author:"Taxation Wisdom" }, { text:"CARO 2020 has 21 clauses, and ICAI will test the exact one you thought of skipping.", author:"Audit Hall Truth" }, { text:"In Costing & FM, step-marks save lives. Write the formula, show the working notes!", author:"Examiner Tip" }, { text:"Group 1 builds your momentum, Group 2 seals your Articleship.", author:"CA Inter Motto" }, { text:"60 marks in one paper isn't just a score—it's a permanent shield called Exemption.", author:"Strategic Goal" } ]; let qIdx = 0; function rotateQuote(){ qIdx = (qIdx + 1) % QUOTES.length; const q = QUOTES[qIdx]; $('quote-text').textContent = `"${q.text}" — ${q.author}`; } /* ================= 4. MASTER CATALOG OF ALL SYLLABUS & REVISION UNITS ================= */ /* U(code, subj, abc, marks, diff, rep, title) */ const U_DEF = (u, s, abc, marks, diff, rep, x) => ({ u, s, abc, marks, diff, rep, x }); const CATALOG = { /* PAPER 1: ADVANCED ACCOUNTING (AA) */ 'AA-01': U_DEF('AA-01','AA','B','4–6M','E',false,'Framework, Applicability & Overview of AS (AS 1 Disclosure of Policies)'), 'AA-02': U_DEF('AA-02','AA','A+','10–14M','M',true,'Presentation AS: AS 3 Cash Flow Statement, AS 17 Segment, AS 18 Related Party, AS 20 EPS, AS 24, AS 25'), 'AA-03': U_DEF('AA-03','AA','A','8–10M','M',true,'Asset-Based AS Part 1: AS 2 Inventories, AS 10 PPE, AS 12 Govt Grants, AS 16 Borrowing Costs'), 'AA-04': U_DEF('AA-04','AA','A','8–10M','M',true,'Asset-Based AS Part 2: AS 13 Investments, AS 19 Leases, AS 26 Intangibles, AS 28 Impairment, AS 29 Provisions'), 'AA-05': U_DEF('AA-05','AA','B','6–8M','M',false,'Impact & Revenue AS: AS 4, AS 5, AS 7 Construction, AS 9 Revenue, AS 11 Forex, AS 22 Deferred Tax'), 'AA-06': U_DEF('AA-06','AA','A','10–12M','M',true,'Company Financial Statements (Schedule III Format) + Buy-back of Securities & ESOPs'), 'AA-07': U_DEF('AA-07','AA','A+','14–16M','H',true,'Amalgamation of Companies (AS 14) — Pooling vs Purchase, Inter-company Owings'), 'AA-08': U_DEF('AA-08','AA','A','8–12M','H',true,'Internal Reconstruction of Companies — Capital Reduction & Balance Sheet'), 'AA-09': U_DEF('AA-09','AA','A+','12–15M','H',true,'Consolidated Financial Statements (AS 21, AS 23, AS 27) — Minority Interest, Goodwill & Cost of Control'), 'AA-10': U_DEF('AA-10','AA','A','8–10M','M',true,'Branch Accounting — Dependent, Independent (Stock & Debtors) & Foreign Branches (AS 11)'), 'AA-11': U_DEF('AA-11','AA','A','8–10M','M',true,'Accounts from Incomplete Records (Single Entry Conversion to Double Entry)'), 'AA-12': U_DEF('AA-12','AA','A','8–10M','M',true,'Partnership Accounts — Dissolution, Garner v. Murray & Piecemeal Distribution'), 'AA-13': U_DEF('AA-13','AA','B','6–8M','M',false,'Partnership — Amalgamation of Firms, Conversion/Sale to Company & Underwriting'), /* PAPER 2: CORPORATE & OTHER LAWS (LAW) */ 'LW-01': U_DEF('LW-01','LAW','B','6–8M','M',false,'Preliminary & Incorporation of Company, MOA/AOA, Doctrine of Indoor Management'), 'LW-02': U_DEF('LW-02','LAW','A','6–8M','M',true,'Prospectus & Allotment of Securities + Private Placement (Sec 23–42)'), 'LW-03': U_DEF('LW-03','LAW','A+','8–10M','M',true,'Share Capital & Debentures — Sweat Equity, Bonus, Reduction, Transfer (Sec 43–72)'), 'LW-04': U_DEF('LW-04','LAW','B','6–8M','E',false,'Acceptance of Deposits (Sec 73–76A) & Registration of Charges (Sec 77–87)'), 'LW-05': U_DEF('LW-05','LAW','A+','8–12M','M',true,'Management & Administration — AGM/EGM, Quorum, Proxies, Resolutions, Registers (Sec 88–122)'), 'LW-06': U_DEF('LW-06','LAW','A','5–8M','M',true,'Declaration & Payment of Dividend — Unpaid Dividend, IEPF (Sec 123–127)'), 'LW-07': U_DEF('LW-07','LAW','A','6–8M','M',true,'Accounts of Companies — Books, NFRA, CSR Sec 135, Internal Audit (Sec 128–138)'), 'LW-08': U_DEF('LW-08','LAW','A+','8–10M','M',true,'Audit & Auditors — Appointment, Rotation, Disqualifications Sec 141, Powers (Sec 139–148)'), 'LW-09': U_DEF('LW-09','LAW','B','6–8M','M',false,'Companies Incorporated Outside India (Foreign Companies) & LLP Act 2008'), 'LW-10': U_DEF('LW-10','LAW','A+','10–12M','M',true,'FEMA 1999 — Current vs Capital Account Transactions, LRS & Residential Status'), 'LW-11': U_DEF('LW-11','LAW','A','6–8M','M',true,'General Clauses Act, 1897 — Computation of Time, Repeal, Gender/Number Rules'), 'LW-12': U_DEF('LW-12','LAW','A','6–8M','M',true,'Interpretation of Statutes — Primary Rules (Literal, Golden, Mischief) & Internal/External Aids'), /* PAPER 3A: INCOME-TAX LAW (DT) */ 'DT-01': U_DEF('DT-01','DT','B','3–4M','E',false,'Basic Concepts, Tax Rates, Surcharge, Marginal Relief & Default Regime Sec 115BAC'), 'DT-02': U_DEF('DT-02','DT','A','4–6M','M',true,'Residential Status (Sec 6) & Scope of Total Income (Sec 5 & 9 Deemed Accrual)'), 'DT-03': U_DEF('DT-03','DT','A','6–8M','M',true,'Income under Salaries — Allowances, Perquisites, Retirement Benefits (Gratuity, Leave, Pension)'), 'DT-04': U_DEF('DT-04','DT','A','4–5M','E',true,'Income from House Property — GAV, Municipal Taxes, Sec 24(a)/(b), Co-ownership'), 'DT-05': U_DEF('DT-05','DT','A+','10–12M','H',true,'Profits & Gains of Business or Profession (PGBP) — Sec 32 Depreciation, 40(a), 43B, 44AD/ADA/AE'), 'DT-06': U_DEF('DT-06','DT','A+','7–10M','H',true,'Capital Gains — Slump Sale, Sec 45, 50C, 112/112A/111A & Exemptions Sec 54 to 54F'), 'DT-07': U_DEF('DT-07','DT','B','3–5M','E',false,'Income from Other Sources — Gifts Sec 56(2)(x), Dividends & Family Pension'), 'DT-08': U_DEF('DT-08','DT','A','5–7M','M',true,'Clubbing of Income (Sec 60–64) & Set-Off and Carry Forward of Losses (Sec 70–80)'), 'DT-09': U_DEF('DT-09','DT','A','5–7M','M',true,'Deductions from Gross Total Income (Sec 80C to 80U & Sec 10AA SEZ)'), 'DT-10': U_DEF('DT-10','DT','A+','6–8M','M',true,'TDS, TCS & Advance Tax Provisions (Sec 192 to 194Q, 206C) + Interest 234A/B/C'), 'DT-11': U_DEF('DT-11','DT','B','3–4M','E',false,'Return of Income Filing Provisions (Sec 139(1)/(4)/(5)/(8A) Updated Return) & PAN'), 'DT-12': U_DEF('DT-12','DT','A+','14M','H',true,'Comprehensive Computation of Total Income & Tax Liability (115BAC vs Optional Regime)'), /* PAPER 3B: GOODS & SERVICES TAX (GST) */ 'GS-01': U_DEF('GS-01','GST','A+','6–8M','M',true,'Supply under GST — Sec 7, Schedule I, II, III & Composite vs Mixed Supply (Sec 8)'), 'GS-02': U_DEF('GS-02','GST','A','5–7M','M',true,'Charge of GST — Reverse Charge Mechanism (RCM Sec 9(3)) & Composition Levy (Sec 10)'), 'GS-03': U_DEF('GS-03','GST','A','5–7M','M',true,'Place of Supply — Inter-state vs Intra-state (Goods & Services under IGST Act)'), 'GS-04': U_DEF('GS-04','GST','A','5–7M','M',true,'Exemptions from GST — Healthcare, Education, Agriculture, Transport, Govt Services'), 'GS-05': U_DEF('GS-05','GST','A+','7–9M','M',true,'Time of Supply (Sec 12 & 13) & Value of Supply (Sec 15 Inclusions/Discounts/Subsidies)'), 'GS-06': U_DEF('GS-06','GST','A+','8–10M','H',true,'Input Tax Credit (ITC) — Conditions Sec 16, Blocked Credits Sec 17(5) & Utilization Rules'), 'GS-07': U_DEF('GS-07','GST','A','4–6M','E',true,'Registration under GST (Sec 22–30) — Thresholds, Compulsory, Cancellation & Revocation'), 'GS-08': U_DEF('GS-08','GST','A','4–6M','M',true,'Tax Invoice, Credit/Debit Notes, E-Invoicing & E-Way Bill Rules'), 'GS-09': U_DEF('GS-09','GST','B','4–5M','E',false,'Accounts & Records + Payment of Tax (E-Ledgers, Interest Sec 50, TDS/TCS)'), 'GS-10': U_DEF('GS-10','GST','B','3–4M','E',false,'Returns under GST — GSTR-1, GSTR-3B, QRMP Scheme, Annual Return & Late Fees'), /* PAPER 4: COST & MANAGEMENT ACCOUNTING (CMA) */ 'CM-01': U_DEF('CM-01','CMA','A','6–8M','E',true,'Introduction to Cost & Mgmt Accounting + Comprehensive Cost Sheet Format'), 'CM-02': U_DEF('CM-02','CMA','A','6–8M','M',true,'Material Cost — EOQ, Safety Stock, Re-order Levels, ABC Analysis & FIFO/LIFO/Weighted Avg'), 'CM-03': U_DEF('CM-03','CMA','A','5–7M','M',true,'Employee Cost & Direct Expenses — Halsey, Rowan, Labour Turnover & Overtime Treatment'), 'CM-04': U_DEF('CM-04','CMA','A','8–10M','M',true,'Overheads & Absorption Costing — Primary/Secondary Distribution, Machine Hour Rate & Under/Over'), 'CM-05': U_DEF('CM-05','CMA','A+','8–10M','M',true,'Activity Based Costing (ABC) — Cost Drivers, Cost Pools vs Traditional Absorption'), 'CM-06': U_DEF('CM-06','CMA','A','6–8M','M',true,'Cost Accounting Systems — Integrated vs Non-Integrated Ledgers & Reconciliation with Financial Profit'), 'CM-07': U_DEF('CM-07','CMA','B','6–8M','M',false,'Unit, Batch (EBQ), Job Costing & Contract Costing (Escalation Clause, Notional Profit)'), 'CM-08': U_DEF('CM-08','CMA','A+','8–10M','H',true,'Process & Operation Costing — Normal/Abnormal Loss/Gain, Equivalent Production (FIFO/WAP) & Inter-Process'), 'CM-09': U_DEF('CM-09','CMA','B','5–7M','M',false,'Joint Products & By-Products — NRV, Physical Measure, Sales Value at Split-off & Further Processing'), 'CM-10': U_DEF('CM-10','CMA','A','6–8M','M',true,'Service / Operating Costing — Transport, Hospital, Hotel, Toll Roads & IT Services'), 'CM-11': U_DEF('CM-11','CMA','A+','8–12M','H',true,'Standard Costing — Material, Labour, Variable & Fixed Overhead Variances'), 'CM-12': U_DEF('CM-12','CMA','A+','10–14M','M',true,'Marginal Costing — P/V Ratio, BEP, Margin of Safety, Key Factor & Make-or-Buy Decisions'), 'CM-13': U_DEF('CM-13','CMA','A','6–8M','M',true,'Budgets & Budgetary Control — Flexible, Cash, Functional Budgets & Control Ratios'), /* PAPER 5: AUDITING & ETHICS (AUD) */ 'AU-01': U_DEF('AU-01','AUD','A','5–7M','M',true,'Nature, Objective & Scope of Audit (SA 200) + Inherent Limitations & Independence'), 'AU-02': U_DEF('AU-02','AUD','A','5–7M','E',true,'Audit Strategy, Audit Planning & Audit Programme (SA 300)'), 'AU-03': U_DEF('AU-03','AUD','A+','8–10M','M',true,'Risk Assessment & Internal Control (SA 315, SA 320 Materiality & Automated Environment)'), 'AU-04': U_DEF('AU-04','AUD','A+','10–12M','M',true,'Audit Evidence & Specific SAs — SA 500, 501, 505 Confirmations, 510, 520, 530 Sampling, 550'), 'AU-05': U_DEF('AU-05','AUD','A','5–6M','E',true,'Audit Documentation (SA 230) — Audit File, Assembly (60 Days), Ownership & Completion (SA 260, 265, 450)'), 'AU-06': U_DEF('AU-06','AUD','A+','10–14M','M',true,'Audit of Items of Financial Statements — Assertions for Share Capital, PPE, Inventories, Debtors, Cash'), 'AU-07': U_DEF('AU-07','AUD','A+','10–12M','M',true,'Audit Report (SA 700, 701 KAM, 705 Modified Opinion, 706 EOM/OM, 710) & Going Concern (SA 570)'), 'AU-08': U_DEF('AU-08','AUD','A+','10–14M','H',true,'Company Audit & CARO 2020 (All 21 Clauses) + Fraud Reporting Sec 143(12) & SA 240'), 'AU-09': U_DEF('AU-09','AUD','A','6–8M','M',true,'Audit of Banks — NPA Classification, Provisioning, Drawing Power & Advances Verification'), 'AU-10': U_DEF('AU-10','AUD','B','6–8M','M',false,'Audit of Different Entities — Co-operative Societies, Trusts, Hospitals, Clubs, LLPs, Local Bodies'), 'AU-11': U_DEF('AU-11','AUD','A','6–8M','M',true,'Ethics & Terms of Audit Engagement — Fundamental Principles, Threats, Safeguards, SQC 1, SA 210 & SA 220'), /* PAPER 6A: FINANCIAL MANAGEMENT (FM) */ 'FM-01': U_DEF('FM-01','FM','B','3–4M','E',false,'Scope & Objectives of Financial Management + Types of Financing (Debt, Equity, Hybrids)'), 'FM-02': U_DEF('FM-02','FM','A','6–8M','M',true,'Financial Analysis & Planning through Ratio Analysis (Reverse Balance Sheet Problems)'), 'FM-03': U_DEF('FM-03','FM','A+','6–8M','M',true,'Cost of Capital — Kd, Kp, Ke (CAPM, Gordon), Kr & Weighted Average Cost of Capital (WACC/WMCC)'), 'FM-04': U_DEF('FM-04','FM','A','6–8M','M',true,'Financing Decisions: Capital Structure — NI, NOI, Traditional, Modigliani-Miller & EBIT-EPS Indifference'), 'FM-05': U_DEF('FM-05','FM','A+','6–8M','E',true,'Financing Decisions: Leverages — Operating (DOL), Financial (DFL) & Combined Leverage (DCL)'), 'FM-06': U_DEF('FM-06','FM','A+','8–10M','H',true,'Investment Decisions (Capital Budgeting) — NPV, IRR, MIRR, PI, Payback & Replacement Decisions'), 'FM-07': U_DEF('FM-07','FM','B','4–6M','M',false,'Dividend Decisions — Walter Model, Gordon Model, MM Irrelevance Hypothesis & Linter Model'), 'FM-08': U_DEF('FM-08','FM','A+','8–10M','M',true,'Management of Working Capital — Operating Cycle Estimation, Receivables, Baumol/Miller-Orr Cash'), /* PAPER 6B: STRATEGIC MANAGEMENT (SM) */ 'SM-01': U_DEF('SM-01','SM','B','6–8M','E',false,'Ch 1: Introduction to Strategic Management — Intent, Vision, Mission, Goals & Strategic Levels'), 'SM-02': U_DEF('SM-02','SM','A','8–10M','M',true,'Ch 2: Strategic Analysis: External Environment — PESTLE, Porter 5 Forces, Strategic Groups & KSFs'), 'SM-03': U_DEF('SM-03','SM','A','8–10M','M',true,'Ch 3: Strategic Analysis: Internal Environment — RBV, Value Chain, Core Competence & SWOT/TOWS'), 'SM-04': U_DEF('SM-04','SM','A+','10–14M','M',true,'Ch 4: Strategic Choices — Stability, Expansion, Retrenchment, Ansoff, BCG, ADL, GE & Porter Generic'), 'SM-05': U_DEF('SM-05','SM','A+','10–12M','M',true,'Ch 5: Strategy Implementation & Control — Org Structures, McKinsey 7S, Strategic Leadership & Controls'), /* PHASE 2 POWER REVISION & MOCK UNITS (G1) */ 'RV-DT1': U_DEF('RV-DT1','DT','A+','50M','H',true,'DT Power Revision 1: PGBP, Capital Gains, Salaries & HP Adjustments + Case MCQs'), 'RV-DT2': U_DEF('RV-DT2','DT','A+','50M','M',true,'DT Power Revision 2: Clubbing, Set-Off, Deductions, TDS/TCS + 3 Full 14M Total Income Problems'), 'RV-GS1': U_DEF('RV-GS1','GST','A+','50M','M',true,'GST Power Revision 1: Supply, RCM, Composition, Place of Supply & Exemptions Marathon'), 'RV-GS2': U_DEF('RV-GS2','GST','A+','50M','H',true,'GST Power Revision 2: Time/Value of Supply, ITC Blocked Credits + Full 100M Taxation Timed Mock'), 'RV-LW1': U_DEF('RV-LW1','LAW','A+','60M','M',true,'Company Law Power Revision: Share Capital, Meetings, Dividend, Accounts & Audit (Sec 1–148)'), 'RV-LW2': U_DEF('RV-LW2','LAW','A+','40M','M',true,'Other Laws Power Revision: FEMA, LLP, General Clauses, Interpretation + Full 100M Law Timed Mock'), 'RV-AA1': U_DEF('RV-AA1','AA','A+','50M','H',true,'Adv. Accounts Power Revision 1: All Accounting Standards (AS 1 to AS 29) RTP/MTP Rapid Fire'), 'RV-AA2': U_DEF('RV-AA2','AA','A+','50M','H',true,'Adv. Accounts Power Revision 2: Amalgamation, Consolidation, Reconstruction, Branch & Partnership'), 'RV-AA3': U_DEF('RV-AA3','AA','A+','100M','H',true,'Full 100-Mark Advanced Accounting Timed Mock + Final Consolidation & Working Notes Check'), /* PHASE 2 POWER REVISION & MOCK UNITS (G2) */ 'RV-SM1': U_DEF('RV-SM1','SM','A+','50M','M',true,'Strategic Management Full 5-Chapter Keyword & Case-Scenario Marathon (BCG, Porter, 7S, Structures)'), 'RV-FM1': U_DEF('RV-FM1','FM','A+','50M','H',true,'Financial Management Power Revision: Capital Budgeting, WACC, Leverages, Ratios & Working Capital'), 'RV-FM2': U_DEF('RV-FM2','FM','A+','100M','H',true,'Full 100-Mark Paper 6 (FM + SM) Timed Mock + Formula & Mistake Audit'), 'RV-AU1': U_DEF('RV-AU1','AUD','A+','50M','M',true,'Auditing Power Revision 1: SAs 200–580, Risk Assessment, Evidence, Sampling & FS Items Audit'), 'RV-AU2': U_DEF('RV-AU2','AUD','A+','50M','H',true,'Auditing Power Revision 2: CARO 2020, Company Audit, Audit Report (700–710), Bank Audit + 100M Mock'), 'RV-CM1': U_DEF('RV-CM1','CMA','A+','50M','H',true,'Costing Power Revision 1: Marginal, Standard, Process, ABC & Overheads Speed Sums'), 'RV-CM2': U_DEF('RV-CM2','CMA','A+','50M','M',true,'Costing Power Revision 2: Cost Sheet, Material, Labour, Service, Budgets + Full 100M CMA Timed Mock') }; /* ================= 5. 31-DAY SCHEDULE GENERATOR PER TRACK (DEC 2 – JAN 1) ================= */ /* Helper: S(unitCode, kind, timeSlot) */ const S = (u, k, t) => ({ ...CATALOG[u], k, t }); const REST = (s, t, x) => ({ u:'REST', s, abc:'B', marks:'—', diff:'E', rep:false, k:'Rest', t, x }); const SCHEDULES = { /* ---------------- TRACK 1: GROUP 1 ONLY (31 DAYS) ---------------- */ G1: [ /* PHASE 1: SYLLABUS SPRINT (Days 1–20: Dec 2 – Dec 21) */ { d:1, phase:1, theme:'Taxation Kickoff · Company Law Basics · AS 1 & AS 3/20', tasks:[ S('DT-01','Primary','06:30–10:30'), S('GS-01','Primary','11:00–14:30'), S('LW-01','Secondary','15:30–19:00'), S('AA-01','Inevitable','20:00–23:30') ]}, { d:2, phase:1, theme:'Residence & Scope · RCM/Composition · Prospectus · Presentation AS', tasks:[ S('DT-02','Primary','06:30–11:00'), S('GS-02','Secondary','11:30–15:00'), S('LW-02','Secondary','16:00–19:00'), S('AA-02','Inevitable','20:00–23:45') ]}, { d:3, phase:1, theme:'Salaries Head · Place of Supply · Share Capital · Asset AS Part 1', tasks:[ S('DT-03','Primary','06:30–12:00'), S('GS-03','Secondary','13:00–16:00'), S('LW-03','Secondary','16:30–19:30'), S('AA-03','Inevitable','20:15–23:45') ]}, { d:4, phase:1, theme:'House Property · GST Exemptions · Deposits & Charges · Asset AS Part 2', tasks:[ S('DT-04','Primary','06:30–10:30'), S('GS-04','Primary','11:00–15:00'), S('LW-04','Secondary','16:00–19:00'), S('AA-04','Inevitable','20:00–23:45') ]}, { d:5, phase:1, theme:'PGBP Core Part 1 · Time & Value of Supply · Impact AS (AS 11/22)', tasks:[ S('DT-05','Primary','06:30–13:30'), S('GS-05','Secondary','14:30–19:00'), S('AA-05','Inevitable','20:00–23:45') ]}, { d:6, phase:1, theme:'Capital Gains · Input Tax Credit (ITC) · Company Meetings (Sec 88–122)', tasks:[ S('DT-06','Primary','06:30–12:30'), S('GS-06','Primary','13:30–18:30'), S('LW-05','Inevitable','19:30–23:30') ]}, { d:7, phase:1, theme:'IFOS · GST Registration · Dividend · Schedule III, Buy-back & ESOPs', tasks:[ S('DT-07','Secondary','06:30–10:00'), S('GS-07','Secondary','10:30–14:00'), S('LW-06','Secondary','15:00–18:30'), S('AA-06','Inevitable','19:30–23:45') ]}, { d:8, phase:1, theme:'Clubbing & Set-Off · Invoice & E-Way Bill · Accounts of Companies · Amalgamation Start', tasks:[ S('DT-08','Primary','06:30–11:30'), S('GS-08','Secondary','12:30–15:30'), S('LW-07','Secondary','16:00–19:00'), S('AA-07','Inevitable','20:00–23:45') ]}, { d:9, phase:1, theme:'Chapter VI-A Deductions · GST Payment · Audit & Auditors · Internal Reconstruction', tasks:[ S('DT-09','Primary','06:30–11:30'), S('GS-09','Secondary','12:30–15:30'), S('LW-08','Secondary','16:00–19:30'), S('AA-08','Inevitable','20:15–23:45') ]}, { d:10, phase:1, theme:'TDS/TCS & Advance Tax · GST Returns · Foreign Co & LLP · Consolidation (AS 21)', tasks:[ S('DT-10','Primary','06:30–11:30'), S('GS-10','Secondary','12:30–15:00'), S('LW-09','Secondary','15:30–19:00'), S('AA-09','Inevitable','20:00–23:45') ]}, { d:11, phase:1, theme:'Return of Income · FEMA 1999 Deep Dive · Branch Accounting', tasks:[ S('DT-11','Secondary','06:30–10:00'), S('LW-10','Primary','10:30–17:30'), S('AA-10','Inevitable','19:00–23:45') ]}, { d:12, phase:1, theme:'Total Income 14M Sums · General Clauses Act · Incomplete Records', tasks:[ S('DT-12','Primary','06:30–13:00'), S('LW-11','Secondary','14:00–18:30'), S('AA-11','Inevitable','19:30–23:45') ]}, { d:13, phase:1, theme:'Interpretation of Statutes · Partnership Dissolution & Piecemeal', tasks:[ S('LW-12','Primary','06:30–13:00'), S('AA-12','Inevitable','14:30–23:00') ]}, { d:14, phase:1, theme:'Partnership Amalgamation & Conversion · Close Group 1 First Pass', tasks:[ S('AA-13','Primary','06:30–14:00'), S('RV-DT1','Revision','15:00–23:00') ]}, { d:15, phase:1, theme:'Sprint Buffer & Deep Drill · DT Total Income & TDS/TCS Consolidation', tasks:[ S('RV-DT2','Core','06:30–17:30'), S('RV-AA1','Drill','19:00–23:30') ]}, { d:16, phase:1, theme:'GST Core Consolidation · Supply, RCM, Place of Supply & Exemptions', tasks:[ S('RV-GS1','Core','06:30–18:30'), S('RV-LW1','Drill','19:30–23:30') ]}, { d:17, phase:1, theme:'GST ITC & Valuation + Full Paper 3 Taxation Mock', tasks:[ S('RV-GS2','Mock','06:30–22:30') ]}, { d:18, phase:1, theme:'Company Law & Other Laws Case Writing + Full Paper 2 Law Mock', tasks:[ S('RV-LW2','Mock','06:30–22:30') ]}, { d:19, phase:1, theme:'Advanced Accounting Big Topics Marathon (Amalgamation, CFS, Branch)', tasks:[ S('RV-AA2','Core','06:30–22:30') ]}, { d:20, phase:1, theme:'Phase 1 Closure · Full Paper 1 Adv. Accounts Mock #1', tasks:[ S('RV-AA3','Mock','06:30–22:30') ]}, /* PHASE 2: REVERSE-ORDER POWER REVISION (Days 21–31: Dec 22 – Jan 1) */ { d:21, phase:2, theme:'Paper 3 Revision Block · Income-tax Heads & PGBP/CG Traps', tasks:[ S('DT-05','Revision','06:30–13:30'), S('DT-06','Revision','14:30–22:30') ]}, { d:22, phase:2, theme:'Paper 3 Revision Block · Deductions, Set-off, TDS & 115BAC', tasks:[ S('DT-08','Revision','06:30–12:00'), S('DT-10','Revision','13:00–17:30'), S('DT-12','Mock','18:30–23:00') ]}, { d:23, phase:2, theme:'Paper 3 Revision Block · GST ITC, Value, Place of Supply & RTP', tasks:[ S('GS-05','Revision','06:30–13:00'), S('GS-06','Revision','14:00–22:30') ]}, { d:24, phase:2, theme:'Paper 2 Revision Block · Share Capital, Meetings, Dividend & Accounts', tasks:[ S('LW-03','Revision','06:30–13:00'), S('LW-05','Revision','14:00–22:30') ]}, { d:25, phase:2, theme:'Paper 2 Revision Block · Audit & Auditors, FEMA & Interpretation', tasks:[ S('LW-08','Revision','06:30–13:00'), S('LW-10','Revision','14:00–22:30') ]}, { d:26, phase:2, theme:'Paper 2 Final Polish · Latest ICAI Law RTP + Descriptive Drill', tasks:[ S('LW-11','Revision','06:30–13:00'), S('LW-12','Revision','14:00–22:30') ]}, { d:27, phase:2, theme:'Paper 1 Final Block · All Accounting Standards (AS 1–29) Master Sweep', tasks:[ S('AA-02','Revision','06:30–12:30'), S('AA-03','Revision','13:30–18:00'), S('AA-04','Revision','19:00–23:00') ]}, { d:28, phase:2, theme:'Paper 1 Final Block · Amalgamation (AS 14) & Consolidation (AS 21)', tasks:[ S('AA-07','Revision','06:30–14:00'), S('AA-09','Revision','15:00–23:00') ]}, { d:29, phase:2, theme:'Paper 1 Final Block · Reconstruction, Buy-back, Branch & Single Entry', tasks:[ S('AA-08','Revision','06:30–13:30'), S('AA-10','Revision','14:30–22:30') ]}, { d:30, phase:2, theme:'Paper 1 Final Block · Partnership, Schedule III & Latest RTP/MTP', tasks:[ S('AA-06','Revision','06:30–13:30'), S('AA-12','Revision','14:30–22:30') ]}, { d:31, phase:2, theme:'Jan 1 · Final Pre-Exam Consolidation · Sleep by 9:30 PM for Paper 1', tasks:[ S('AA-01','Revision','06:30–14:00'), S('AA-05','Revision','15:00–19:30'), REST('AA','21:30–06:00','Sleep early — 8+ hrs rest before Paper 1 (Jan 2, 2:00 PM)') ]} ], /* ---------------- TRACK 2: GROUP 2 ONLY (31 DAYS) ---------------- */ G2: [ /* PHASE 1: SYLLABUS SPRINT (Days 1–20: Dec 2 – Dec 21) */ { d:1, phase:1, theme:'FM Basics · SM Ch 1 · Audit Scope (SA 200) · Cost Sheet', tasks:[ S('FM-01','Primary','06:30–09:30'), S('SM-01','Secondary','10:00–14:00'), S('AU-01','Secondary','15:00–19:00'), S('CM-01','Inevitable','20:00–23:45') ]}, { d:2, phase:1, theme:'Ratio Analysis · Audit Strategy (SA 300) · Material Costing', tasks:[ S('FM-02','Primary','06:30–12:30'), S('AU-02','Secondary','13:30–18:00'), S('CM-02','Inevitable','19:30–23:45') ]}, { d:3, phase:1, theme:'Cost of Capital (WACC) · SM External Env · Employee Cost', tasks:[ S('FM-03','Primary','06:30–12:30'), S('SM-02','Secondary','13:30–18:30'), S('CM-03','Inevitable','19:30–23:45') ]}, { d:4, phase:1, theme:'Capital Structure · Risk Assessment & Internal Control (SA 315) · Overheads', tasks:[ S('FM-04','Primary','06:30–12:30'), S('AU-03','Secondary','13:30–18:30'), S('CM-04','Inevitable','19:30–23:45') ]}, { d:5, phase:1, theme:'Leverages · SM Internal Env (Value Chain/RBV) · Activity Based Costing', tasks:[ S('FM-05','Primary','06:30–11:30'), S('SM-03','Secondary','12:30–18:00'), S('CM-05','Inevitable','19:30–23:45') ]}, { d:6, phase:1, theme:'Capital Budgeting (NPV/IRR) · Audit Evidence & Sampling · Cost Ledger Systems', tasks:[ S('FM-06','Primary','06:30–13:00'), S('AU-04','Secondary','14:00–19:00'), S('CM-06','Inevitable','20:00–23:45') ]}, { d:7, phase:1, theme:'Dividend Decisions · Audit Documentation (SA 230) · Job/Batch/Contract Costing', tasks:[ S('FM-07','Primary','06:30–11:30'), S('AU-05','Secondary','12:30–17:30'), S('CM-07','Inevitable','19:00–23:45') ]}, { d:8, phase:1, theme:'Working Capital Mgmt · SM Strategic Choices (BCG/Ansoff) · Process Costing', tasks:[ S('FM-08','Primary','06:30–12:30'), S('SM-04','Secondary','13:30–18:30'), S('CM-08','Inevitable','19:30–23:45') ]}, { d:9, phase:1, theme:'Audit of Items of Financial Statements · Joint & By-Products', tasks:[ S('AU-06','Primary','06:30–15:30'), S('CM-09','Inevitable','17:00–23:00') ]}, { d:10, phase:1, theme:'SM Implementation & Control (McKinsey 7S) · Service Costing', tasks:[ S('SM-05','Primary','06:30–14:30'), S('CM-10','Inevitable','16:00–23:00') ]}, { d:11, phase:1, theme:'Audit Report (SA 700–710) & Going Concern · Standard Costing Variances', tasks:[ S('AU-07','Primary','06:30–14:30'), S('CM-11','Inevitable','16:00–23:30') ]}, { d:12, phase:1, theme:'Company Audit & CARO 2020 (21 Clauses) · Marginal Costing Decisions', tasks:[ S('AU-08','Primary','06:30–14:30'), S('CM-12','Inevitable','16:00–23:30') ]}, { d:13, phase:1, theme:'Audit of Banks · Audit of Different Entities · Budgetary Control [CLOSE CMA]', tasks:[ S('AU-09','Primary','06:30–11:30'), S('AU-10','Secondary','12:30–17:30'), S('CM-13','Inevitable','19:00–23:30') ]}, { d:14, phase:1, theme:'Ethics & Terms of Audit Engagement (SQC 1, SA 210/220) [CLOSE GROUP 2]', tasks:[ S('AU-11','Primary','06:30–14:30'), S('RV-SM1','Revision','15:30–23:00') ]}, { d:15, phase:1, theme:'FM Core Consolidation · Capital Budgeting, WACC, Leverages & Working Capital', tasks:[ S('RV-FM1','Core','06:30–22:30') ]}, { d:16, phase:1, theme:'Full Paper 6 (FM + SM) Timed Mock #1 + Mistake Audit', tasks:[ S('RV-FM2','Mock','06:30–22:30') ]}, { d:17, phase:1, theme:'Auditing SAs & FS Items Consolidation Marathon', tasks:[ S('RV-AU1','Core','06:30–22:30') ]}, { d:18, phase:1, theme:'CARO 2020 + Bank Audit + Full Paper 5 Auditing Timed Mock #1', tasks:[ S('RV-AU2','Mock','06:30–22:30') ]}, { d:19, phase:1, theme:'CMA High-Weightage Marathon (Marginal, Standard, Process, ABC)', tasks:[ S('RV-CM1','Core','06:30–22:30') ]}, { d:20, phase:1, theme:'Phase 1 Closure · Full Paper 4 Costing Timed Mock #1', tasks:[ S('RV-CM2','Mock','06:30–22:30') ]}, /* PHASE 2: REVERSE-ORDER POWER REVISION (Days 21–31: Dec 22 – Jan 1) */ { d:21, phase:2, theme:'Paper 6 Revision · SM Ch 1–3 Keywords + Case MCQs', tasks:[ S('SM-02','Revision','06:30–13:30'), S('SM-03','Revision','14:30–22:30') ]}, { d:22, phase:2, theme:'Paper 6 Revision · SM Ch 4–5 (BCG, Ansoff, 7S) + FM Ratios & WACC', tasks:[ S('SM-04','Revision','06:30–12:00'), S('SM-05','Revision','13:00–17:30'), S('FM-03','Revision','18:30–23:00') ]}, { d:23, phase:2, theme:'Paper 6 Revision · FM Capital Budgeting, Capital Structure & Working Capital', tasks:[ S('FM-06','Revision','06:30–14:00'), S('FM-08','Revision','15:00–22:30') ]}, { d:24, phase:2, theme:'Paper 5 Revision · Risk Assessment (SA 315), Evidence & Sampling (SA 500–550)', tasks:[ S('AU-03','Revision','06:30–13:30'), S('AU-04','Revision','14:30–22:30') ]}, { d:25, phase:2, theme:'Paper 5 Revision · Audit of Financial Statement Items & Audit Report', tasks:[ S('AU-06','Revision','06:30–14:00'), S('AU-07','Revision','15:00–22:30') ]}, { d:26, phase:2, theme:'Paper 5 Revision · Company Audit, CARO 2020, Bank Audit & Ethics', tasks:[ S('AU-08','Revision','06:30–14:00'), S('AU-09','Revision','15:00–19:00'), S('AU-11','Revision','19:30–23:00') ]}, { d:27, phase:2, theme:'Paper 4 Revision · Marginal Costing & Standard Costing Master Sums', tasks:[ S('CM-11','Revision','06:30–14:00'), S('CM-12','Revision','15:00–23:00') ]}, { d:28, phase:2, theme:'Paper 4 Revision · Process Costing, ABC & Overheads Absorption', tasks:[ S('CM-04','Revision','06:30–12:30'), S('CM-05','Revision','13:30–17:30'), S('CM-08','Revision','18:30–23:00') ]}, { d:29, phase:2, theme:'Paper 4 Revision · Cost Sheet, Material, Employee & Service Costing', tasks:[ S('CM-01','Revision','06:30–12:00'), S('CM-02','Revision','13:00–17:30'), S('CM-10','Revision','18:30–23:00') ]}, { d:30, phase:2, theme:'Paper 4 Revision · Budgets, Reconciliation & Joint/By-Products', tasks:[ S('CM-06','Revision','06:30–13:30'), S('CM-13','Revision','14:30–22:30') ]}, { d:31, phase:2, theme:'Jan 1 · Group 2 Consolidation (Plus 6 Bonus Days Jan 2–7 before Paper 4!)', tasks:[ S('FM-05','Revision','06:30–13:00'), S('AU-05','Revision','14:00–20:00') ]} ], /* ---------------- TRACK 3: BOTH GROUPS (31 DAYS · 600 MARKS) ---------------- */ BOTH: [ /* PHASE 1: HIGH-INTENSITY BOTH GROUPS SPRINT (Days 1–20: Dec 2 – Dec 21) */ { d:1, phase:1, theme:'Cost Sheet & Material · Tax Basics & Supply · Co Law Prelim · AS 1 & Presentation AS', tasks:[ S('CM-01','Primary','06:00–08:30'), S('CM-02','Primary','08:30–11:30'), S('DT-01','Secondary','12:00–14:00'), S('GS-01','Secondary','14:00–16:30'), S('LW-01','Secondary','17:00–19:30'), S('AA-01','Inevitable','20:00–21:30'), S('AA-02','Inevitable','21:30–00:00') ]}, { d:2, phase:1, theme:'Employee & Overheads · Residence & RCM · Prospectus · Asset AS Part 1', tasks:[ S('CM-03','Primary','06:00–08:30'), S('CM-04','Primary','08:30–11:30'), S('DT-02','Secondary','12:00–14:30'), S('GS-02','Secondary','14:30–16:30'), S('LW-02','Secondary','17:00–19:30'), S('AA-03','Inevitable','20:00–00:00') ]}, { d:3, phase:1, theme:'ABC & Cost Systems · Salaries & POS · Share Capital · Asset AS Part 2', tasks:[ S('CM-05','Primary','06:00–08:30'), S('CM-06','Primary','08:30–11:30'), S('DT-03','Secondary','12:00–15:00'), S('GS-03','Secondary','15:00–17:00'), S('LW-03','Secondary','17:30–19:45'), S('AA-04','Inevitable','20:15–00:00') ]}, { d:4, phase:1, theme:'Job/Contract & Process Costing · HP & GST Exemptions · Deposits/Charges · Impact AS', tasks:[ S('CM-07','Primary','06:00–08:30'), S('CM-08','Primary','08:30–12:00'), S('DT-04','Secondary','12:30–14:30'), S('GS-04','Secondary','14:30–17:00'), S('LW-04','Secondary','17:30–19:30'), S('AA-05','Inevitable','20:00–00:00') ]}, { d:5, phase:1, theme:'Joint/Service Costing · PGBP Core · Time & Value of Supply · Meetings (Sec 88–122)', tasks:[ S('CM-09','Primary','06:00–08:30'), S('CM-10','Primary','08:30–11:00'), S('DT-05','Primary','11:30–16:30'), S('GS-05','Secondary','17:00–19:45'), S('LW-05','Inevitable','20:15–00:00') ]}, { d:6, phase:1, theme:'Standard Costing · Capital Gains · Input Tax Credit (ITC) · Schedule III & Buy-back', tasks:[ S('CM-11','Primary','06:00–10:30'), S('DT-06','Primary','11:00–15:30'), S('GS-06','Secondary','16:00–19:30'), S('AA-06','Inevitable','20:00–00:00') ]}, { d:7, phase:1, theme:'Marginal Costing & Budgets [CLOSE CMA] · IFOS & Registration · Dividend & Accounts of Co', tasks:[ S('CM-12','Primary','06:00–09:30'), S('CM-13','Primary','09:30–12:00'), S('DT-07','Secondary','12:30–14:30'), S('GS-07','Secondary','14:30–16:30'), S('LW-06','Secondary','17:00–19:30'), S('LW-07','Inevitable','20:00–23:30') ]}, { d:8, phase:1, theme:'FM Basics & Ratios · Clubbing/Set-off & Invoice · Audit & Auditors · Amalgamation (AS 14)', tasks:[ S('FM-01','Primary','06:00–08:00'), S('FM-02','Primary','08:00–11:30'), S('DT-08','Secondary','12:00–14:30'), S('GS-08','Secondary','14:30–16:30'), S('LW-08','Secondary','17:00–19:30'), S('AA-07','Inevitable','20:00–00:00') ]}, { d:9, phase:1, theme:'WACC & Capital Structure · Deductions & GST Payment · Foreign Co/LLP · Reconstruction', tasks:[ S('FM-03','Primary','06:00–09:00'), S('FM-04','Primary','09:00–12:00'), S('DT-09','Secondary','12:30–15:00'), S('GS-09','Secondary','15:00–17:00'), S('LW-09','Secondary','17:30–19:30'), S('AA-08','Inevitable','20:00–00:00') ]}, { d:10, phase:1, theme:'Leverages & Capital Budgeting · TDS/TCS & GST Returns [CLOSE GST] · Consolidation (AS 21)', tasks:[ S('FM-05','Primary','06:00–08:30'), S('FM-06','Primary','08:30–12:30'), S('DT-10','Secondary','13:00–16:00'), S('GS-10','Secondary','16:00–18:30'), S('AA-09','Inevitable','19:30–00:00') ]}, { d:11, phase:1, theme:'Dividend & Working Capital [CLOSE FM] · ROI & Total Income [CLOSE DT] · FEMA 1999', tasks:[ S('FM-07','Primary','06:00–08:30'), S('FM-08','Primary','08:30–12:30'), S('DT-11','Secondary','13:00–14:30'), S('DT-12','Primary','14:30–19:00'), S('LW-10','Inevitable','19:45–23:45') ]}, { d:12, phase:1, theme:'Audit Scope, Planning & Risk (SA 200–320) · General Clauses · Branch Accounting', tasks:[ S('AU-01','Primary','06:00–09:00'), S('AU-02','Primary','09:00–11:30'), S('AU-03','Primary','12:00–15:30'), S('LW-11','Secondary','16:00–19:00'), S('AA-10','Inevitable','19:45–23:45') ]}, { d:13, phase:1, theme:'Audit Evidence & Documentation (SA 230, 500–550) · Interpretation [CLOSE LAW] · Single Entry', tasks:[ S('AU-04','Primary','06:00–11:00'), S('AU-05','Primary','11:30–14:30'), S('LW-12','Secondary','15:00–19:00'), S('AA-11','Inevitable','19:45–23:45') ]}, { d:14, phase:1, theme:'Audit of FS Items & Audit Report (SA 700–710) · Partnership Dissolution', tasks:[ S('AU-06','Primary','06:00–12:00'), S('AU-07','Primary','13:00–18:30'), S('AA-12','Inevitable','19:30–23:45') ]}, { d:15, phase:1, theme:'Company Audit, CARO 2020 & Bank Audit · Partnership Amalgamation [CLOSE AA]', tasks:[ S('AU-08','Primary','06:00–12:30'), S('AU-09','Primary','13:30–18:30'), S('AA-13','Inevitable','19:30–23:45') ]}, { d:16, phase:1, theme:'Audit of Entities & Ethics [CLOSE AUD] · SM Ch 1 & Ch 2 (PESTLE / Porter)', tasks:[ S('AU-10','Primary','06:00–09:30'), S('AU-11','Primary','09:30–13:30'), S('SM-01','Secondary','14:30–18:00'), S('SM-02','Inevitable','19:00–23:30') ]}, { d:17, phase:1, theme:'SM Ch 3, Ch 4 (BCG/Ansoff) & Ch 5 (McKinsey 7S) [CLOSE ALL 8 SUBJECTS!]', tasks:[ S('SM-03','Primary','06:30–11:30'), S('SM-04','Primary','12:30–18:00'), S('SM-05','Inevitable','19:00–23:30') ]}, { d:18, phase:1, theme:'Sprint Buffer & Consolidation · Taxation (DT + GST) High-Weightage Sweep', tasks:[ S('RV-DT1','Revision','06:30–14:00'), S('RV-GS1','Revision','15:00–23:00') ]}, { d:19, phase:1, theme:'Sprint Buffer & Consolidation · Costing & FM Numerical Speed Drill', tasks:[ S('RV-CM1','Revision','06:30–14:00'), S('RV-FM1','Revision','15:00–23:00') ]}, { d:20, phase:1, theme:'Sprint Buffer & Consolidation · Law & Audit Standards/Sections Sweep', tasks:[ S('RV-LW1','Revision','06:30–14:00'), S('RV-AU1','Revision','15:00–23:00') ]}, /* PHASE 2: REVERSE EXAM ORDER POWER REVISION (Days 21–31: Dec 22 – Jan 1) */ { d:21, phase:2, theme:'Reverse Rev #1 · Paper 6 (FM & SM) Full Revision + 100M Timed Mock', tasks:[ S('RV-SM1','Core','06:30–14:00'), S('RV-FM2','Mock','15:00–23:00') ]}, { d:22, phase:2, theme:'Reverse Rev #2 · Paper 5 (Auditing & Ethics) CARO, Report & 100M Timed Mock', tasks:[ S('RV-AU2','Mock','06:30–22:30') ]}, { d:23, phase:2, theme:'Reverse Rev #3 · Paper 4 (Cost & Mgmt Accounting) Full Revision + 100M Mock', tasks:[ S('RV-CM2','Mock','06:30–22:30') ]}, { d:24, phase:2, theme:'Reverse Rev #4 · Paper 3A Income-tax Total Income & Heads Marathon', tasks:[ S('RV-DT2','Core','06:30–22:30') ]}, { d:25, phase:2, theme:'Reverse Rev #5 · Paper 3B GST ITC/Valuation + Full 100M Taxation Mock', tasks:[ S('RV-GS2','Mock','06:30–22:30') ]}, { d:26, phase:2, theme:'Reverse Rev #6 · Paper 2 Corporate & Other Laws Revision + 100M Law Mock', tasks:[ S('RV-LW2','Mock','06:30–22:30') ]}, { d:27, phase:2, theme:'Reverse Rev #7 · Paper 1 Adv. Accounting All AS (AS 1–29) Master Marathon', tasks:[ S('RV-AA1','Core','06:30–22:30') ]}, { d:28, phase:2, theme:'Reverse Rev #8 · Paper 1 Amalgamation, Consolidation, Branch & Partnership', tasks:[ S('RV-AA2','Core','06:30–22:30') ]}, { d:29, phase:2, theme:'Reverse Rev #9 · Paper 1 Full 100-Mark Timed Mock + Step-Marking Audit', tasks:[ S('RV-AA3','Mock','06:30–22:30') ]}, { d:30, phase:2, theme:'Final Paper 1 Polish · Schedule III, Buy-back, Reconstruction & Incomplete Records', tasks:[ S('AA-06','Revision','06:30–12:00'), S('AA-08','Revision','13:00–17:30'), S('AA-11','Revision','18:30–22:30') ]}, { d:31, phase:2, theme:'Jan 1 · Final Pre-Exam Consolidation · Sleep by 9:30 PM for Paper 1', tasks:[ REST('AA','06:30–19:30','Review AS Checklist, Schedule III Notes & RTP Highlights'), REST('AA','21:30–06:00','Sleep early by 9:30 PM — 8+ hrs rest before Paper 1 (Jan 2, 2:00 PM)') ]} ] }; /* ================= 6. EXAM WEEK SCHEDULE (JAN 2 – JAN 12, 2027) ================= */ const EXAMS = [ { idx:32, date:'Sat, Jan 2', grp:'G1', title:'PAPER 1: Advanced Accounting', time:'2:00 PM – 5:00 PM IST', am:'06:00–11:00 AM: Skim AS key thresholds (AS 2, 3, 10, 11, 14, 20, 21, 22) & Schedule III format. STOP at 11:00 AM.', pm:'1:45–5:00 PM: WRITE PAPER 1. Attempt 30M MCQ booklet with focus; show clean Working Notes for Amalgamation/CFS.', eve:'7:00–11:00 PM (Law Kickoff): Complete FEMA, General Clauses Act & Interpretation of Statutes (30M Other Laws).' }, { idx:33, date:'Sun, Jan 3', grp:'G1', title:'Gap Day · Corporate & Other Laws', time:'13.5 hrs Net Study', am:'06:00–10:30 AM: Share Capital, Prospectus, Deposits & Charges (Sec 23–87) · 11:00 AM–2:00 PM: Meetings & Dividend (Sec 88–127).', pm:'2:45–6:00 PM: Accounts of Companies & Audit/Auditors (Sec 128–148) + Foreign Co & Preliminary.', eve:'6:30–10:30 PM: LLP Act + Latest ICAI RTP + Section Numbers & Case-Law Format Drill. Sleep by 10:45 PM.' }, { idx:34, date:'Mon, Jan 4', grp:'G1', title:'PAPER 2: Corporate & Other Laws', time:'2:00 PM – 5:00 PM IST', am:'06:00–11:00 AM: Rapid scan of Section Numbers, Quorum/Notice charts, FEMA limits & Latin Maxims. STOP at 11:00 AM.', pm:'1:45–5:00 PM: WRITE PAPER 2. Use strict IRAC format (Provision → Facts → Analysis → Conclusion).', eve:'7:00–11:00 PM (Tax Kickoff): Complete GST Supply, RCM, Composition, Time/Value of Supply & ITC (35M GST).' }, { idx:35, date:'Tue, Jan 5', grp:'G1', title:'Gap Day · Taxation (DT + GST)', time:'13.5 hrs Net Study', am:'06:00–9:30 AM: Remaining GST (Place of Supply, Exemptions, Invoice, Registration, Returns) · 10:00 AM–2:00 PM: DT PGBP & Capital Gains.', pm:'2:45–6:30 PM: DT Salaries, House Property, IFOS, Clubbing, Set-Off & Chapter VI-A Deductions.', eve:'7:00–10:30 PM: TDS/TCS rates sheet, 115BAC vs Old Regime comparison, Residential Status & RTP MCQs. Sleep 10:45 PM.' }, { idx:36, date:'Wed, Jan 6', grp:'G1', title:'PAPER 3: Taxation (DT + GST)', time:'2:00 PM – 5:00 PM IST', am:'06:00–11:00 AM: Revise TDS thresholds, Sec 17(5) blocked ITC, Sec 43B/40(a) & Cost Inflation Index. STOP at 11:00 AM.', pm:'1:45–5:00 PM: WRITE PAPER 3. Manage time strictly: 90 mins Section A (DT) + 90 mins Section B (GST).', eve:'7:00–11:00 PM (Group 2 CMA Kickoff): Complete Cost Sheet, Material, Employee Cost & Service Costing.' }, { idx:37, date:'Thu, Jan 7', grp:'G2', title:'Gap Day · Cost & Mgmt Accounting', time:'13.5 hrs Net Study', am:'06:00–10:30 AM: Marginal Costing & Standard Costing (All Variances) · 11:00 AM–2:00 PM: Process Costing & Joint/By-Products.', pm:'2:45–6:30 PM: Overheads, Activity Based Costing (ABC), Budgets & Cost Ledger Reconciliation.', eve:'7:00–10:30 PM: Job/Contract/Batch Costing + Formula Sheet & Latest ICAI Costing RTP. Sleep by 10:45 PM.' }, { idx:38, date:'Fri, Jan 8', grp:'G2', title:'PAPER 4: Cost & Mgmt Accounting', time:'2:00 PM – 5:00 PM IST', am:'06:00–11:00 AM: Scan Variance formulas, Marginal Costing equations & Cost Sheet heads. STOP at 11:00 AM.', pm:'1:45–5:00 PM: WRITE PAPER 4. Draw clean tables, state assumptions & units clearly.', eve:'7:00–11:00 PM (Audit Kickoff): Complete Company Audit, CARO 2020 (all 21 clauses) & Audit Report (SA 700–710).' }, { idx:39, date:'Sat, Jan 9', grp:'G2', title:'Gap Day · Auditing & Ethics', time:'13.5 hrs Net Study', am:'06:00–10:30 AM: Nature/Scope, Planning, Risk Assessment (SA 315) & Documentation (SA 230) · 11:00 AM–2:00 PM: Audit Evidence & Sampling (SA 500–580).', pm:'2:45–6:30 PM: Audit of Items of Financial Statements (Assertions) + Audit of Banks & Different Entities.', eve:'7:00–10:30 PM: Ethics, SQC 1, SA 210/220 + Keyword & SA Number Checklist. Sleep by 10:45 PM.' }, { idx:40, date:'Sun, Jan 10', grp:'G2', title:'PAPER 5: Auditing & Ethics', time:'2:00 PM – 5:00 PM IST', am:'06:00–11:00 AM: Skim CARO clauses, SA numbers, Bank NPA norms & Ethics threats. STOP at 11:00 AM.', pm:'1:45–5:00 PM: WRITE PAPER 5. Underline ICAI technical keywords in every descriptive answer.', eve:'7:00–11:00 PM (FM-SM Kickoff): Complete Entire Strategic Management Chapters 1 to 5 (50 Marks secured!).' }, { idx:41, date:'Mon, Jan 11', grp:'G2', title:'Gap Day · FM & Strategic Mgmt', time:'13.5 hrs Net Study', am:'06:00–10:30 AM: FM Capital Budgeting (NPV/IRR/Replacement) & Cost of Capital (WACC) · 11:00 AM–2:00 PM: Capital Structure & Leverages.', pm:'2:45–6:30 PM: Working Capital Management (Operating Cycle, Debtors, Cash) + Ratio Analysis & Dividend Decisions.', eve:'7:00–10:30 PM: Quick 2-hour revision of SM Models (BCG, Ansoff, Porter, 7S) + FM Formula Sheet. Sleep by 10:45 PM.' }, { idx:42, date:'Tue, Jan 12', grp:'G2', title:'PAPER 6: FM & Strategic Mgmt', time:'2:00 PM – 5:00 PM IST', am:'06:00–11:00 AM: Review FM Formulas + SM Headings/Diagrams. STOP at 11:00 AM.', pm:'1:45–5:00 PM: WRITE PAPER 6 — Finish strong! 90 mins Section A (FM) + 90 mins Section B (SM).', eve:'5:00 PM Onwards: CA INTERMEDIATE JAN 2027 EXAMS COMPLETE! Celebrate your relentless hard work! 🎉' } ]; /* ================= 7. STATE & STORAGE ================= */ let currentUser = null; let data = { track:'BOTH', tasks:{}, errors:[], mocks:[], pomoMins:0 }; let currentView = 'landing'; let planTab = 'overview'; let unitFilterSubj = 'ALL'; let unitFilterABC = 'ALL'; let navHistory = []; const PROTECTED = ['dashboard', 'planner', 'mocks', 'errors']; /* ================= 8. HELPERS ================= */ function $(id){ return document.getElementById(id); } function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); } function pct(a, b){ return b ? Math.round(a / b * 100) : 0; } function pad(n){ return String(n).padStart(2, '0'); } function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); } function dayIndex(d){ return Math.round((startOfDay(d) - startOfDay(CONFIG.planStart)) / DAY_MS) + 1; } function dateOfIndex(i){ const s = CONFIG.planStart; return new Date(s.getFullYear(), s.getMonth(), s.getDate() + i - 1); } function fmtDate(i){ return dateOfIndex(i).toLocaleDateString('en-US', { month:'short', day:'numeric' }); } function inRange(range, now){ if (!range || !range.includes(':')) return false; const [a, b] = range.split(/[–-]/).map(x => { const [h, m] = x.split(':').map(Number); return h * 60 + m; }); let n = now.getHours() * 60 + now.getMinutes(); let e = b; if (e <= a) e += 1440; if (n < a) n += 1440; return n >= a && n < e; } function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.add('hidden'), 1800); } /* ================= 9. DYNAMIC TRACK ENGINE & STATS ================= */ function isJuhainaAccount(){ return !!(currentUser && String(currentUser.name || '').trim().toLowerCase() === 'juhaina'); } function visibleTasks(tasks){ return isJuhainaAccount() ? tasks.filter(t => t.s !== 'CMA') : tasks; } function getTrack(){ return isJuhainaAccount() ? 'G2' : (data.track || 'BOTH'); } function getActiveDays(){ return SCHEDULES[getTrack()] || SCHEDULES.BOTH; } function getActiveTasks(){ return getActiveDays().flatMap(day => day.tasks.filter(t => t.k !== 'Rest' && (!isJuhainaAccount() || t.s !== 'CMA')).map(t => ({ ...t, d: day.d, phase: day.phase })) ); } function getActiveSubjects(){ return isJuhainaAccount() ? ['AUD','FM','SM'] : TRACK_INFO[getTrack()].subjects; } function setTrack(newTrack){ if (isJuhainaAccount()) { data.track = 'G2'; saveToStorage(); unitFilterSubj = 'ALL'; refresh(); renderNav(); return; } if (!TRACK_INFO[newTrack]) return; data.track = newTrack; saveToStorage(); unitFilterSubj = 'ALL'; refresh(); renderNav(); toast(`Switched to ${TRACK_INFO[newTrack].label}`); } function stats(){ const activeAll = getActiveTasks(); const activeSubjs = getActiveSubjects(); const done = activeAll.filter(t => data.tasks[t.u]).length; const subj = {}, ph = {}; activeSubjs.forEach(s => { const l = activeAll.filter(t => t.s === s); subj[s] = { total: l.length, done: l.filter(t => data.tasks[t.u]).length }; }); [1, 2].forEach(p => { const l = activeAll.filter(t => t.phase === p); ph[p] = { total: l.length, done: l.filter(t => data.tasks[t.u]).length }; }); const pendingErrors = data.errors.filter(e => !e.cleared && activeSubjs.includes(e.subj)).length; return { total: activeAll.length, done, pct: pct(done, activeAll.length), subj, ph, pendingErrors }; } /* ================= 10. NAVIGATION ================= */ function renderNav(){ const c = $('nav-user-ctrl'); if (!currentUser) { c.innerHTML = `<button class="btn btn-navy">Login / Access Tracker</button>`; return; } const trk = getTrack(); const link = (v, label) => `<button class="nav-link ${currentView === v ? 'active' : ''}" onclick="go('${v}')">${label}</button>`; c.innerHTML = ` <div class="nav-right"> ${link('dashboard', 'Home')} ${link('planner', 'Planner')} ${link('mocks', 'Mocks')} ${link('errors', 'Error Log')} ${isJuhainaAccount() ? '' : '<select class="track-select-nav" onchange="setTrack(this.value)" title="Switch Track"><option value="G1" '+(trk==='G1'?'selected':'')+'>Track: Group 1</option><option value="G2" '+(trk==='G2'?'selected':'')+'>Track: Group 2</option><option value="BOTH" '+(trk==='BOTH'?'selected':'')+'>Track: Both Groups</option></select>'} <a class="nav-user nav-acc" href="#" title="Open account centre">👤 ${esc(currentUser.name)}</a> <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button> </div>`; } function show(view, tab, keepScroll){ currentView = view; if (tab) planTab = tab; ['landing', 'dashboard', 'planner', 'mocks', 'errors'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== view) ); if (currentUser) sessionStorage.setItem('mt27_inter_view', view); renderNav(); if (view === 'dashboard') renderDashboard(); if (view === 'planner') renderPlanner(); if (view === 'mocks') renderMocks(); if (view === 'errors') renderErrors(); if (!keepScroll) window.scrollTo(0, 0); } function go(view, tab){ if (PROTECTED.includes(view) && !currentUser) { openAuthModal(); return; } if (view !== currentView) navHistory.push(currentView); show(view, tab, false); } function goBack(){ const prev = navHistory.pop(); show(prev || (currentUser ? 'dashboard' : 'landing'), null, false); } function goHome(){ go(currentUser ? 'dashboard' : 'landing'); } function goProgress(){ go(currentUser ? 'dashboard' : 'landing'); if (currentUser) setTimeout(() => $('progress').scrollIntoView({ behavior: 'smooth' }), 60); } function openEntry(){ currentUser ? go('dashboard') : openAuthModal(); } /* ================= 11. AUTH (NAME + PASSCODE) ================= */ function openAuthModal(){ $('auth-modal').classList.remove('hidden'); } function closeAuthModal(){ $('auth-modal').classList.add('hidden'); } function loadUser(name, pass, key, defaultTrack){ currentUser = { name, pass, key }; const raw = localStorage.getItem(key); let parsed = {}; try { parsed = raw ? JSON.parse(raw) : {}; } catch (err) { parsed = {}; } data = { track: String(name || '').trim().toLowerCase() === 'juhaina' ? 'G2' : (parsed.track || defaultTrack || 'BOTH'), tasks: parsed.tasks || {}, errors: parsed.errors || [], mocks: parsed.mocks || [], pomoMins: parsed.pomoMins || 0 }; } function saveToStorage(){ if (currentUser) localStorage.setItem(currentUser.key, JSON.stringify(data)); } function handleAuth(e){ e.preventDefault(); const name = $('auth-name').value.trim().replace(/\s+/g, ' '); const pass = $('auth-pass').value.trim(); const trk = $('auth-track').value || 'BOTH'; if (!name || !pass) return; const key = `mt27_inter_v1_${name.toLowerCase().replace(/\s+/g, '_')}_${pass.toLowerCase()}`; loadUser(name, pass, key, trk); saveToStorage(); sessionStorage.setItem('mt27_inter_session', JSON.stringify({ name, pass, key })); closeAuthModal(); navHistory = []; go('dashboard'); } function logout(){ currentUser = null; data = { track:'BOTH', tasks:{}, errors:[], mocks:[], pomoMins:0 }; navHistory = []; sessionStorage.removeItem('mt27_inter_session'); sessionStorage.removeItem('mt27_inter_view'); show('landing'); } /* ================= 12. COUNTDOWN ================= */ function tickCountdown(){ const elDays = $('cd-days'); if (!elDays) return; const now = new Date(); const trk = getTrack(); const targetExam = trk === 'G2' ? CONFIG.examStartG2 : CONFIG.examStartG1; $('cd-label').textContent = TRACK_INFO[trk].cdLabel; const diff = targetExam - now; if (now > CONFIG.examEnd) { elDays.textContent = '✓'; $('cd-hms').textContent = 'Exams Complete!'; return; } if (diff <= 0) { elDays.textContent = 'EXAM ON'; $('cd-hms').textContent = 'Give Your 100%!'; return; } const d = Math.floor(diff / DAY_MS); const h = Math.floor(diff % DAY_MS / 3600000); const m = Math.floor(diff % 3600000 / 60000); const s = Math.floor(diff % 60000 / 1000); elDays.textContent = d + ' days'; $('cd-hms').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`; } /* ================= 13. POMODORO TIMER ENGINE ================= */ let pomoTotalSec = 50 * 60; let pomoLeftSec = 50 * 60; let pomoModeMins = 50; let pomoModeName = 'Deep Study 50m'; let pomoTimer = null; function setPomoMode(mins, label){ if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; } pomoModeMins = mins; pomoModeName = label; pomoTotalSec = mins * 60; pomoLeftSec = pomoTotalSec; [50,25,90,180,10].forEach(m => { const btn = $('pm-' + m); if (btn) btn.classList.toggle('active', m === mins); }); updatePomoUI(); if ($('pomo-start-btn')) $('pomo-start-btn').textContent = '▶ Start'; if ($('pomo-label')) $('pomo-label').textContent = 'Ready: ' + label; } function updatePomoUI(){ const el = $('pomo-time'); if (!el) return; const m = Math.floor(pomoLeftSec / 60); const s = pomoLeftSec % 60; el.textContent = `${pad(m)}:${pad(s)}`; if ($('pomo-stats')) { const hrs = (data.pomoMins / 60).toFixed(1); $('pomo-stats').textContent = `${data.pomoMins}m (${hrs}h) logged`; } } function playBeep(){ try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = 'sine'; osc.frequency.setValueAtTime(880, ctx.currentTime); gain.gain.setValueAtTime(0.15, ctx.currentTime); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.6); } catch(e){} } function togglePomo(){ const btn = $('pomo-start-btn'); if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; if (btn) btn.textContent = '▶ Resume'; if ($('pomo-label')) $('pomo-label').textContent = 'Paused: ' + pomoModeName; return; } if (btn) btn.textContent = '⏸ Pause'; if ($('pomo-label')) $('pomo-label').textContent = 'Focusing: ' + pomoModeName; pomoTimer = setInterval(() => { pomoLeftSec--; if (pomoLeftSec <= 0) { clearInterval(pomoTimer); pomoTimer = null; playBeep(); if (pomoModeMins !== 10) { data.pomoMins = (data.pomoMins || 0) + pomoModeMins; saveToStorage(); } pomoLeftSec = pomoTotalSec; if (btn) btn.textContent = '▶ Start'; if ($('pomo-label')) $('pomo-label').textContent = 'Completed! Great focus session.'; toast(`⏱️ ${pomoModeName} complete!`); } updatePomoUI(); }, 1000); } function resetPomo(){ if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; } pomoLeftSec = pomoTotalSec; if ($('pomo-start-btn')) $('pomo-start-btn').textContent = '▶ Start'; if ($('pomo-label')) $('pomo-label').textContent = 'Ready: ' + pomoModeName; updatePomoUI(); } /* ================= 14. RENDER HELPERS ================= */ function abcBadge(abc){ if (abc === 'A+') return '<span class="pill abc-aplus">CAT A+</span>'; if (abc === 'A') return '<span class="pill abc-a">CAT A</span>'; return '<span class="pill abc-b">CAT B</span>'; } function taskRow(t, live){ if (t.k === 'Rest') { return `<div class="task rest"><span class="pill pill-gold">Rest / Prep</span> <span class="mono">${t.t}</span> ${esc(t.x)}</div>`; } const on = !!data.tasks[t.u]; const S_INFO = SUBJECTS[t.s] || { name: t.s, pill:'pill-navy' }; return ` <label class="task ${on ? 'done' : ''} ${live ? 'now' : ''}"> <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleTask('${t.u}', this.checked)"> <div style="flex:1;"> <div class="task-meta"> ${live ? '<span class="pill pill-gold">LIVE NOW</span>' : ''} <span class="pill ${KIND[t.k] || 'pill-navy'}">${t.k}</span> <span class="mono">${t.t}</span> <span class="pill ${S_INFO.pill}">${S_INFO.name}</span> ${abcBadge(t.abc)} <span class="pill pill-navy">${esc(t.marks)}</span> ${t.rep ? '<span class="pill pill-gold" title="Repeated frequently in ICAI Exams">🔁 Repeated</span>' : ''} </div> <div class="task-text"><b>${esc(t.u)}</b> · ${esc(t.x)}</div> </div> </label>`; } /* ================= 15. DASHBOARD ================= */ function renderDashboard(){ const now = new Date(); const trk = getTrack(); const tInfo = TRACK_INFO[trk]; const s = stats(); $('dash-name').textContent = currentUser.name; $('dash-date').textContent = now.toLocaleDateString('en-US', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) + ' · Day 1 starts Dec 2, 2026'; $('dash-track-badge').textContent = `CA INTER · ${tInfo.label.toUpperCase()}`; $('dash-target-text').textContent = tInfo.target; $('track-pill-label').textContent = tInfo.label; $('subj-count-label').textContent = tInfo.subjects.length; ['G1','G2','BOTH'].forEach(k => { const b = $('tbtn-' + k); if (b) { b.classList.toggle('active', k === trk); if (isJuhainaAccount()) b.hidden = k !== 'G2'; } }); $('dash-stats').innerHTML = ` <div class="card top-teal"><small>Overall (${tInfo.label})</small><div class="stat-num">${s.pct}%</div><div class="stat-sub">${s.done} of ${s.total} sessions done</div></div> <div class="card top-blue"><small>Phase 1 · Sprint</small><div class="stat-num">${pct(s.ph[1].done, s.ph[1].total)}%</div><div class="stat-sub">${s.ph[1].done}/${s.ph[1].total} units covered</div></div> <div class="card top-orange"><small>Phase 2 · Revision</small><div class="stat-num">${pct(s.ph[2].done, s.ph[2].total)}%</div><div class="stat-sub">${s.ph[2].done}/${s.ph[2].total} rev & mocks</div></div> <div class="card top-red"><small>Pending Errors</small><div class="stat-num">${s.pendingErrors}</div><div class="stat-sub">Topics in Error Log</div></div>`; renderToday(now); $('dash-subjects').innerHTML = tInfo.subjects.map(k => { const st = s.subj[k] || { done:0, total:0 }; const p = pct(st.done, st.total); const S_META = SUBJECTS[k]; return ` <div class="bar-row"> <div class="bar-head"> <span>${S_META.name} <span class="muted">· ${S_META.paper}</span></span> <span>${p}% <span class="muted">(${st.done}/${st.total})</span></span> </div> <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${S_META.color};"></div></div> </div>`; }).join(''); $('dash-phases').innerHTML = [ [1, 'Phase 1 · Syllabus Sprint (Dec 2 – Dec 21)'], [2, 'Phase 2 · Reverse Exam Order Revision (Dec 22 – Jan 1)'] ].map(([p, label]) => { const v = pct(s.ph[p].done, s.ph[p].total); return ` <div class="bar-row"> <div class="bar-head"><span>${label}</span><span>${v}% <span class="muted">(${s.ph[p].done}/${s.ph[p].total})</span></span></div> <div class="bar-track"><div class="bar-fill" style="width:${v}%;background:var(--navy2);"></div></div> </div>`; }).join(''); updatePomoUI(); tickCountdown(); } function renderToday(now){ const idx = dayIndex(now); const box = $('dash-focus'); const activeDays = getActiveDays(); const previewIdx = (idx >= 1 && idx <= 31) ? idx : 1; /* Preview Day 1 before Dec 2 */ if (idx >= 1 && idx <= 31) { const day = activeDays[idx - 1]; const visible = visibleTasks(day.tasks); const trk = visible.filter(t => t.k !== 'Rest'); const done = trk.filter(t => data.tasks[t.u]).length; $('today-title').textContent = `Day ${idx} · ${fmtDate(idx)} · Phase ${day.phase}`; $('today-theme').textContent = day.theme; $('today-sub').textContent = `${done} of ${trk.length} sessions completed today`; box.innerHTML = visible.map(t => taskRow(t, t.k !== 'Rest' && inRange(t.t, now))).join(''); } else if (idx >= 32 && idx <= 42) { const e = EXAMS.find(x => x.idx === idx) || EXAMS[0]; $('today-title').textContent = `${e.date} · ${e.title}`; $('today-theme').textContent = e.time; $('today-sub').textContent = 'Exam Week Protocol — Stay calm & execute'; box.innerHTML = ` <div class="task rest"><b>Morning</b> · ${esc(e.am)}</div> <div class="task rest"><b>Afternoon / Exam</b> · ${esc(e.pm)}</div> <div class="task rest"><b>Evening Kickoff</b> · ${esc(e.eve)}</div>`; } else if (idx < 1) { const day1 = activeDays[0]; const trk = day1.tasks.filter(t => t.k !== 'Rest'); const done = trk.filter(t => data.tasks[t.u]).length; $('today-title').textContent = `Day 1 Preview · Starts Dec 2 (${1 - idx}d to go)`; $('today-theme').textContent = day1.theme; $('today-sub').textContent = `You can start ticking Day 1 early! (${done}/${trk.length} done)`; box.innerHTML = day1.tasks.map(t => taskRow(t, false)).join(''); } else { $('today-title').textContent = 'CA Inter Jan 27 Complete'; $('today-theme').textContent = 'All scheduled days finished'; $('today-sub').textContent = ''; box.innerHTML = `<p class="empty">Congratulations on completing the Track Your Studies protocol!</p>`; } } /* ================= 16. PLANNER ================= */ function setTab(tab){ planTab = tab; renderPlanner(); } function renderPlanner(){ const trk = getTrack(); $('planner-track-name').textContent = TRACK_INFO[trk].label; document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === planTab)); const box = $('planner-content'); if (planTab === 'overview') box.innerHTML = renderOverviewHTML(); else if (planTab === 'p1') box.innerHTML = dayTable(1); else if (planTab === 'p2') box.innerHTML = dayTable(2); else if (planTab === 'exam') box.innerHTML = examTable(); else if (planTab === 'units') box.innerHTML = unitTable(); } function dayTable(phase){ const idx = dayIndex(new Date()); const activeDays = getActiveDays(); const trkLabel = TRACK_INFO[getTrack()].label; const title = phase === 1 ? `Phase 1 · Syllabus Sprint (${trkLabel} · Dec 2 – Dec 21, 2026)` : `Phase 2 · Reverse Exam Order Power Revision (${trkLabel} · Dec 22, 2026 – Jan 1, 2027)`; const rows = activeDays.filter(d => d.phase === phase).map(d => { const visible = visibleTasks(d.tasks); const trk = visible.filter(t => t.k !== 'Rest'); const done = trk.filter(t => data.tasks[t.u]).length; const isToday = idx === d.d; return ` <tr class="${isToday ? 'today-row' : ''}"> <td class="mono">D${d.d}</td> <td class="mono">${fmtDate(d.d)}${isToday ? '<br><span class="pill pill-gold">TODAY</span>' : ''}</td> <td style="min-width:160px;"><b>${esc(d.theme)}</b></td> <td style="min-width:540px;">${visible.map(t => taskRow(t, false)).join('')}</td> <td>${done === trk.length ? '<span class="pill pill-green">Complete ✓</span>' : `<span class="pill pill-gold">${done}/${trk.length}</span>`}</td> </tr>`; }).join(''); return ` <h3 class="sub-h">${title}</h3> <div class="table-wrap"> <table style="min-width:980px;"> <thead><tr><th>Day</th><th>Date</th><th>Daily Focus</th><th>Scheduled Sessions (Tick as you complete)</th><th>Status</th></tr></thead> <tbody>${rows}</tbody> </table> </div>`; } function examTable(){ const trk = getTrack(); const rows = EXAMS.map(e => { const isG2Bonus = (trk === 'G2' && e.grp === 'G1'); return ` <tr> <td class="mono">${e.date}</td> <td> <b>${isG2Bonus ? 'Group 2 Bonus Revision Day' : esc(e.title)}</b><br> <span class="pill ${e.grp === 'G1' ? 'pill-blue' : 'pill-purple'}">${e.grp === 'G1' ? 'Group I Window' : 'Group II Window'}</span> <span class="muted" style="font-size:11px;">${esc(e.time)}</span> </td> <td>${isG2Bonus ? '06:30–12:30 PM: Solve 1 Full Group 2 RTP/MTP Paper (CMA / Audit / FM-SM rotation).' : esc(e.am)}</td> <td>${isG2Bonus ? '2:00–5:00 PM: Timed 3-Hour Mock Drill during exact ICAI exam clock.' : esc(e.pm)}</td> <td>${isG2Bonus ? '6:30–10:30 PM: Clear Error Log + Revise CARO 2020, SAs, Costing & FM Formulas.' : esc(e.eve)}</td> </tr>`; }).join(''); return ` <h3 class="sub-h">Phase 3 · ICAI Exam Week & 1.5-Day Gap Strategy (Jan 2 – Jan 12, 2027)</h3> <div class="table-wrap"> <table style="min-width:980px;"> <thead><tr><th>Date</th><th>Paper / Track Window</th><th>Morning Slot (Stop 11 AM on Exam Days)</th><th>Afternoon (2:00–5:00 PM Exam)</th><th>Evening Next-Paper Kickoff</th></tr></thead> <tbody>${rows}</tbody> </table> </div>`; } function setUnitFilter(type, val){ if (type === 'subj') unitFilterSubj = val; if (type === 'abc') unitFilterABC = val; renderPlanner(); } function unitTable(){ const activeAll = getActiveTasks(); const activeSubjs = getActiveSubjects(); const filtered = activeAll.filter(t => { if (unitFilterSubj !== 'ALL' && t.s !== unitFilterSubj) return false; if (unitFilterABC !== 'ALL' && t.abc !== unitFilterABC) return false; return true; }); const subjOptions = `<option value="ALL">All Sub-Subjects (${activeSubjs.length})</option>` + activeSubjs.map(s => `<option value="${s}" ${unitFilterSubj===s?'selected':''}>${SUBJECTS[s].name}</option>`).join(''); const rows = filtered.map(t => { const on = !!data.tasks[t.u]; const S_META = SUBJECTS[t.s]; return ` <tr class="${on ? 'cleared' : ''}"> <td><span class="pill ${S_META.pill}">${S_META.name}</span></td> <td class="mono">${esc(t.u)}</td> <td class="mono">D${t.d} · ${fmtDate(t.d)}</td> <td>${abcBadge(t.abc)} ${t.rep ? '<span class="pill pill-gold">🔁</span>' : ''}</td> <td class="mono">${esc(t.marks)}</td> <td><span class="pill ${KIND[t.k] || 'pill-navy'}">${t.k}</span></td> <td>${esc(t.x)}</td> <td class="center"><input type="checkbox" ${on ? 'checked' : ''} onchange="toggleTask('${t.u}', this.checked)"></td> </tr>`; }).join(''); return ` <div class="sec-head" style="margin-top:12px;"> <h3 class="sub-h" style="margin:0;">ABC Sub-Topic Masterlist (${filtered.length} of ${activeAll.length} Sessions)</h3> <div class="filter-bar" style="margin:0;"> <select class="inp" style="width:auto;padding:6px 10px;" onchange="setUnitFilter('subj', this.value)">${subjOptions}</select> <select class="inp" style="width:auto;padding:6px 10px;" onchange="setUnitFilter('abc', this.value)"> <option value="ALL" ${unitFilterABC==='ALL'?'selected':''}>All ABC Categories</option> <option value="A+" ${unitFilterABC==='A+'?'selected':''}>Category A+ (Must Master)</option> <option value="A" ${unitFilterABC==='A'?'selected':''}>Category A (High Priority)</option> <option value="B" ${unitFilterABC==='B'?'selected':''}>Category B (Concept + RTP)</option> </select> </div> </div> <div class="table-wrap"> <table style="min-width:920px;"> <thead><tr><th>Sub-Subject</th><th>Code</th><th>Scheduled</th><th>Priority</th><th>Weight</th><th>Slot Type</th><th>Sub-Topic / Standard / Chapter</th><th>Done</th></tr></thead> <tbody>${rows}</tbody> </table> </div>`; } function renderOverviewHTML(){ if (isJuhainaAccount()) return ` <div class="grid3"> <div class="card top-pink"><small>Paper 5 · Jan 10</small><h3>Auditing & Ethics</h3><p>Audit standards, risk assessment, audit evidence, reporting, company audit and ethics.</p></div> <div class="card top-teal"><small>Paper 6A · Jan 12</small><h3>Financial Management</h3><p>Financial analysis, cost of capital, capital structure, leverage, investment and working capital decisions.</p></div> <div class="card top-gold"><small>Paper 6B · Jan 12</small><h3>Strategic Management</h3><p>Strategic analysis, strategic choices, implementation and control.</p></div> </div><p class="sub-h">Juhaina's syllabus view: Group II only, excluding Cost & Management Accounting.</p>`; return ` <div class="grid3"> <div class="card top-blue"><small>Paper 1 · Sat, Jan 2</small><h3>Advanced Accounting</h3><p>100M (30M Case MCQ + 70M Descriptive) · AS 1–29, Amalgamation, CFS, Branch, Partnership.</p></div> <div class="card top-red"><small>Paper 2 · Mon, Jan 4</small><h3>Corporate & Other Laws</h3><p>100M (60M Company Law + 40M FEMA, LLP, GCA, Interpretation).</p></div> <div class="card top-green"><small>Paper 3 · Wed, Jan 6</small><h3>Taxation (DT + GST)</h3><p>100M (50M Income-tax Law + 50M Goods & Services Tax).</p></div> </div> <div class="grid3"> <div class="card top-purple"><small>Paper 4 · Fri, Jan 8</small><h3>Cost & Mgmt Accounting</h3><p>100M Practical · Marginal, Standard, Process, ABC, Overheads, Cost Sheet.</p></div> <div class="card top-pink"><small>Paper 5 · Sun, Jan 10</small><h3>Auditing & Ethics</h3><p>100M Theory + Case MCQs · SAs, Risk/Control, FS Items, CARO 2020, Audit Report.</p></div> <div class="card top-teal"><small>Paper 6 · Tue, Jan 12</small><h3>FM & Strategic Mgmt</h3><p>100M (50M Financial Management + 50M Strategic Management).</p></div> </div> <h3 class="sub-h">CA Inter Golden Execution Rules (Dec 2, 2026 – Jan 12, 2027)</h3> <div class="table-wrap"> <table style="min-width:740px;"> <thead><tr><th>Protocol Rule</th><th>Strategic Execution</th><th>Target Outcome</th></tr></thead> <tbody> <tr><td><b>30% Case-Scenario MCQs</b></td><td>Every CA Inter paper has 30 marks of compulsory case-based MCQs (no negative marking). Practice conceptual clarity & speed.</td><td>24+ / 30 in MCQs</td></tr> <tr><td><b>Night Practical Anchor</b></td><td>Reserve 8:00 PM – 11:45 PM every night for heavy practical problem-solving (Adv. Accounts / Costing) when theory fatigue sets in.</td><td>60+ Exemption in Practicals</td></tr> <tr><td><b>Phase 2 Reverse Order</b></td><td>From Dec 22 to Jan 1, revise in exact reverse exam order so Paper 1 (Adv. Accounting) is studied on Dec 28–Jan 1 right before Jan 2.</td><td>Peak recall on Exam Day</td></tr> <tr><td><b>Error Log Discipline</b></td><td>If a Secondary slot isn't finished on time, STOP. Log the exact standard/section in the Error Log and clear it in Phase 2.</td><td>Zero backlog carryover</td></tr> <tr><td><b>11:00 AM Exam-Day Cut-off</b></td><td>Stop reading new material at 11:00 AM on exam days. Rest, eat light, and start the next paper's kickoff at 7:00 PM sharp.</td><td>Zero exam-hall burnout</td></tr> </tbody> </table> </div>`; } /* ================= 17. MOCK TEST TRACKER ================= */ function renderMocks(){ const list = data.mocks.slice().reverse(); const g1Mocks = data.mocks.filter(m => ['P1','P2','P3'].includes(m.paper)); const g2Mocks = data.mocks.filter(m => ['P4','P5','P6'].includes(m.paper)); const avg = arr => arr.length ? Math.round(arr.reduce((s, x) => s + (x.scored / x.max * 100), 0) / arr.length) : 0; const exemptions = data.mocks.filter(m => (m.scored / m.max * 100) >= 60).length; $('mock-summary-cards').innerHTML = ` <div class="card top-teal"><small>Total Mocks Logged</small><div class="stat-num">${data.mocks.length}</div><div class="stat-sub">MTPs / RTPs / Full Mocks</div></div> <div class="card top-blue"><small>Group 1 Avg Score</small><div class="stat-num">${avg(g1Mocks)}%</div><div class="stat-sub">${avg(g1Mocks)>=50 ? 'Above 50% Aggregate ✓' : 'Aim for 50%+ Aggregate'}</div></div> <div class="card top-purple"><small>Group 2 Avg Score</small><div class="stat-num">${avg(g2Mocks)}%</div><div class="stat-sub">${avg(g2Mocks)>=50 ? 'Above 50% Aggregate ✓' : 'Aim for 50%+ Aggregate'}</div></div> <div class="card top-gold"><small>60%+ Exemption Scores</small><div class="stat-num">${exemptions}</div><div class="stat-sub">Tests with 60% or higher</div></div>`; $('mock-body').innerHTML = list.map(m => { const p = Math.round(m.scored / m.max * 100); let verdict = '<span class="pill pill-red">Below 40% (Needs Re-work)</span>'; if (p >= 60) verdict = '<span class="pill pill-gold">🏆 60%+ EXEMPTION LEVEL</span>'; else if (p >= 50) verdict = '<span class="pill pill-green">✓ 50%+ Aggregate Pass</span>'; else if (p >= 40) verdict = '<span class="pill pill-blue">40%+ Paper Pass (Push for 50%)</span>'; return ` <tr> <td class="mono">${esc(m.date)}</td> <td><b>${esc(PAPERS[m.paper]?.name || m.paper)}</b></td> <td>${esc(m.title)}</td> <td class="mono">${m.scored} / ${m.max}</td> <td class="mono"><b>${p}%</b></td> <td>${verdict}</td> <td><button class="btn btn-outline btn-sm" onclick="deleteMock(${m.id})">Delete</button></td> </tr>`; }).join('') || `<tr><td colspan="7" class="muted center" style="padding:20px;">No mock tests logged yet. Add your MTP or self-test scores above!</td></tr>`; } function addMock(){ const paper = $('mock-paper').value; const title = $('mock-title').value.trim() || 'Full Timed Mock'; const scored = Number($('mock-scored').value); const max = Number($('mock-max').value) || 100; if (!scored && scored !== 0) { toast('Enter marks scored'); return; } if (scored < 0 || scored > max) { toast('Marks must be between 0 and ' + max); return; } data.mocks.push({ id: Date.now(), date: new Date().toLocaleDateString('en-US', { month:'short', day:'numeric' }), paper, title, scored, max }); $('mock-title').value = ''; $('mock-scored').value = ''; saveToStorage(); renderMocks(); toast('Mock score added ✓'); } function deleteMock(id){ data.mocks = data.mocks.filter(m => m.id !== id); saveToStorage(); renderMocks(); } /* ================= 18. ERROR LOG ================= */ function renderErrors(){ const rows = data.errors.slice().reverse().map(e => { const S_META = SUBJECTS[e.subj] || { name:e.subj, pill:'pill-navy' }; return ` <tr class="${e.cleared ? 'cleared' : ''}"> <td class="mono">${esc(e.added)}</td> <td><span class="pill ${S_META.pill}">${S_META.name}</span></td> <td><b>${esc(e.topic)}</b></td> <td>${esc(e.reason) || '—'}</td> <td><span class="pill ${e.cleared ? 'pill-green' : 'pill-red'}">${e.cleared ? 'Cleared ✓' : 'Pending'}</span></td> <td> <button class="btn btn-outline btn-sm" onclick="toggleError(${e.id})">${e.cleared ? 'Reopen' : 'Mark Cleared'}</button> <button class="btn btn-outline btn-sm" onclick="deleteError(${e.id})">Delete</button> </td> </tr>`; }).join('') || `<tr><td colspan="6" class="muted center" style="padding:20px;">No errors logged yet. Log any missed standard, section, or tricky adjustment here.</td></tr>`; $('err-body').innerHTML = rows; } function addError(){ const topic = $('err-topic').value.trim(); if (!topic) { toast('Please enter a topic / section'); return; } data.errors.push({ id: Date.now(), added: new Date().toLocaleDateString('en-US', { month:'short', day:'numeric' }), subj: $('err-subj').value, topic, reason: $('err-reason').value.trim(), cleared: false }); $('err-topic').value = ''; $('err-reason').value = ''; saveToStorage(); refresh(); toast('Added to Error Log'); } function toggleError(id){ const e = data.errors.find(x => x.id === id); if (e) e.cleared = !e.cleared; saveToStorage(); refresh(); } function deleteError(id){ data.errors = data.errors.filter(x => x.id !== id); saveToStorage(); refresh(); } /* ================= 19. ACTIONS & INIT ================= */ function refresh(){ if (currentView === 'dashboard') renderDashboard(); if (currentView === 'planner') renderPlanner(); if (currentView === 'mocks') renderMocks(); if (currentView === 'errors') renderErrors(); } function toggleTask(id, on){ const y = window.scrollY; data.tasks[id] = on; saveToStorage(); refresh(); window.scrollTo(0, y); } function saveNow(){ saveToStorage(); toast('Progress saved on this device ✓'); } (function init(){ const session = sessionStorage.getItem('mt27_inter_session'); if (session) { try { const { name, pass, key } = JSON.parse(session); if (name && key) loadUser(name, pass, key, 'BOTH'); } catch (err) { sessionStorage.removeItem('mt27_inter_session'); } } const last = sessionStorage.getItem('mt27_inter_view'); const startView = currentUser ? (PROTECTED.includes(last) ? last : 'dashboard') : 'landing'; show(startView, null, false); tickCountdown(); setInterval(tickCountdown, 1000); $('yr').textContent = new Date().getFullYear(); })(); 
+		</script>
+	<script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script>
+<div class="fb-overlay" id="fb-modal" hidden>
+  <div class="fb-box" role="dialog" aria-modal="true" aria-labelledby="fb-title">
+    <h3 id="fb-title">Send feedback</h3>
+    <p>Found a bug, have an idea or want to say hello? Pick how you'd like to reach Shamil.</p>
+    <a class="fb-opt" href="mailto:shamilshanpk@gmail.com?subject=Track%20Your%20Studies%20feedback" target="_blank" rel="noopener">✉️ Email <span>shamilshanpk@gmail.com</span></a>
+    <a class="fb-opt wa" href="https://wa.me/917594847467?text=Hi%20Shamil!%20I%20have%20feedback%20about%20Track%20Your%20Studies" target="_blank" rel="noopener">💬 WhatsApp <span>+91 75948 47467</span></a>
+    <button type="button" class="fb-close" id="fb-close">Close</button>
+  </div>
+</div>
+<script>(function(){
+  var m=document.getElementById("fb-modal"),o=document.getElementById("fb-open"),c=document.getElementById("fb-close");
+  if(!m||!o)return;
+  function open(){m.hidden=false;c.focus();}
+  function close(){m.hidden=true;o.focus();}
+  o.addEventListener("click",open);c.addEventListener("click",close);
+  m.addEventListener("click",function(e){if(e.target===m)close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)close();});
+})();</script>
+<script>
+(function(){
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DOWS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var EXAMS=[[2027, 0, 2, "G1", "Paper 1: Adv. Accounting"], [2027, 0, 4, "G1", "Paper 2: Corporate Laws"], [2027, 0, 6, "G1", "Paper 3: Taxation"], [2027, 0, 8, "G2", "Paper 4: Cost & Mgmt"], [2027, 0, 10, "G2", "Paper 5: Auditing"], [2027, 0, 12, "G2", "Paper 6: FM & SM"]];
+  var cal=null;
+  function plan(){ return (typeof getActiveDays==='function') ? getActiveDays() : DAYS; }
+  function dayStatus(dt){
+    var t=new Date(); t=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+    if(dt>t) return 'future';
+    var i=dayIndex(dt); if(i<1||i>plan().length) return 'none';
+    var tasks=plan()[i-1].tasks.filter(function(x){return x.k!=='Rest';});
+    if(!tasks.length) return 'none';
+    var n=tasks.filter(function(x){return data.tasks[x.u];}).length;
+    return n===tasks.length?'done':(n>0?'part':'miss');
+  }
+  function examsFor(y,m,d){
+    var g=(typeof getTrack==='function')?getTrack():null;
+    return EXAMS.filter(function(e){return e[0]===y&&e[1]===m&&e[2]===d&&(!g||g==='BOTH'||e[3]===g);});
+  }
+  function calRender(){
+    var box=document.getElementById('cal-box'); if(!box) return;
+    if(!cal){ var s=CONFIG.planStart; cal={y:s.getFullYear(),m:s.getMonth()}; }
+    var y=cal.y,m=cal.m,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+    var t=new Date(); t=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+    var h='<div class="cal-head"><div><h2 class="cal-h">Preparation calendar</h2><p class="cal-sub">Each day shows how many of its planned sessions you ticked.</p></div>'+
+      '<div class="cal-nav"><button class="cal-btn" type="button" id="calP">&larr;</button><b>'+MN[m]+' '+y+'</b><button class="cal-btn" type="button" id="calN">&rarr;</button></div></div><div class="cal-grid">';
+    DOWS.forEach(function(d){h+='<div class="cal-dow">'+d+'</div>';});
+    for(var b=0;b<first;b++) h+='<div class="cal-cell blank"></div>';
+    for(var d=1;d<=days;d++){
+      var dt=new Date(y,m,d), st=dayStatus(dt), ex=examsFor(y,m,d);
+      var cls='cal-cell '+st+(dt.getTime()===t.getTime()?' today':'');
+      h+='<div class="'+cls+'" title="'+(ex.length?ex[0][4]:'')+'">'+d+(ex.length?'<span class="ex">&#9733;</span>':'')+'</div>';
+    }
+    h+='</div><div class="cal-legend"><span><i style="background:#059669;border-color:#059669"></i>Done</span><span><i style="background:#fef3c7;border-color:#f5b301"></i>Partly done</span><span><i style="background:#fee2e2;border-color:#fca5a5"></i>Missed</span><span><i></i>Upcoming</span><span>&#9733; Exam day</span><span><i style="box-shadow:0 0 0 2px #2563eb"></i>Today</span></div>';
+    box.innerHTML='<div class="section" style="margin-bottom:0">'+h+'</div>';
+    document.getElementById('calP').onclick=function(){cal.m--;if(cal.m<0){cal.m=11;cal.y--;}calRender();};
+    document.getElementById('calN').onclick=function(){cal.m++;if(cal.m>11){cal.m=0;cal.y++;}calRender();};
+  }
+  var base=renderDashboard;
+  renderDashboard=function(){ base.apply(this,arguments); calRender(); };
+  if(typeof currentView!=='undefined' && currentView==='dashboard') calRender();
+})();
+</script></body>
+</html>
